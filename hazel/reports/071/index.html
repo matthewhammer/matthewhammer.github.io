@@ -6,6 +6,17 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lists as Arrays in hazel-jit</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lists as Arrays in hazel-jit">
+<meta property="og:description" content="Compiled Hazel keeps a list as cells, so every call converts a page&#x27;s arrays to cells and back: in Gnome world that is 5% to 70% of a Hazel call&#x27;s time. A hybrid from 11-23 (cells for ::, array segments for a page&#x27;s arrays) was not merged; since then crossing goes by declared type, and the lists…">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/071/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/071/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/071/og.png">
+<!-- og: end -->
 <meta name="description" content="Compiled Hazel keeps a list as cells, so every call converts a page&#x27;s arrays to cells and back: in Gnome world that is 5% to 70% of a Hazel call&#x27;s time. A hybrid from 11-23 (cells for ::, array segments for a page&#x27;s arrays) was not merged; since then crossing goes by declared type, and the lists are what is left. Since: Gnome world&#x27;s creatures in Floats, an insect 4.7 µs to 0.37; lists as segments built on a trial, a water step 2.38 ms to 1.64, every answer the same.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;
