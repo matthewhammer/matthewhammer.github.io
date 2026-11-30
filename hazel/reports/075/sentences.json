@@ -1,0 +1,4270 @@
+[
+{
+"id": "28d07847-7cd8-43a4-ae9e-48318ff4a348",
+"t": "Matthew, 2026-11-28, ^ticket(908): “when you are ready, let’s start to port the drawing code from JS to Hazel. …"
+},
+{
+"id": "c8166299-4599-4927-b5b5-97aace57c0ba",
+"t": "Let’s do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.”"
+},
+{
+"id": "f122453a-929d-4fca-8875-2d459b8ae609",
+"t": "Then, 2026-11-30: “Yes, start 908.”"
+},
+{
+"id": "ef2aa4c0-3a5f-4be4-8cbe-b7fe51263485",
+"t": "And after part one, the sky: “Yes, next component”; part two is the ground."
+},
+{
+"id": "4df69654-5c52-4ab5-a22a-6e1fb1c8b3a1",
+"t": "Two choices were already his: the drawing’s vocabulary is typed, its types declared in a preamble; its numbers are Floats, written under use Float in, which hazel-jit compiles to JavaScript’s own arithmetic."
+},
+{
+"id": "4182ddae-dc59-4006-b20f-e39b51c45653",
+"t": "And ^report(74)’s rule holds here: every number is measured against Gnome world all in JavaScript, on the same state, end to end and then the component alone."
+},
+{
+"id": "60feba10-9a76-4d06-8293-0b87b14b8691",
+"t": "In short: both components are drawn by Hazel to the pixel, and whole frames with them stay within a few hundredths of all JavaScript, because the canvas is most of a frame."
+},
+{
+"id": "5b2aae8a-cd39-4f60-8ee4-4938e1dbc121",
+"t": "Hazel’s own part is what is off: about one and a half times JavaScript’s own computing for the sky, and 5.70 to 7.62 times for the ground, where 40% of it is one builtin, float_mod, called through the builtins’ table with a new array each call (section 12)."
+},
+{
+"id": "f38dbd7a-4ab2-4095-ad8c-e014ea37fc9b",
+"t": "The point: arrays, cells and actions are what make this fast: the drawing in Hazel reads the world’s own arrays in place and writes the canvas’s calls into the page’s own array; that is why it runs near JavaScript’s speed."
+},
+{
+"id": "c34f1f63-795b-4d19-b93b-fa2dc0624852",
+"t": "The baseline: Gnome world, all in JavaScript: the app every number is a ratio to, what a frame of it draws, and the five builds this report measures."
+},
+{
+"id": "d1a5c0f1-4057-4fc7-bda9-5d3a90c5b720",
+"t": "The sky, the first component: what it draws, from what, and how often; why it comes first."
+},
+{
+"id": "f14a1c24-9e31-4095-b2b8-ac11d8f4ed63",
+"t": "The two ways: one Hazel module says the sky as a display list the page paints, or as an action that writes a command buffer the page replays."
+},
+{
+"id": "d6cfff85-a725-44c2-85f9-63fd6b8386ec",
+"t": "The pixel check: every pixel the same, the sky alone and whole frames, both ways."
+},
+{
+"id": "39032269-9d2e-402b-8993-5a5994a4392b",
+"t": "End to end: whole frames: 0.99 to 1.02 times the all-JavaScript frame with the command buffer, as close as the all-JavaScript frame is to itself; 1.01 to 1.03 times with the display list."
+},
+{
+"id": "a6c886d9-42a3-4908-9477-d35fa2ad806b",
+"t": "The sky alone: 1.06 to 1.09 and 1.15 to 1.21 times the all-JavaScript sky; Hazel’s own part 1.44 to 1.57 and 2.22 to 2.33 times JavaScript’s own computing."
+},
+{
+"id": "07528bfc-ef2c-40e5-b04f-4957014ed8ce",
+"t": "Where the time goes, by script: the compiled sky, Hazel’s runtime, the converters, the collector, the page and the canvas."
+},
+{
+"id": "0c9aafc9-0c4a-4109-911a-cfeb7e43ebcb",
+"t": "Inside cx, the one function: where a cloud is, 1,320 calls a frame in a storm; each counts a step, reads nine fields behind guards and calls float_mod twice through the builtins’ table, about 39 ns a call."
+},
+{
+"id": "1ecb9fec-4c48-4fc2-90ea-b886f90c0509",
+"t": "Part two: the ground: every tile of ground in view, its colour by kind and depth, flecks by a hash; 7 to 27% of a frame."
+},
+{
+"id": "ebb7ec8d-14f8-43ca-ba8b-0f7d12f75cfe",
+"t": "The ground as an action on the world’s arrays: Ground.hz reads the world’s arrays as they are and writes the canvas’s own calls as numbers; what writing it taught, a megabyte of stack among it."
+},
+{
+"id": "f92a18ca-b1c5-46a7-ae34-4b988b638f7c",
+"t": "The ground’s pixels and times: every pixel the same; the ground alone 1.06 to 1.08 times all JavaScript’s; whole frames 1.00 to 1.03 times with the ground in Hazel, 1.01 to 1.05 with the ground and the sky."
+},
+{
+"id": "cc3e1538-678f-49a1-889d-4a12f3513d5b",
+"t": "Where the ground’s time goes: Hazel’s part 5.70 to 7.62 times JavaScript’s own computing, 40% of it float_mod through the builtins’ table."
+},
+{
+"id": "0d5d97a0-1daf-423a-8d88-c717ca9966b5",
+"t": "What the next components would need: a larger vocabulary, more of the world’s arrays read in place, the drawing’s own state; the open water next; the sky and ground now choices in the game."
+},
+{
+"id": "5407b31b-f864-4690-9e13-9cd2eff1ddf5",
+"t": "How this was measured, with every build named."
+},
+{
+"id": "15218c6e-c336-4076-a9c3-6f2fe21ff576",
+"t": "The drawing in Hazel runs close to JavaScript’s speed because of the mutable arrays, cells and actions added to Hazel this week (hazelgrove/hazel#2873, compiled by #2859)."
+},
+{
+"id": "6022e6fc-c981-4518-b0e1-74099a046a9b",
+"t": "Without them, the page would hand Hazel the view’s tiles as a list every frame and take the drawing back as a list of shapes; with them, nothing is copied either way."
+},
+{
+"id": "f09c0f35-353b-444f-ad52-9a523f269967",
+"t": "Read in place.Ground.paint reads the world’s own arrays as they are: the tiles’ kinds and slopes as Bytes, the land’s height and the colour table as Ints32."
+},
+{
+"id": "d4796008-3928-4a02-92a6-837f47d0b2a1",
+"t": "The page passes its own typed arrays; no list is built."
+},
+{
+"id": "8bf59193-4cd7-4474-b9d8-8753eddb40dd",
+"t": "Written in place."
+},
+{
+"id": "4f67760f-ac5d-4fe5-900e-73b791b873d5",
+"t": "It writes the canvas’s calls as numbers into the page’s own Float32Array (buf[n] := …), its place kept in a cell (at[0]); the page replays the numbers."
+},
+{
+"id": "42f77855-4185-49cd-9b41-c0639c33078a",
+"t": "The difference, measured on the sky."
+},
+{
+"id": "2aa55dc8-07f4-4d3e-bda2-59fc9e1b5b3f",
+"t": "Written by an action into a Float32Array: 1.06 to 1.09 times the all-JavaScript sky."
+},
+{
+"id": "70a1b345-d6a8-4afa-9324-7d6fd659daa9",
+"t": "Given back as a list of shapes: 1.15 to 1.21 times."
+},
+{
+"id": "25c4bf0e-7321-4fd5-a37c-3f53834f2c0a",
+"t": "The ground, written only the action way: 1.06 to 1.08 times; whole frames with the ground and the sky in Hazel, 1.01 to 1.05 times, every pixel the same."
+},
+{
+"id": "7e3c9a9a-2691-45e5-998f-549632773760",
+"t": "What still costs."
+},
+{
+"id": "17d18306-1397-4591-a7ff-f5742d5330b2",
+"t": "Hazel’s own computing is slower than JavaScript’s, hidden because painting dominates; 40% of the ground’s Hazel part is one builtin, float_mod, called through the builtins’ table."
+},
+{
+"id": "13ed0a23-a088-41ee-84b6-2a60fd3ed78b",
+"t": "A long run of writes also overflowed Chrome’s stack as the module built, so the writes are grouped a call at a time."
+},
+{
+"id": "741bc5a2-9e8c-4e85-9a13-4f6e54fe6b0f",
+"t": "Now in the game."
+},
+{
+"id": "1d88c678-fe33-400a-b6c1-27038ad1b062",
+"t": "Since Gnome world 0.0.180 the sky and the ground drawn by Hazel are choices in ⚙️ Hazel/JS Balance, built by the library the page loads; the next components (the open water first) are ported the same way, and this report is revised as they come."
+},
+{
+"id": "c1adcafe-05a7-4473-b5a5-3bf226a2c269",
+"t": "The baseline is ^report(74)’s: Gnome world with ⚡ on and every Hazel switch off, so every rule the game steps through is the page’s JavaScript."
+},
+{
+"id": "40bfe0fe-0140-4552-add9-2055a90ae7ac",
+"t": "Its drawing is the page’s JavaScript too, all of it, about 311,000 characters of canvas code, but for one part: the roots and threads, which Hazel grows once as the view first nears them (World.roots, World.threads) and the page keeps and strokes."
+},
+{
+"id": "2a365237-8776-414d-9c9e-4fb7d0b18187",
+"t": "Every time in this report is a ratio to that app’s on the same state: a whole frame to its frame, and the sky to its sky."
+},
+{
+"id": "ebbe6d68-b095-4748-9c78-20439ab8dcf9",
+"t": "A frame of it, draw() in world/app.js, paints back to front: the sky (part one’s component), then the trees, bushes and mushrooms from pictures painted once and kept, the great trees, the ground’s tiles a tile at a time with their flecks (part two’s component), the roots, the rooms’ walls and the tunnels, the caves, the surface’s grass and water, the houses, the creatures, and the words over the picture."
+},
+{
+"id": "70c67c8e-72fc-4227-98c7-eea5af175389",
+"t": "Its state is the world’s (the tiles in typed arrays, the creatures in records), the camera, and the page’s clock."
+},
+{
+"id": "e0c46f16-8f8d-40e4-8632-8205d45a72ef",
+"t": "This report measures five builds of one page, switched between by the check (?sky=js, list or act, and ?ground=js or act, on a page); part one’s three from one saved world, part two’s three (build 1 again among them) from another, saved by the same tour in a run of its own:"
+},
+{
+"id": "b4b6f04c-c4e7-4ac4-8a94-79377f14f2c4",
+"t": "build"
+},
+{
+"id": "8bd4b22d-2692-4d48-854d-eb0cabafb6c4",
+"t": "drawn by Hazel"
+},
+{
+"id": "1c5dd5dd-f174-40fe-be61-9534db061dfb",
+"t": "the rest of the frame"
+},
+{
+"id": "9c74cb27-81a6-496f-be3d-fe6e9b7f6017",
+"t": "1 · all JavaScript"
+},
+{
+"id": "685cc240-b523-48ca-bf82-d0f4b65f458e",
+"t": "skyLayerJS: the page’s sky code since 0.0.125, moved whole out of draw() into a function of its own, line for line"
+},
+{
+"id": "37366330-4067-41cc-84a8-d26400721b78",
+"t": "the all-JavaScript app’s, the same in all five"
+},
+{
+"id": "ec1a9f28-2c04-4f0a-bfe7-48b38ce501f3",
+"t": "2 · display list"
+},
+{
+"id": "44b845b6-45cc-423f-a6fc-a507c51b7cd4",
+"t": "Sky.shapes, compiled by hazel-jit in the page: a list of shapes, which the page paints (skyPaintList)"
+},
+{
+"id": "7c050229-a4f1-40b3-89af-2b6c44db7ae1",
+"t": "3 · command buffer"
+},
+{
+"id": "33ed8f58-1e96-4b35-b1a6-c5bc6bfcc311",
+"t": "Sky.paint, an action compiled in hazel-jit’s action mode: numbers written into the page’s Float32Array, which the page replays (skyPaintBuf)"
+},
+{
+"id": "0d248a1a-1db9-46ae-90e9-7261a9a7e741",
+"t": "4 · the ground in Hazel"
+},
+{
+"id": "9a359990-5a9c-412a-b97c-a44016a15c9e",
+"t": "Ground.paint, an action on the world’s arrays: the canvas’s calls as numbers in a Float32Array, which the page replays (replayCalls); the sky the page’s"
+},
+{
+"id": "e57adc86-679d-4c24-83c7-8d0d6d30e902",
+"t": "5 · the ground and the sky"
+},
+{
+"id": "5aa8c8da-33be-4378-b1a1-a5cd8cecf976",
+"t": "build 4’s ground and build 3’s sky"
+},
+{
+"id": "38589a39-5da7-495c-9fa3-3e337b6c4290",
+"t": "All three run on Hazel’s trial/915-cells-speed library (1b6ff6fef0, ^report(74)’s faster action mode), since builds 2 and 3 need its arrays and actions; build 1 touches no Hazel while it draws."
+},
+{
+"id": "ce00a0f6-3287-4271-b223-cc728ed8f015",
+"t": "A control page on the pages’ own library (rules-aot.json, no ?libat) draws build 1’s frames in the same times (sections 5 and 11)."
+},
+{
+"id": "2ef16010-1908-49d7-80d0-7e25b55cb0ea",
+"t": "(Since then the arrays, cells and actions are their own PR for dev, hazelgrove/hazel#2873, the jit’s action mode is in #2859 stacked on it, and both are in the hazeljs build and npm 0.0.16 that Gnome world loads; the measurements here are from the trial library.)"
+},
+{
+"id": "76d9fa89-6676-49fc-8602-45d5aacf1c04",
+"t": "The sky is the frame’s first layer: a gradient, the sun, 1,320 clouds at four depths and two far hills, drawn every frame behind everything else."
+},
+{
+"id": "be85431b-a2ef-4385-9e35-ab2c5852f129",
+"t": "It is about seventy lines of the page’s JavaScript, it reads only the view, the camera, the storm, the clouds’ drift and the world’s seed, and it writes nothing but the canvas; here it is 12 to 25% of a whole frame’s time."
+},
+{
+"id": "a5367b77-c049-485e-b75f-958bc333b1da",
+"t": "Figure 1."
+},
+{
+"id": "dee62c05-5885-4bdb-9202-4f149aa20229",
+"t": "An illustration, not a measurement: the sky’s layers, back to front, as skyLayerJS draws them every frame (hazeljs-examples trial/908-drawing; the drawing’s colours are the page’s own, the clouds sketched)."
+},
+{
+"id": "8ebd378b-1279-4a3f-ab70-7c2ebdccb39a",
+"t": "The counts are the page’s (CLOUD_DEPTHS: 190, 340 and 370 fair clouds; 420 in the storm’s deck)."
+},
+{
+"id": "e6250663-9df8-450b-a5b0-10617675aba6",
+"t": "Each cloud is a picture the page paints once for its shape and width, fair or stormy, and keeps (cloudArt), as it keeps the trees’; what a frame does is decide which pictures go where, at what opacity, and outline the hills."
+},
+{
+"id": "97a390c1-343a-4430-8c60-505cfad8a17c",
+"t": "Why the sky first, from the code."
+},
+{
+"id": "bf2f0fbf-33b3-4199-af99-b64ef19f3a96",
+"t": "Its per-frame work is plain and bounded: every fair cloud is looked at once for each depth’s pass (the page filters its list of 900 by depth three times) and the storm’s 420 once more in a storm; each hill is a polygon with a corner every 8 pixels across the view, two sines a corner."
+},
+{
+"id": "06ec78cd-1fda-4a82-94c6-ec91e06b626f",
+"t": "It is self-contained: the drift’s update (the wind and the clock) stays in draw() just before it, and the parts that come by the page’s random numbers, the lightning and the flights of birds up high, are separate functions just after it, left in JavaScript."
+},
+{
+"id": "6c17361d-cd8f-49bc-befe-952a7a62ebfb",
+"t": "And it needs only four kinds of shape."
+},
+{
+"id": "8ca64926-060e-4384-af4d-59533b0db562",
+"t": "The trees, 121,000 characters, are painted once into pictures, so a frame only places them; the ground’s tiles need the world’s arrays; the creatures need transforms and a dozen kinds of shape (section 13)."
+},
+{
+"id": "ba3875bb-9bd9-456a-85f6-f7a3ed8e5844",
+"t": "what the sky is drawn from"
+},
+{
+"id": "6668c0f8-2e35-45cc-9278-6d6345c0b63a",
+"t": "where it comes from"
+},
+{
+"id": "0e5864af-bb48-4b17-8b94-dcedab8e9545",
+"t": "how often"
+},
+{
+"id": "1842624c-2435-4832-bb72-fc2ca119985a",
+"t": "the clouds: 1,320, each its start, depth, span, shape, size and speed"
+},
+{
+"id": "5565b0d1-981f-40a4-836d-bd3b92a140d9",
+"t": "the world’s seed: the page’s skyClouds, or Hazel’s Sky.clouds, number for number"
+},
+{
+"id": "01664da2-3dce-4705-b197-97ced15df429",
+"t": "once a world"
+},
+{
+"id": "c077d61e-62ce-451b-89a0-ee2ced9b4a1b",
+"t": "the view’s size and a tile’s size in pixels"
+},
+{
+"id": "0136f2df-366e-4134-845c-12536f5f156a",
+"t": "the canvas (800 by 450 here, 32 pixels a tile: 25 by 14 tiles)"
+},
+{
+"id": "4c280648-aaa9-4a27-b632-8e3507c4e2fa",
+"t": "every frame"
+},
+{
+"id": "02cdbc8d-57ab-46a9-b83f-2caf1a3f9413",
+"t": "the camera, the world’s tile at the view’s top left"
+},
+{
+"id": "ebd6adda-3acc-4c09-839e-d08e03fcee57",
+"t": "following the gnome (fixed here, for the check)"
+},
+{
+"id": "549fb682-eab6-4979-8dca-ff625da8d698",
+"t": "every frame"
+},
+{
+"id": "1dbe2262-b4ea-4f3a-9dc2-e4c5d46001ab",
+"t": "how stormy, 0 to 1"
+},
+{
+"id": "a0ea8203-d240-45c6-b74c-011087bb696a",
+"t": "the rain’s own time (S.rain), coming on over a second and a half"
+},
+{
+"id": "638a0994-1963-403c-9297-754495932139",
+"t": "every frame"
+},
+{
+"id": "be22de31-e160-4003-9470-39965f6f4743",
+"t": "the drift"
+},
+{
+"id": "8bf6e5ea-8833-4421-a18b-c290946a8244",
+"t": "the wind (S.windNow) and the clock, summed in draw()"
+},
+{
+"id": "38de6d5f-07a5-4c20-acd1-f53abba31b7d",
+"t": "every frame"
+},
+{
+"id": "d9e1c882-8bb0-4ab0-8034-36e2854fa881",
+"t": "Figure 2."
+},
+{
+"id": "99dd5de7-0fbe-4c0a-9dbb-cc7e78cb07b1",
+"t": "An illustration with made-up amounts, in the page’s own formula (drawSkyClouds, and Hazel’s cx): where one cloud is drawn."
+},
+{
+"id": "0cac2e04-b569-4776-adb7-883505a76d9e",
+"t": "Every fair cloud of a depth is put through these steps for that depth’s pass, every frame, in both the JavaScript and the Hazel; most fail the test and draw nothing."
+},
+{
+"id": "0d23610d-5704-40a0-88de-b5a03bde9ce9",
+"t": "The three scenes measured, each from the same saved world with the camera fixed over the gnome’s column (the save after the save check’s tour, 18,900 steps of the speed run; seed 7):"
+},
+{
+"id": "8a9e9d26-edf7-40a6-803d-5914043c223b",
+"t": "scene"
+},
+{
+"id": "479e9046-560e-4c37-8dfc-a9a3a3298215",
+"t": "how stormy"
+},
+{
+"id": "b11512bf-4880-474c-a22d-1f668039a767",
+"t": "clouds looked at"
+},
+{
+"id": "7a767733-e38a-4af6-8a4f-f956af1f40af",
+"t": "cloud pictures drawn"
+},
+{
+"id": "f9ed139d-1309-4a83-8342-437c92cc52b7",
+"t": "hills’ corners"
+},
+{
+"id": "1c5e0bc8-1729-4f3f-a878-cde6895bb9c2",
+"t": "shapes in the list"
+},
+{
+"id": "34188825-417e-4cfd-abdd-8adf4c3aa1dd",
+"t": "numbers in the buffer"
+},
+{
+"id": "2ce4b248-e020-4b97-b8b8-8a954f3687fa",
+"t": "up in the sky"
+},
+{
+"id": "bda3523f-ce96-4723-9f06-f8c27e06c9b4",
+"t": "0"
+},
+{
+"id": "e0797b8a-2be0-47a3-b984-930b1fd6a553",
+"t": "1,320"
+},
+{
+"id": "9bf4f9f5-6828-44b6-8b92-574a763a8b6f",
+"t": "18"
+},
+{
+"id": "ff3a84e0-7e61-4368-8422-38ac779af397",
+"t": "104, 104"
+},
+{
+"id": "dc3ee40f-9d5c-47c6-8168-27b40094f755",
+"t": "22"
+},
+{
+"id": "c2e98e73-bb3d-4bb6-8f6a-1cd2f677479d",
+"t": "567"
+},
+{
+"id": "b878de12-d8a6-4b67-bddd-623405950bcf",
+"t": "on the land"
+},
+{
+"id": "89338c42-a117-4392-8466-dc5b2bd0be50",
+"t": "0"
+},
+{
+"id": "4e8f2bb7-c694-41ff-ade1-7788fe19e7e0",
+"t": "1,320"
+},
+{
+"id": "f743b0b0-1953-498c-a13e-eb332ecfb51b",
+"t": "24"
+},
+{
+"id": "6e4d8b2c-56db-4c01-b144-4862f139fd4b",
+"t": "104, 104"
+},
+{
+"id": "5c7c14cc-50c6-4181-b624-b813344dfad5",
+"t": "28"
+},
+{
+"id": "e5cb66ef-20db-4f3a-8eae-b3de0af8273b",
+"t": "609"
+},
+{
+"id": "00166659-cfc5-425d-a5ab-121573984177",
+"t": "a storm, up in the sky"
+},
+{
+"id": "022b3fb6-af6c-4bea-8c60-f3929ea3169e",
+"t": "0.5"
+},
+{
+"id": "755098c0-dec5-4394-98fb-1d9ce1e73081",
+"t": "1,320"
+},
+{
+"id": "b11a7cc8-a03b-418a-b2c4-7a99168bad6b",
+"t": "50"
+},
+{
+"id": "7da05ffe-d299-40fb-8949-ed4d0a5b161f",
+"t": "104, 104"
+},
+{
+"id": "230fd297-ecc5-41b5-9adb-5d78a2ab61c8",
+"t": "54"
+},
+{
+"id": "b7de1366-1c40-469b-a617-85daf5435147",
+"t": "791"
+},
+{
+"id": "e339a93f-d8ee-4f8a-b8b1-3895c29cb2f2",
+"t": "Clouds looked at: every cloud of the world, once in the pass of its depth (the storm’s deck only in a storm)."
+},
+{
+"id": "3f92f64d-d593-44df-aecc-f660098b7b05",
+"t": "Cloud pictures drawn: those in view; in a storm each fair cloud is drawn twice, fair and stormy over it."
+},
+{
+"id": "8ebdbe18-f8eb-4de2-9af5-db75f121154f",
+"t": "Shapes and numbers: what Hazel hands the page in each way, for the first frame of the scene."
+},
+{
+"id": "5366e0c7-833b-4d3c-9411-639ea7a1dc9e",
+"t": "the sky alone, up in the sky"
+},
+{
+"id": "1fb6ef98-7ce5-43fa-b9b0-29925d07a167",
+"t": "the whole frame, up in the sky"
+},
+{
+"id": "5cc4de18-74b6-436d-b290-8b2b0324912d",
+"t": "the sky alone, on the land"
+},
+{
+"id": "808f9ecf-ed0b-4ae0-a2ed-57e005ac9729",
+"t": "the whole frame, on the land"
+},
+{
+"id": "7e13b0eb-6ce8-4d25-b977-94a45946da28",
+"t": "the sky alone, a storm, up in the sky"
+},
+{
+"id": "008f8e9a-6550-4ebb-b2a2-6f739f0434d2",
+"t": "the whole frame, a storm, up in the sky"
+},
+{
+"id": "c68319d6-66cf-4fb4-8db1-1c58dc058444",
+"t": "Pictures from the run: the sky alone, drawn by build 3 onto a canvas of its own, and the whole frame by build 1, in each scene (the job’s artifact, pictures/; every pixel of each the same in all three builds, section 4)."
+},
+{
+"id": "091f906b-b50d-4868-8ee3-6b703f774d10",
+"t": "The two ways differ in exactly what the arrays, cells and actions change: a display list crosses back as a list of shapes, the command buffer is written into the page’s own array, and the buffer is the faster (1.06 to 1.09 against 1.15 to 1.21 times all JavaScript’s)."
+},
+{
+"id": "7c83a188-51c8-47c0-b05c-2a171df2678c",
+"t": "The sky is written once in Hazel, world/draw/Sky.hz: seven definitions, its numbers Floats under use Float in, its types in a preamble of the drawing’s own (world/draw/preamble.hz)."
+},
+{
+"id": "ab5198f0-669b-42f7-b231-c448edb642f4",
+"t": "Two of them hand the sky to the page: shapes, a display list the page paints, and paint, an action that writes the same shapes as numbers into a Float32Array the page made once, which the page replays."
+},
+{
+"id": "72f4de0a-0051-4eb5-8071-d54a932c3017",
+"t": "The rest are plain Float functions both call: where a cloud is, its width, a hill’s outline, a colour’s mix; and clouds, the clouds from the seed."
+},
+{
+"id": "dc9764b4-1fcb-4c1c-a8f8-15c7de6730ea",
+"t": "Figure 3."
+},
+{
+"id": "e1b03f5e-af50-4d17-bec7-585bb43e64db",
+"t": "An illustration of the two ways (build 2 above, build 3 below): the gradient’s and the sun’s numbers are a frame’s up in the sky, the cloud’s and the hill’s made up; the counts are the census’s (section 2)."
+},
+{
+"id": "1a86305a-3602-4620-9f20-f7fbb2e13d96",
+"t": "Either way the page then makes the same canvas calls as skyLayerJS, in the same order, with the same colours and opacities."
+},
+{
+"id": "b9f39ad9-45cb-459b-baf7-1dc4530b3989",
+"t": "The vocabulary, typed, in the drawing’s preamble:"
+},
+{
+"id": "8968b6b2-1bc0-4d52-a9f1-d66a01fd868e",
+"t": "A cloud in the display list, made back to front and turned round at the end (put, inside shapes):"
+},
+{
+"id": "28f399ca-7698-4b3b-bac1-209ab89076a9",
+"t": "The same cloud in the command buffer (pass, inside paint), the places in the buffer Ints, the values Floats:"
+},
+{
+"id": "d399294a-15f6-41ca-8272-ef7bb623fbb3",
+"t": "What writing it taught, each now in Sky.hz’s comments:"
+},
+{
+"id": "a1d5862d-2d86-41f5-bb26-da132a3feaf9",
+"t": "m; e runs m only when m is, by its form, a call of an action builtin."
+},
+{
+"id": "7ab0fa8b-ef86-4f29-92cd-12c1b3deb85b",
+"t": "A step that is an if, or a call of an action of one’s own (pass, hill), is evaluated and dropped, not run: the first version wrote the gradient and, in a storm, the near clouds’ stormy pictures, and nothing else (the call check of section 4 caught it in every view)."
+},
+{
+"id": "e78f84c2-8e92-4033-8dcf-0dd13bbabd3a",
+"t": "Written let _ <- m in e, it runs."
+},
+{
+"id": "d4f9d597-d91a-4973-96a9-90616dd75f05",
+"t": "Hazel’s syntax decides by form (ActSugar.is_action); by type it would have been right."
+},
+{
+"id": "f6ccaaea-2d84-49b5-80ad-ce884e791ce9",
+"t": "Under use Float in, n + 1 is a Float sum, and a Float is no index."
+},
+{
+"id": "ec5b6864-2192-4650-82e2-8f7c617e64bc",
+"t": "So the places in the buffer are written outside it, and the values inside (use Float in …); the display list, which has no places, is under use Float in whole."
+},
+{
+"id": "08903cd7-4306-42aa-8269-6dff3676240c",
+"t": "A 32-bit buffer is fine for what the canvas takes, not for what the sky is made from."
+},
+{
+"id": "62db5345-feb1-4409-abc9-48f9f9c38df1",
+"t": "Chrome takes a point, a picture’s place and an opacity as 32-bit floats anyway, so the buffer’s rounding changes no pixel (section 4); but the clouds’ starts and speeds are doubles, and rounded to 32 bits they would move, so the clouds cross as a list of records in both ways, not as a Float32Array."
+},
+{
+"id": "cc6ca8aa-5183-49d8-a59a-8c0d8d140e31",
+"t": "A constructor reaches the page as {tag, value}, not as compiled code holds it ({$c, $v}); the page’s replay reads tag."
+},
+{
+"id": "168b4b28-1494-4ed4-8f7f-e8e452583db5",
+"t": "Every pixel the same."
+},
+{
+"id": "0f33a387-0f3b-4991-9183-079d91bb95cb",
+"t": "In 18 frames of the sky alone (three scenes, six drifts each) and in a whole frame of each scene, neither Hazel way differs from all JavaScript in a single pixel (360,000 pixels a frame, every channel compared: 0 differ, the largest difference 0)."
+},
+{
+"id": "89ca9e11-6807-4448-aa1a-1ed2e2ec95fb",
+"t": "The all-JavaScript frame drawn twice is the same too, so a frame is drawn the same each time and the check would see a difference of one."
+},
+{
+"id": "2a5e5fdb-d319-4360-8315-a5b9dfb8bd57",
+"t": "scene"
+},
+{
+"id": "2f158556-feee-4a0e-94d0-b470029b8b41",
+"t": "against all JavaScript"
+},
+{
+"id": "97e3945b-f162-4c19-9a06-9e7fe4d925fc",
+"t": "sky alone: frames"
+},
+{
+"id": "3c4ea61f-3485-4567-865b-c862c343ac72",
+"t": "pixels differing (most in a frame)"
+},
+{
+"id": "44876382-9245-4d72-9378-5c0ddb6fce29",
+"t": "largest difference"
+},
+{
+"id": "8b6b5cb0-50c2-4bc0-82a9-75ab6d1f3dff",
+"t": "whole frame: pixels differing"
+},
+{
+"id": "bc11b157-fa6e-4601-bc33-3f3a96606aca",
+"t": "largest difference"
+},
+{
+"id": "9b911f94-72f9-446e-9e90-86e63484f5a4",
+"t": "up in the sky"
+},
+{
+"id": "51b845b0-d9e1-4dea-8760-0744a8bb6890",
+"t": "2 · display list"
+},
+{
+"id": "2872a2b2-abfc-4b73-bdeb-789cb5017a8b",
+"t": "6"
+},
+{
+"id": "fcda2a4c-1e04-4524-b516-c3a0a253eef9",
+"t": "0"
+},
+{
+"id": "845b1813-08be-4f41-b315-8629deddde58",
+"t": "0"
+},
+{
+"id": "852a3e69-e87e-4299-bf58-cfd16f97a8e0",
+"t": "0"
+},
+{
+"id": "b709074c-30c1-45e5-becc-29193071079d",
+"t": "0"
+},
+{
+"id": "072bdb79-f9f0-4072-b4fc-e638a9772c54",
+"t": "up in the sky"
+},
+{
+"id": "2b8b532b-0f0f-46ff-b505-8db2646787c9",
+"t": "3 · command buffer"
+},
+{
+"id": "8dba7641-7593-46c7-a079-35ed8e55dd63",
+"t": "6"
+},
+{
+"id": "fcbd1178-c4f1-4d98-b612-735141262eea",
+"t": "0"
+},
+{
+"id": "068a00eb-3e6a-42f9-92cc-19ff909e903a",
+"t": "0"
+},
+{
+"id": "93a18a1a-8025-4f3e-86af-2ce844bf2c3f",
+"t": "0"
+},
+{
+"id": "139e6621-2d5d-43cb-9dc7-80dd64260329",
+"t": "0"
+},
+{
+"id": "6e130080-8a70-437c-8386-46efac091f7d",
+"t": "up in the sky"
+},
+{
+"id": "878f05c5-5368-4712-a2a6-b82b082a785e",
+"t": "1 · all JavaScript, drawn again"
+},
+{
+"id": "bdb95a6d-9cf4-4fab-86f4-00f04271b8c8",
+"t": "0"
+},
+{
+"id": "f6f937b7-6e6b-475f-b900-8ea2d18505b9",
+"t": "0"
+},
+{
+"id": "b7b114f1-5a79-4c1b-ab42-60346d933713",
+"t": "on the land"
+},
+{
+"id": "906a7b19-7d89-4ce1-bad9-ad785f50959a",
+"t": "2 · display list"
+},
+{
+"id": "29bba59f-4b9b-4fa9-b9f8-f0e8af5972e6",
+"t": "6"
+},
+{
+"id": "d214cb57-952b-46fa-be9b-ff2d8bf03437",
+"t": "0"
+},
+{
+"id": "e1b96899-d91a-462f-b10e-29d83a823e30",
+"t": "0"
+},
+{
+"id": "e406a579-b8f2-40b2-9eba-258e2e7ebbe7",
+"t": "0"
+},
+{
+"id": "81958480-a47b-4ec9-abc1-722d50f9dcca",
+"t": "0"
+},
+{
+"id": "da25a164-5def-4567-a78e-aa69d0cefceb",
+"t": "on the land"
+},
+{
+"id": "a35317a9-86db-4473-915f-3dae5d1ac1ed",
+"t": "3 · command buffer"
+},
+{
+"id": "9c21f512-720b-4d7c-929d-e72750fd10cb",
+"t": "6"
+},
+{
+"id": "dc50295a-4f02-4aaf-b6ec-808d167c68eb",
+"t": "0"
+},
+{
+"id": "f378c596-ac13-4bc2-9987-5ee1cea3d7e7",
+"t": "0"
+},
+{
+"id": "514c6009-fc5d-48e4-9306-2ad5dd7b5030",
+"t": "0"
+},
+{
+"id": "393afc46-9f03-4972-a33d-d61ea606feab",
+"t": "0"
+},
+{
+"id": "39412195-acbb-40d9-8d33-7b9bd230d138",
+"t": "on the land"
+},
+{
+"id": "58e04ea5-ac36-47b8-a485-0c28eaad8ab9",
+"t": "1 · all JavaScript, drawn again"
+},
+{
+"id": "331031c1-a822-4d86-9232-6a8c5b050cd1",
+"t": "0"
+},
+{
+"id": "b5090b87-0386-4fd7-80f5-54a8b5e46805",
+"t": "0"
+},
+{
+"id": "5a07e771-d1a3-4520-b4e3-68e8e5f49665",
+"t": "a storm, up in the sky"
+},
+{
+"id": "03ae85ca-b8b1-486a-9aa3-ebf3229f2558",
+"t": "2 · display list"
+},
+{
+"id": "9dfd5b8d-dd94-45e9-90d2-ccc8e60b98b1",
+"t": "6"
+},
+{
+"id": "e5191be7-61be-4aa5-9df5-aa44bcc33c52",
+"t": "0"
+},
+{
+"id": "3973c8a0-7d13-4b83-83a1-4ba728511858",
+"t": "0"
+},
+{
+"id": "ba8bce43-3b85-4df9-97a5-2622925e9d9f",
+"t": "0"
+},
+{
+"id": "98ea8bd9-dacb-47ec-8433-1c86d53d6d1d",
+"t": "0"
+},
+{
+"id": "e88d433d-ddb8-4e34-95f2-39d61ed03d01",
+"t": "a storm, up in the sky"
+},
+{
+"id": "cc7bdc9a-7868-448b-b202-cd219286dacb",
+"t": "3 · command buffer"
+},
+{
+"id": "ffe1fb9f-788d-4c6b-a752-7f102411bb0f",
+"t": "6"
+},
+{
+"id": "425b2d5f-a2f1-4d00-9346-3b79aa0b52f0",
+"t": "0"
+},
+{
+"id": "0a0be099-3842-4034-890c-25d7eb713d7c",
+"t": "0"
+},
+{
+"id": "1f1e0a44-c9d9-4ff2-9128-8bff2e168003",
+"t": "0"
+},
+{
+"id": "bebc1278-4bbf-480d-9129-6ee9c59efe3b",
+"t": "0"
+},
+{
+"id": "1df1ebbb-b2a0-4b0c-934e-0af84e52c1cf",
+"t": "a storm, up in the sky"
+},
+{
+"id": "37caf7c7-598b-4bc8-9f0e-4a37a5a5aef3",
+"t": "1 · all JavaScript, drawn again"
+},
+{
+"id": "fe95241d-badd-4d0c-948a-571c660a682d",
+"t": "0"
+},
+{
+"id": "4ef4513c-b8f4-49e8-b2e4-af27a7388fa3",
+"t": "0"
+},
+{
+"id": "2c4936cc-3ad0-4ea8-b6c8-b397588bc3aa",
+"t": "How, on the runner (node/sky-frames-page.js): the sky alone is drawn three ways onto three canvases of its own, the page’s size, from the same view, camera, storm and drift, and each read back whole (getImageData)."
+},
+{
+"id": "f447d296-3784-426a-8d59-7a4a9bb51ff3",
+"t": "A whole frame is drawn by draw() on the page’s canvas with the sky each way, from the same state: the frame’s clock (the page’s performance.now is tied to its frame), the clouds’ drift, the lightning and the birds put back as they were, and the page’s random numbers the same sequence each time; each scene is drawn 160 times first, so that the pictures near the view are painted, the roots grown, and whatever a frame eases toward has come to rest before the frames compared (below)."
+},
+{
+"id": "be2bef6a-7ab1-4a67-bd78-986e05f666f5",
+"t": "A frame must be drawn the same each time for the whole-frame check to mean anything."
+},
+{
+"id": "20857aab-5f6d-4007-9c29-c2ac1251d0a0",
+"t": "The second run (46446339561) found 18 pixels on the land differing by up to 3 between the all-JavaScript frame and every frame drawn after it, the all-JavaScript frame drawn again among them: a great tree’s hollow eases open or shut by 15% each time a frame is drawn, and a dozen draws had not let it come to rest."
+},
+{
+"id": "f7d0eb5e-8269-450d-b421-ee6bbfb7b407",
+"t": "The check now draws each scene 160 times before comparing, and every frame since is the same (the table above)."
+},
+{
+"id": "82dcace5-6aa1-4f5f-9b91-2060312b8ac4",
+"t": "And the calls, before any browser (node/sky-check.mjs, in Node, in the same job and on the laptop): the page’s own sky code, cut from world/app.js between two markers and run as it is, against Hazel’s two ways, on a canvas that writes down every call with the colour and opacity it is drawn in."
+},
+{
+"id": "f3484918-bc7e-441e-8f0a-d3a03f9adeb8",
+"t": "In 189 views (three view sizes, seven heights, three storms, three places across), 8,809 drawing calls in all: the display list makes the same calls in all 189, number for number; the command buffer the same in all 189 as 32-bit floats, which is how Chrome takes them (0 the same as doubles)."
+},
+{
+"id": "ab97c8a0-8cbb-483a-9070-287ed5ba235b",
+"t": "And Sky.clouds gives every number of the page’s skyClouds to the bit, for 4 seeds (1,320 clouds, ten numbers each; 0 differ)."
+},
+{
+"id": "df4c0a7c-af88-462c-aa72-f4ce759efd1c",
+"t": "Whole frames take 2.28 to 5.45 ms on the runner in the all-JavaScript app (build 1)."
+},
+{
+"id": "fc76a962-a753-49bf-ab6e-da170e3c871f",
+"t": "With the sky in Hazel they take 0.99 to 1.02 times as long with the command buffer (build 3), as close as the all-JavaScript frame comes to itself when it is measured again last (0.98 to 1.00 times); and 1.01 to 1.03 times with the display list (build 2), what its sky adds."
+},
+{
+"id": "2e998364-62b2-4f8a-b7da-410572cd8b3f",
+"t": "The sky is 12 to 25% of a frame; what the Hazel ways add to it (section 6) is 0.7 to 2.0% of a frame with the command buffer and 1.7 to 5.4% with the display list."
+},
+{
+"id": "974bb955-bd17-49ed-800f-e04e32871b94",
+"t": "Figure 4."
+},
+{
+"id": "7a2cb59a-893b-491a-a3a9-75e391faac42",
+"t": "Builds 1, 2 and 3 (hazeljs-examples trial/908-drawing 525b0ce; Hazel trial/915-cells-speed 1b6ff6fef0), the sky-frames job’s run 46447408132 on a GitHub runner (AMD EPYC 9V74 80-Core Processor, Chrome 158.0.8127.36, headless): whole frames, 800 by 450 pixels, from the saved world, the camera fixed in each scene; ms a frame, the median of 15 rounds of 60 frames, each frame’s drawing finished inside its time; the whisker, the fastest and slowest round."
+},
+{
+"id": "7c290a91-fedb-488a-9530-650a112fb7e0",
+"t": "Each build’s rounds in a block of their own, the collector run before each block, in the order 1, 3, 2, 1 again."
+},
+{
+"id": "e8875c58-5ab2-4d6d-95b5-f5ec4f4e5e4b",
+"t": "scene"
+},
+{
+"id": "f91bf27d-b30a-43dc-9835-bb10b2823909",
+"t": "build"
+},
+{
+"id": "773acc28-85a2-482b-bb95-e6223476f7d0",
+"t": "ms a frame (median)"
+},
+{
+"id": "eb216b7b-8a0d-4924-9c20-3bd63822ecfa",
+"t": "its rounds, fastest to slowest"
+},
+{
+"id": "2cbcf4af-7945-46bd-a5e4-a195f69fb5ee",
+"t": "of which draw()"
+},
+{
+"id": "6a815d64-19b2-49bc-8fa3-6e04bf2db945",
+"t": "× all JS"
+},
+{
+"id": "25463290-ff70-4fc8-851a-c6edd03742ab",
+"t": "fps"
+},
+{
+"id": "97e6c6b9-7ba7-40d3-9ecd-671140fae677",
+"t": "up in the sky"
+},
+{
+"id": "beb20fff-0363-4819-a58a-845112dd1814",
+"t": "1 · all JavaScript"
+},
+{
+"id": "00b6e852-a39b-4e1c-b966-b7bc8a760930",
+"t": "2.283"
+},
+{
+"id": "82d9bfdd-f3f7-4250-90b6-0ff93d2ff1d9",
+"t": "2.253 to 2.735"
+},
+{
+"id": "4ccc16cb-7d7f-402b-9ee9-3691f516bc6d",
+"t": "0.578"
+},
+{
+"id": "d7813d03-d355-4d43-91d0-656f2d6db30b",
+"t": "1×"
+},
+{
+"id": "dc2d44b9-03a4-4945-85b7-867e6a06058a",
+"t": "438"
+},
+{
+"id": "179601ea-ac1a-4b14-8696-a2b28f89dfc1",
+"t": "up in the sky"
+},
+{
+"id": "078048b2-5226-4022-bb47-e94af7719ae6",
+"t": "2 · display list"
+},
+{
+"id": "5a517796-67f7-4b13-84f9-7944d37f12f8",
+"t": "2.360"
+},
+{
+"id": "2c17a0ff-4ade-47e3-a55a-7fb6c471d0ca",
+"t": "2.320 to 3.032"
+},
+{
+"id": "eb853a7b-6695-4049-8ae9-a14583d4b889",
+"t": "0.652"
+},
+{
+"id": "66ade03e-edcc-41e1-8ea9-adb105aa6fc1",
+"t": "1.03×"
+},
+{
+"id": "fdeecf33-01ab-4943-ab13-55f3ed15bc53",
+"t": "424"
+},
+{
+"id": "dec51f24-824e-4891-bc82-7b678178af63",
+"t": "up in the sky"
+},
+{
+"id": "c69018ef-44a9-42d6-9d51-91b3809edbec",
+"t": "3 · command buffer"
+},
+{
+"id": "8d24491e-6ca3-4c46-859f-c21218a1101a",
+"t": "2.332"
+},
+{
+"id": "d2861b40-cb48-42e2-8e22-948b6d0f7ac3",
+"t": "2.283 to 2.890"
+},
+{
+"id": "e3f82f51-2b48-4b25-84a3-76f6d5c80721",
+"t": "0.610"
+},
+{
+"id": "d8126c2e-6910-489d-8cbb-d2e4f72ed707",
+"t": "1.02×"
+},
+{
+"id": "78210a43-e575-47f1-8588-6b2a8fb04d93",
+"t": "429"
+},
+{
+"id": "98a76c40-8310-4ed1-899f-1ec1ef66c141",
+"t": "up in the sky"
+},
+{
+"id": "84f472db-57ec-419b-8dcf-7bea226cfd8c",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "49ea0c0b-7114-4087-9ba5-4b8d82a742df",
+"t": "2.277"
+},
+{
+"id": "1056f951-b291-4fa0-810e-2bfa3eec74a9",
+"t": "2.232 to 2.818"
+},
+{
+"id": "15c99f4e-d0e0-4b4e-a097-57fec37ede08",
+"t": "0.567"
+},
+{
+"id": "757aa2cf-b294-4e10-a9da-4ca695a304d3",
+"t": "1.00×"
+},
+{
+"id": "d680454e-e2d0-4d85-98d4-70aaef2af994",
+"t": "439"
+},
+{
+"id": "36d5923e-aef9-4284-b0c1-c1bb61d05406",
+"t": "on the land"
+},
+{
+"id": "f56457b8-2bd8-4fe6-993d-4176588a17da",
+"t": "1 · all JavaScript"
+},
+{
+"id": "7580b6cd-940a-4da7-984f-22cafe6225ff",
+"t": "5.453"
+},
+{
+"id": "c1285825-4dbc-40b0-9256-4ec3b9810473",
+"t": "5.228 to 6.397"
+},
+{
+"id": "eed95d20-e6cd-4800-844b-d40122833209",
+"t": "1.285"
+},
+{
+"id": "6d11ed1b-245b-42d2-89b0-0d0a9d75c25c",
+"t": "1×"
+},
+{
+"id": "dcd04b7e-51ea-4232-8b9d-c1a2288600ff",
+"t": "183"
+},
+{
+"id": "ff2fdd3b-de7e-4904-b801-ae0bea0230b3",
+"t": "on the land"
+},
+{
+"id": "667807e6-cb71-4b81-9081-741d787e04e9",
+"t": "2 · display list"
+},
+{
+"id": "bba083da-e5b7-4293-aef2-84e99ec8f469",
+"t": "5.498"
+},
+{
+"id": "344eaa0f-2595-4ccb-93d9-94e3234af1f1",
+"t": "5.415 to 6.340"
+},
+{
+"id": "e9240d28-2e53-4904-bdb4-f88112b2dbc0",
+"t": "1.352"
+},
+{
+"id": "6e891adf-17ee-4937-bff0-c4f5e8bfa70e",
+"t": "1.01×"
+},
+{
+"id": "180282cf-a9fa-47b2-8383-93d6258e5037",
+"t": "182"
+},
+{
+"id": "9145205a-5959-413a-8615-1edff8d7139c",
+"t": "on the land"
+},
+{
+"id": "2dc867b7-79c0-404b-adab-1d8871882569",
+"t": "3 · command buffer"
+},
+{
+"id": "0480f7c6-c46c-4175-a191-cc89303a756e",
+"t": "5.418"
+},
+{
+"id": "53fcc596-bef5-4ed8-a72f-87dbe15fe1c2",
+"t": "5.328 to 6.537"
+},
+{
+"id": "3995c717-a983-4284-9179-200076992c04",
+"t": "1.288"
+},
+{
+"id": "28445631-62ce-4f5d-ac65-20db5ef8e79e",
+"t": "0.99×"
+},
+{
+"id": "0905424c-dc31-4ae6-b39d-b644eb85a373",
+"t": "185"
+},
+{
+"id": "3f942647-c987-4e57-820b-a1caf21abf1f",
+"t": "on the land"
+},
+{
+"id": "a5f3644e-2213-4ba6-bdea-f7414d1402e9",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "08cc94da-72cc-48fa-a0dd-2c03a1631730",
+"t": "5.363"
+},
+{
+"id": "bb0995ae-647a-425a-a1f9-30dab3e0b2d6",
+"t": "5.255 to 6.535"
+},
+{
+"id": "8c85fc77-621a-40d9-8e4d-99184f2e1a74",
+"t": "1.253"
+},
+{
+"id": "df252dbd-f135-4a79-9d32-d6c8fcf48b95",
+"t": "0.98×"
+},
+{
+"id": "cf8c49f5-ec70-4479-b18d-d970c4fb62eb",
+"t": "186"
+},
+{
+"id": "c65bee51-6a1c-48bd-bd23-272393609262",
+"t": "a storm, up in the sky"
+},
+{
+"id": "85d6ba00-49da-47ee-baa7-95412e70e411",
+"t": "1 · all JavaScript"
+},
+{
+"id": "84c9a2c7-de0a-4ff0-9f3e-d795af2137b4",
+"t": "2.695"
+},
+{
+"id": "af5e47f4-5c34-4cbe-a685-7c0cbba612e2",
+"t": "2.652 to 4.102"
+},
+{
+"id": "86af267d-e59d-4021-9f92-5a2d342268e9",
+"t": "0.647"
+},
+{
+"id": "8cd62837-7bbf-440f-96c2-1e8e8877117b",
+"t": "1×"
+},
+{
+"id": "43070b17-7938-4442-85f7-e96f958abf43",
+"t": "371"
+},
+{
+"id": "bc2b7c0a-701e-4ee3-ab13-3a2cfe5aee21",
+"t": "a storm, up in the sky"
+},
+{
+"id": "3ccc82ec-6d10-4c62-9dcc-5a517ce33fd6",
+"t": "2 · display list"
+},
+{
+"id": "19fb0ce4-889c-4e47-bf3b-011dcadec54d",
+"t": "2.752"
+},
+{
+"id": "06670a2a-45e1-4598-b08e-be6365d80200",
+"t": "2.697 to 3.328"
+},
+{
+"id": "1fba53bc-49e7-4578-9f6d-8cd6ff919c90",
+"t": "0.722"
+},
+{
+"id": "b52f0da2-4cd6-43b6-ac6b-146931427039",
+"t": "1.02×"
+},
+{
+"id": "3ad30710-92d6-4818-bc06-5f898ab66398",
+"t": "363"
+},
+{
+"id": "ab9b6616-c93e-422f-9e81-6a1ab7b48a8c",
+"t": "a storm, up in the sky"
+},
+{
+"id": "dac5e472-7d39-4a80-a7e0-66c0b9a20e40",
+"t": "3 · command buffer"
+},
+{
+"id": "2ae31e75-3bb7-41d9-b67f-0f1ec84aeda2",
+"t": "2.740"
+},
+{
+"id": "c96f4727-109e-4037-8473-b84ac106c9d0",
+"t": "2.678 to 3.398"
+},
+{
+"id": "7e1c51e6-e231-465a-af72-365987b244ee",
+"t": "0.688"
+},
+{
+"id": "94586dcb-a3b4-49a9-b408-10d0602faf4a",
+"t": "1.02×"
+},
+{
+"id": "a478851d-7650-45f2-82b3-3df0cccf7e52",
+"t": "365"
+},
+{
+"id": "5d748572-6925-416f-9884-20a15688c1d6",
+"t": "a storm, up in the sky"
+},
+{
+"id": "db45e7b5-72bf-418c-b9d6-d0e2e83a2297",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "5942fc5c-77b4-46e4-bb4a-f2e52d739a88",
+"t": "2.658"
+},
+{
+"id": "865b78f1-856f-4336-aab0-4565b292720a",
+"t": "2.605 to 3.178"
+},
+{
+"id": "8585edf3-9bbd-46a3-ba80-187a5916d9d2",
+"t": "0.640"
+},
+{
+"id": "2c975e07-3fc6-483a-a40b-b4d1392eba70",
+"t": "0.99×"
+},
+{
+"id": "39fb2d08-0031-44d5-8e63-3847fc014e55",
+"t": "376"
+},
+{
+"id": "63c8b8b8-43f1-42c1-96ab-a062dd1af87b",
+"t": "At these times every frame leaves most of a 60 fps frame (16.7 ms) free: the all-JavaScript app’s land scene, the slowest, runs at about 183 fps with nothing else to do."
+},
+{
+"id": "78be97e0-1b2e-4435-b17f-f12a22af6536",
+"t": "The frames here are drawn by a headless Chrome on the runner, whose canvas is drawn by the processor (no graphics card): finishing the drawing is most of a frame (section 7), and a browser on a laptop or a tablet will divide a frame differently."
+},
+{
+"id": "d39de257-379b-4201-91f2-85cdde5f8667",
+"t": "The control, the all-JavaScript app on the pages’ own program (rules-aot.json, compiled by the hazeljs branch’s library) rather than Hazel’s trial: 5.375 ms a frame on the land (build 1 here: 5.453), 2.620 in the storm (2.695)."
+},
+{
+"id": "e98903bb-9ced-4e68-9cf6-7628c02c00fa",
+"t": "The sky alone takes 0.515 to 0.687 ms a frame in the all-JavaScript app, nearly all of it the canvas’s: its calls and finishing the drawing."
+},
+{
+"id": "fd4e36d9-1dfc-488c-addd-e265915acfb9",
+"t": "With the command buffer it takes 1.06 to 1.09 times as long, 0.038 to 0.052 ms more; with the display list 1.15 to 1.21 times, 0.090 to 0.145 ms more."
+},
+{
+"id": "4d0ff21d-4677-41de-854b-83d8f75f837f",
+"t": "Hazel’s own part, its call from the page with the converters, is 1.44 to 1.57 times JavaScript’s own computing with the command buffer and 2.22 to 2.33 times with the display list."
+},
+{
+"id": "6cf0c26e-86f2-4074-aeea-38e72a90f574",
+"t": "The page’s replay is the canvas’s part, the same calls as the JavaScript’s, and takes the JavaScript’s time less its computing."
+},
+{
+"id": "090e2a85-0f1b-4949-b0cb-84cc52e72871",
+"t": "Figure 5."
+},
+{
+"id": "cbcfb048-3d5a-4228-be02-60ea3575a9ca",
+"t": "Builds 1, 2 and 3, run 46447408132 (as figure 4): the sky alone on the page’s canvas, ms a frame, the median of 15 rounds of 60 frames, each frame’s drawing finished inside its time."
+},
+{
+"id": "082d300e-21d1-4f89-90a2-6fc96c99fd61",
+"t": "Each way’s own computing is measured in a loop of its own: build 1’s with its canvas a stub (each call to it does nothing), builds 2 and 3 the Hazel call alone; the rest of each bar is the whole less that part."
+},
+{
+"id": "2fc54940-062b-4c3c-92d2-3c20a1be027c",
+"t": "scene"
+},
+{
+"id": "2b513f9d-2124-4b78-8cab-d12217664229",
+"t": "build"
+},
+{
+"id": "9fff87f4-7012-45ea-ad51-fe3c2429df75",
+"t": "the sky, ms a frame"
+},
+{
+"id": "82e1cb2f-d4a6-41e2-b7d9-7f9b5280a818",
+"t": "its rounds"
+},
+{
+"id": "0917ed30-853e-44cd-beaa-ad2b5b722795",
+"t": "its own computing"
+},
+{
+"id": "75bce6f8-5bca-4eb4-86d6-0cd6422d8514",
+"t": "the page’s replay"
+},
+{
+"id": "1fa23c28-a348-4a83-972a-030845ef73b2",
+"t": "× all JS"
+},
+{
+"id": "ea115fe1-2ecc-4460-9299-ee3ee82494c5",
+"t": "own computing × JS’s"
+},
+{
+"id": "0028be77-a5ff-4377-90a2-777f2b4ab759",
+"t": "up in the sky"
+},
+{
+"id": "bc3dfabb-f28e-41fc-be96-7345ed08e0ba",
+"t": "1 · all JavaScript"
+},
+{
+"id": "fa350a7c-c162-48d6-8930-bea0e99fa12c",
+"t": "0.515"
+},
+{
+"id": "881c9518-0fdb-4d0f-ae79-d617caa87d83",
+"t": "0.510 to 0.528"
+},
+{
+"id": "552fccbb-a8db-4c43-bfae-9a7e49d77d0a",
+"t": "0.050"
+},
+{
+"id": "549daf2d-4b2e-43af-9ebb-264fcb24f9df",
+"t": "1×"
+},
+{
+"id": "8e4e524d-9ce6-4d4e-ae57-24cdd65c70e6",
+"t": "1×"
+},
+{
+"id": "c707c55d-2e11-41da-b280-ec3902732a5f",
+"t": "up in the sky"
+},
+{
+"id": "2263cd12-28e9-41c9-88b3-6c096bb95b73",
+"t": "2 · display list"
+},
+{
+"id": "120b78f6-c2bd-4ad6-b819-634ce1485121",
+"t": "0.605"
+},
+{
+"id": "82b93126-583f-49e6-93b4-5984f5fe2ba6",
+"t": "0.578 to 1.000"
+},
+{
+"id": "02575885-ebd5-4171-91ce-71b2441b5606",
+"t": "0.117"
+},
+{
+"id": "1eb3ec74-bb6d-41a5-a7ce-9c34b38e3d10",
+"t": "0.467"
+},
+{
+"id": "95cad040-7fa3-4df0-94b8-a3f77820577e",
+"t": "1.17×"
+},
+{
+"id": "eb1d10ce-1883-4f49-95f1-cebe88eb59e7",
+"t": "2.33×"
+},
+{
+"id": "439a0745-a531-4c33-a132-45c4f58e52c3",
+"t": "up in the sky"
+},
+{
+"id": "13020ae0-eed0-476f-a4fb-f93d6ac81408",
+"t": "3 · command buffer"
+},
+{
+"id": "61cd112f-c72e-41eb-9333-58e40f235fec",
+"t": "0.562"
+},
+{
+"id": "5f135006-d455-4778-a895-b68fee9ccf15",
+"t": "0.543 to 0.695"
+},
+{
+"id": "bb8ddfdc-4804-4afa-a2f0-329917cdb921",
+"t": "0.078"
+},
+{
+"id": "f9bb974b-0248-45ec-8c91-20b66c2e3826",
+"t": "0.465"
+},
+{
+"id": "0b22dfb4-1fa6-4b8f-8726-1b8f1051d240",
+"t": "1.09×"
+},
+{
+"id": "64b48716-2a57-43ce-899a-bcab30cfd3ae",
+"t": "1.57×"
+},
+{
+"id": "ac5b96ab-fe61-4eff-9bf4-ec510511b3d8",
+"t": "on the land"
+},
+{
+"id": "98d12471-9d6c-4253-bee9-9830d9967b64",
+"t": "1 · all JavaScript"
+},
+{
+"id": "1a36bc32-f664-4c4f-a567-4a2e3359e399",
+"t": "0.632"
+},
+{
+"id": "0511d128-1015-4be7-8de0-9d8eae40e0cc",
+"t": "0.627 to 0.637"
+},
+{
+"id": "0de87216-e2d3-467c-9947-64d9f804859b",
+"t": "0.053"
+},
+{
+"id": "e81b96a5-4a69-480a-8a18-807bae5ed7a2",
+"t": "1×"
+},
+{
+"id": "dd3b828c-a3c2-4ca4-8f94-6a9150c0d1f5",
+"t": "1×"
+},
+{
+"id": "7cca2805-dcd7-48dc-ae2e-3b8665cc5921",
+"t": "on the land"
+},
+{
+"id": "0ae65cfa-1fb0-44aa-966e-6c934c5a4ec2",
+"t": "2 · display list"
+},
+{
+"id": "ca62a216-608d-4a3a-b0fa-02279877f9dd",
+"t": "0.725"
+},
+{
+"id": "46789e79-22ea-45e2-885f-1642aabe01b6",
+"t": "0.697 to 0.973"
+},
+{
+"id": "b0dd77b9-2568-40b4-b953-5a3f7178b574",
+"t": "0.120"
+},
+{
+"id": "a46c2d50-e28c-4724-87f5-39545265fedc",
+"t": "0.582"
+},
+{
+"id": "aced7314-873a-4d44-8d79-64fb6bf5af79",
+"t": "1.15×"
+},
+{
+"id": "6dbb8d32-9ba8-4e6f-9add-041b7d5f25a1",
+"t": "2.25×"
+},
+{
+"id": "b3cf954b-4794-4cd8-bbf9-9402f19383a3",
+"t": "on the land"
+},
+{
+"id": "d4abff02-5cae-4f95-9d43-4d8d0d1b1d0e",
+"t": "3 · command buffer"
+},
+{
+"id": "2aebb0ef-d64a-46dd-9f81-d431b3dc859a",
+"t": "0.670"
+},
+{
+"id": "bb15d32c-7fc4-4ab5-8842-b9dd6650b175",
+"t": "0.665 to 0.687"
+},
+{
+"id": "53523aac-bc09-4377-88f0-b51e80075fe1",
+"t": "0.080"
+},
+{
+"id": "d9dfce27-89ca-43b4-9a59-51d504a776a9",
+"t": "0.580"
+},
+{
+"id": "6d6a4aea-254b-4527-94b5-fc92c575817c",
+"t": "1.06×"
+},
+{
+"id": "8ae4a1e7-c55e-47be-a4a0-e0c21803a116",
+"t": "1.50×"
+},
+{
+"id": "8dad71d1-bb61-4e09-9869-173661c5d23e",
+"t": "a storm, up in the sky"
+},
+{
+"id": "b0edbf51-2bf9-48b2-b77c-a7b590c07175",
+"t": "1 · all JavaScript"
+},
+{
+"id": "a41bf346-bb5f-43a5-9260-fe97fc951a50",
+"t": "0.687"
+},
+{
+"id": "60b41f0e-6698-402e-982a-87c6a735b561",
+"t": "0.682 to 0.690"
+},
+{
+"id": "c304c19c-0cf6-46ac-87fb-e94098f4900b",
+"t": "0.068"
+},
+{
+"id": "8260fd64-1956-4ca4-b1d1-a7cebe5a76af",
+"t": "1×"
+},
+{
+"id": "1c922e1d-7b14-4882-b6b5-5ee09d2a61c1",
+"t": "1×"
+},
+{
+"id": "7bd98b71-62ac-42af-9ed6-491fc45e25cc",
+"t": "a storm, up in the sky"
+},
+{
+"id": "aec89d38-75d0-4eac-9b53-aedce2c248ab",
+"t": "2 · display list"
+},
+{
+"id": "3028a229-e3e3-4c00-bd90-2d21b32ae006",
+"t": "0.832"
+},
+{
+"id": "292259ed-d66e-42e7-8a36-f77108712a38",
+"t": "0.762 to 1.532"
+},
+{
+"id": "10303048-0985-4351-bcb9-3fb8ae39dd1d",
+"t": "0.152"
+},
+{
+"id": "c375e09a-fa17-484f-ac9f-bc71ffdd4a91",
+"t": "0.647"
+},
+{
+"id": "c0c63799-be9a-4d12-961a-1a006f1370db",
+"t": "1.21×"
+},
+{
+"id": "d8089d2b-6730-4586-bf87-d13c5f669487",
+"t": "2.22×"
+},
+{
+"id": "fdf28735-155f-4a8e-a068-2a6867c856fe",
+"t": "a storm, up in the sky"
+},
+{
+"id": "2710b22e-d863-469d-808f-41bb2235c5bd",
+"t": "3 · command buffer"
+},
+{
+"id": "0d390384-5ccf-4387-aae4-cc506036d1fd",
+"t": "0.738"
+},
+{
+"id": "6bcbb986-1fd0-498f-8c0e-c0b38f0f10cf",
+"t": "0.733 to 0.745"
+},
+{
+"id": "2b0ad940-9b72-4b04-b657-f820afe841e5",
+"t": "0.098"
+},
+{
+"id": "cd1824b0-e79b-4352-99a8-3c7cb9377cc3",
+"t": "0.625"
+},
+{
+"id": "56b9d3f6-cdac-4688-ab48-d132e75c5365",
+"t": "1.08×"
+},
+{
+"id": "fd2b1146-ab64-4ec4-abd9-0547eb3f1d10",
+"t": "1.44×"
+},
+{
+"id": "f050879f-0f51-4b5d-85c3-ffabac5f411b",
+"t": "JavaScript’s own computing, with the canvas a stub, still makes a gradient object and calls a method for each drawing call that does nothing; its true share is a little less."
+},
+{
+"id": "fbe87313-dad1-4b76-8047-27480940ae0b",
+"t": "Hazel’s part includes the converters that carry the view and the clouds in (the clouds are the same list each frame, made once from the seed) and, for the display list, the list out."
+},
+{
+"id": "78ea2d6a-bcd2-4d06-8258-941f6c47ca1d",
+"t": "JavaScript’s own computing includes the bookkeeping of cloudArt’s pictures (the last used kept last), which in the Hazel ways comes in the page’s replay."
+},
+{
+"id": "5f8afae0-8b43-417d-a297-167e9ffe2395",
+"t": "Profiled, Hazel’s part is mostly the compiled sky itself, and 57% of that is one function, where a cloud is (cx, called for every cloud in its depth’s pass); the compiled sky alone takes 1.23 times the JavaScript’s own computing, and the converters at the call (15% of Hazel’s part), the collector and Hazel’s runtime take the command buffer’s part to 1.55 times."
+},
+{
+"id": "56280ab4-0df7-45d3-adfb-62e6362b47a2",
+"t": "The display list’s extra is the cost of making it: its cells and records, fold_left’s calls through the runtime, the collector, and the list out to the page."
+},
+{
+"id": "0af4b1bc-4732-49cb-b9cb-1f619463c93b",
+"t": "Drawn, every way’s sky is mostly the canvas finishing the drawing, the same in all three."
+},
+{
+"id": "db97a195-727e-470b-90c6-4671c5fdbc16",
+"t": "Figure 6."
+},
+{
+"id": "c78c90a1-00f4-468b-b565-56ca65135408",
+"t": "Builds 1, 2 and 3, run 46447408132: the storm’s scene, each way’s own computing alone (build 1 with its canvas a stub; builds 2 and 3 the Hazel call), 21 rounds of 60 frames under Chrome’s sampling profiler (a sample each 50 µs), each sample’s time put to the script it is in."
+},
+{
+"id": "25e9b6f2-6dc0-4412-a7bf-66e681547045",
+"t": "ms of samples, by script"
+},
+{
+"id": "b3702291-1afe-4494-a189-1b4ab8115263",
+"t": "1 · all JavaScript"
+},
+{
+"id": "da0c6e6e-cc8e-4742-a073-533c99786457",
+"t": "2 · display list"
+},
+{
+"id": "ec264173-edb5-4851-aa08-2987539c4d22",
+"t": "3 · command buffer"
+},
+{
+"id": "3e9d7314-bce2-4a21-b162-c8dd8d144eac",
+"t": "the compiled sky"
+},
+{
+"id": "057bf440-f9e4-46e2-9d46-978a5494bde8",
+"t": "0.0"
+},
+{
+"id": "22e780d4-7f1b-4370-b5cd-49619bc032f4",
+"t": "144.6"
+},
+{
+"id": "2853ca70-5639-46f9-8c42-a8fd766c61ed",
+"t": "114.5"
+},
+{
+"id": "0761a4ad-5530-41dd-9649-42852ffe6e76",
+"t": "Hazel’s runtime"
+},
+{
+"id": "d69c31d6-28f5-4ff6-9377-bb1abbb16fd4",
+"t": "0.0"
+},
+{
+"id": "1342ffc1-d344-45c5-b9d1-c127052970dd",
+"t": "19.0"
+},
+{
+"id": "58c910bb-4200-43a3-9900-2484c5b71094",
+"t": "5.0"
+},
+{
+"id": "0c9acec4-2806-49f7-ae19-0fc6ae911e7b",
+"t": "the converters"
+},
+{
+"id": "3dd1b58c-2082-4f6e-bb7d-0d679d4a716f",
+"t": "0.0"
+},
+{
+"id": "c0d60a9d-9f26-4e4e-a438-b2f64529d00d",
+"t": "26.3"
+},
+{
+"id": "b75467e1-0fcc-49e6-b9b6-c90eca7ac94c",
+"t": "22.2"
+},
+{
+"id": "01b3d06e-3282-4ef1-a7e6-bf92fbcca37a",
+"t": "the collector"
+},
+{
+"id": "dbaef61f-6beb-4e9f-9dd5-17ed9277accd",
+"t": "3.0"
+},
+{
+"id": "3ec3e279-2b66-4e10-b355-612222f6d66b",
+"t": "14.1"
+},
+{
+"id": "d9720b6d-ad7c-4991-bc0c-6697dd5c0c82",
+"t": "6.8"
+},
+{
+"id": "63e057a8-46ff-4b56-8dcf-d6ad771a7c86",
+"t": "the page (world/app.js)"
+},
+{
+"id": "d132d230-d54d-4c8d-a083-a644ab5b52ed",
+"t": "92.7"
+},
+{
+"id": "899fa9f0-5018-487b-9429-846b529f833e",
+"t": "0.0"
+},
+{
+"id": "f25d6b63-9e90-4819-8538-db1cbe5af68a",
+"t": "0.0"
+},
+{
+"id": "caf097bf-d29f-4341-a3f5-d6746bc0def7",
+"t": "the canvas’s calls"
+},
+{
+"id": "9bc339b4-4100-4ad4-9d29-67267d1eda3d",
+"t": "0.1"
+},
+{
+"id": "71040753-f530-442a-9a4f-80712bf92961",
+"t": "0.1"
+},
+{
+"id": "cd0c1f71-477a-48c2-b8b1-88d9079f4d9a",
+"t": "0.0"
+},
+{
+"id": "675bdf36-1b9b-468a-99bb-6420354b4c5e",
+"t": "the drawing finished"
+},
+{
+"id": "aff854d7-b378-4212-a11e-54852e01058a",
+"t": "0.0"
+},
+{
+"id": "ce8cc68a-7e35-439a-a432-520cb4f8f4da",
+"t": "0.0"
+},
+{
+"id": "cf988f8c-130f-4d10-9656-4d952fcb6c2a",
+"t": "0.0"
+},
+{
+"id": "95c9628f-e593-4cd2-8b1c-63361152dd3c",
+"t": "other"
+},
+{
+"id": "59b13b76-4ffd-4d67-ad44-c438c9a6ba29",
+"t": "0.0"
+},
+{
+"id": "07c68bfe-6b77-417b-8ccf-1b1f8b8bab72",
+"t": "0.0"
+},
+{
+"id": "382f775a-da1c-43e5-90e1-676dc4e376b8",
+"t": "0.0"
+},
+{
+"id": "008da50b-147c-4098-b1a0-d4c7b88b8eee",
+"t": "sampled in all"
+},
+{
+"id": "6077b225-6efb-4a85-95e9-ff47d251e86b",
+"t": "95.8"
+},
+{
+"id": "356a522a-222a-4731-a8f4-1e0d9d25c02c",
+"t": "204.1"
+},
+{
+"id": "5f6c3770-59d5-4f73-b2f7-f278eb467dd3",
+"t": "148.5"
+},
+{
+"id": "d3b2d0a6-a0cc-45b9-8514-7eb9124c396c",
+"t": "profile"
+},
+{
+"id": "5b19e54c-2d5f-4f3e-ae8b-5ee691e68bdc",
+"t": "the compiled sky’s samples, by the Hazel function they are in (ms)"
+},
+{
+"id": "6ac642b5-0521-47da-80ad-4da4d34717a1",
+"t": "in all"
+},
+{
+"id": "4d35ce5e-aa1c-4e08-8e6a-c6c8b499e19f",
+"t": "land-compute-act"
+},
+{
+"id": "469a4e57-0e06-4a21-a1c8-19c30e5d9c64",
+"t": "cx 46.0; pass 24.0; hill_y 16.9; hill 2.0; paint 0.7; width 0.2"
+},
+{
+"id": "cae09472-ed70-49fa-82b7-43c2bddf01f1",
+"t": "89.9"
+},
+{
+"id": "4ac32fed-58a2-41c1-a5ef-d7000204e93c",
+"t": "land-compute-list"
+},
+{
+"id": "a5c0ef4f-8d4d-457a-94bd-bfaf3b6eb97c",
+"t": "cx 52.4; depth 33.2; hill_y 14.5; put 12.8; hill 2.2; shapes 1.0; width 0.6"
+},
+{
+"id": "6d628e1f-dd13-4913-8c51-918092531e54",
+"t": "116.8"
+},
+{
+"id": "d67e59c5-6bfb-4ab5-961f-f059dbcb05ce",
+"t": "storm-compute-act"
+},
+{
+"id": "32e09240-e8ca-4d46-b7d5-ef11123dfd4a",
+"t": "cx 65.0; pass 27.8; hill_y 18.1; hill 2.3; paint 0.9; width 0.3; mix 0.1"
+},
+{
+"id": "a3e9bdd5-9e36-47fc-8896-7a8122ab721c",
+"t": "114.5"
+},
+{
+"id": "4a8606a2-7439-4851-8345-66b7012038c7",
+"t": "storm-compute-list"
+},
+{
+"id": "ef4045a7-903a-486f-a99f-2a64a3aa8d82",
+"t": "cx 78.1; depth 30.4; hill_y 17.1; put 15.1; hill 2.4; width 0.8; shapes 0.7; mix 0.1"
+},
+{
+"id": "b5958e74-c03f-4f01-aab6-1eef4ca6de0b",
+"t": "144.6"
+},
+{
+"id": "450cbd28-801a-4c29-9e37-a25edbf08246",
+"t": "By hand, what is left."
+},
+{
+"id": "b9711ff8-5393-4ef0-a55c-57d1962b73bf",
+"t": "Hazel’s part as the page compiled it (the command buffer’s action, the job kept its text), with each cost taken out by hand, against the all-JavaScript sky’s own computing, in Node on the laptop (drivers/hand_variants.mjs; not a build of the page, and no converters, since Node calls the compiled function directly): as compiled it takes 1.13 and 1.29 times the JavaScript’s own computing in the storm and on the land; with float_mod, round, floor, sin and float_max called as JavaScript’s own rather than through the builtins’ table, 1.11 and 1.32; with each field read unguarded too, 0.95 and 1.21; with a cloud read from its list in place rather than by nth’s call, 0.95 and 1.02; and with no step counted, 0.82 and 0.94."
+},
+{
+"id": "30a10187-a109-4fb3-8e67-f984132f511a",
+"t": "Every variant’s buffer is the page’s compiled one’s, number for number, in 189 views."
+},
+{
+"id": "2bba9a3a-f45e-4346-9b6c-9dee1afd359f",
+"t": "So the compiled sky is near the JavaScript already in Node, and what keeps it off in the page is mostly what Node leaves out here: the converters at the call, the view’s record made for it, and the collector."
+},
+{
+"id": "cc1c65f1-cee8-4a9d-a040-f88ebeb22897",
+"t": "Node on the laptop, a frame of the sky, the median of 9 rounds of 2,000"
+},
+{
+"id": "ddd0164a-dd96-4d78-bc31-147dce7003a3",
+"t": "a storm, up in the sky"
+},
+{
+"id": "14a81d26-651b-4388-8075-2520ea589ba5",
+"t": "on the land"
+},
+{
+"id": "f4ca2bcd-7b1c-4733-ba66-7f1b6834d112",
+"t": "the all-JavaScript sky’s own computing (its canvas a stub)"
+},
+{
+"id": "00dea45f-5884-487b-923b-e3a878a88fbd",
+"t": "57.1 µs"
+},
+{
+"id": "89c0d174-6985-4fe5-8f18-90cd7d5ff66d",
+"t": "36.5 µs"
+},
+{
+"id": "744e8a54-6a0a-4bf8-bb35-17395575e8c7",
+"t": "Hazel’s part, as the page compiled it"
+},
+{
+"id": "a128010e-2b58-419c-9318-14269c971444",
+"t": "64.7 µs 1.13×"
+},
+{
+"id": "e0173fdb-50a6-45e8-82cb-148a65715185",
+"t": "47.0 µs 1.29×"
+},
+{
+"id": "9602712e-fd91-4f9a-90f1-e4eaf6661893",
+"t": "… float_mod, round, floor, sin and float_max as JavaScript's own"
+},
+{
+"id": "4b50a49b-c7de-404a-a270-29dcf2fe0293",
+"t": "63.3 µs 1.11×"
+},
+{
+"id": "7e1628c6-a25f-4593-86db-b92a5de30dfe",
+"t": "48.2 µs 1.32×"
+},
+{
+"id": "0643b2bb-7bad-4566-890c-05d976cecc45",
+"t": "… and each field read unguarded"
+},
+{
+"id": "c6ef08e1-75b1-4da2-8b8d-b60e550ad11f",
+"t": "54.3 µs 0.95×"
+},
+{
+"id": "cf7ce2ef-ef1d-4854-904e-578234deebf2",
+"t": "44.0 µs 1.21×"
+},
+{
+"id": "1e2df221-618b-4f80-9fa9-d3609cf0fdef",
+"t": "… and a list's element read in place (nth, length)"
+},
+{
+"id": "34ee8098-ffdc-489c-9d03-f7ffd2e32e27",
+"t": "54.1 µs 0.95×"
+},
+{
+"id": "df8cda45-962c-4a78-bb13-1edf19118ae3",
+"t": "37.2 µs 1.02×"
+},
+{
+"id": "fc7c54ef-9725-4ee8-bc1d-5687babd3754",
+"t": "… and no step counted"
+},
+{
+"id": "204db085-c2ad-448c-964f-0ea37557eeb0",
+"t": "46.6 µs 0.82×"
+},
+{
+"id": "2c04c8d3-49bf-498b-bdfa-bf5ca0baf515",
+"t": "34.4 µs 0.94×"
+},
+{
+"id": "5fe50b3d-86a8-49ce-a281-e4e60e1c1991",
+"t": "Figure 7."
+},
+{
+"id": "9c2b74ee-01ac-4430-a1e2-9edfe0e4e663",
+"t": "The same run: whole frames on the land, six rounds of 60 frames of each build, by script."
+},
+{
+"id": "a1408ad0-96ba-42bf-be2b-8b461f787d0c",
+"t": "“The drawing finished” is getImageData of one pixel after each frame, in which the canvas does its drawing."
+},
+{
+"id": "9fa1cddd-4c05-4544-b564-06512538aff6",
+"t": "ms of samples, by script"
+},
+{
+"id": "1dfc1057-eeb4-4631-82ea-03fbb8740142",
+"t": "1 · all JavaScript"
+},
+{
+"id": "4df627fa-2026-4276-a781-a9d7ae1a20a4",
+"t": "2 · display list"
+},
+{
+"id": "69549aac-969a-486d-b210-dded6b57e865",
+"t": "3 · command buffer"
+},
+{
+"id": "b665e8a8-e480-4411-a146-7c2fe961f6a4",
+"t": "the compiled sky"
+},
+{
+"id": "e9aee131-225f-4d2b-a1fa-e7c103245c15",
+"t": "0.0"
+},
+{
+"id": "531d70f4-e35a-4ebd-9ede-ee52fffa27e7",
+"t": "39.7"
+},
+{
+"id": "089dbf7e-6b4b-433d-8950-c5f2fc16460f",
+"t": "29.6"
+},
+{
+"id": "edbf427f-b0b9-4efa-a240-5de9c43c706a",
+"t": "Hazel’s runtime"
+},
+{
+"id": "bbbbc215-3718-4cc9-8c81-ddc01e63cc2b",
+"t": "0.0"
+},
+{
+"id": "767c2cf6-f763-4843-8f9f-3b5e5e50a49a",
+"t": "7.0"
+},
+{
+"id": "95ca2e82-644e-4a83-a78b-2ab368c7e983",
+"t": "2.3"
+},
+{
+"id": "6fe73a1f-eb4f-4ded-a4f5-1d5e509a4b4a",
+"t": "the converters"
+},
+{
+"id": "a27a5c4a-6f94-4c25-8011-63958693f582",
+"t": "0.0"
+},
+{
+"id": "f513ec07-f814-4fd0-8b09-31d0177a6824",
+"t": "16.1"
+},
+{
+"id": "f1cea21f-3127-4e0e-b01a-e9c189ab0c34",
+"t": "11.1"
+},
+{
+"id": "06f1be5c-6bf0-4317-9ef5-dd882cb3f2c3",
+"t": "the collector"
+},
+{
+"id": "d2c5e22d-09b6-4e64-a7b5-2dc6265dcff1",
+"t": "28.9"
+},
+{
+"id": "16125cc2-28a6-45e1-91ca-8278140fd28a",
+"t": "41.1"
+},
+{
+"id": "7d6ec3f1-ad69-41ca-9534-1e1ef614b567",
+"t": "28.5"
+},
+{
+"id": "cc96080e-9180-4553-8b10-bcb77dfe8851",
+"t": "the page (world/app.js)"
+},
+{
+"id": "4afc9d65-dcf2-425b-9e3a-25efb92f35c0",
+"t": "276.5"
+},
+{
+"id": "9a3f50de-2e7c-450d-b11a-12c0af56658e",
+"t": "235.4"
+},
+{
+"id": "66bfd658-35c6-406a-bc74-e7bb96d36ddb",
+"t": "242.3"
+},
+{
+"id": "470a0e5c-3bd2-4b2c-9a36-a416d9578bd2",
+"t": "the canvas’s calls"
+},
+{
+"id": "290a9347-151e-45c9-a81a-7d4e437122eb",
+"t": "253.6"
+},
+{
+"id": "e7584696-f111-413a-9d81-c91c444f630c",
+"t": "245.2"
+},
+{
+"id": "4fd4c5d1-c34c-4ed6-be37-87ed55994bdb",
+"t": "245.5"
+},
+{
+"id": "025d9641-9140-4e06-923d-fa370a8a676b",
+"t": "the drawing finished"
+},
+{
+"id": "9ca7b922-5924-47b2-a1b9-3e93984aa3d6",
+"t": "1625.4"
+},
+{
+"id": "acf9d4ef-cc7f-4299-9f8e-03611254b970",
+"t": "1619.8"
+},
+{
+"id": "b811602a-9799-4017-984c-6c6ab6fafe3d",
+"t": "1626.1"
+},
+{
+"id": "d2626580-9c67-47ed-87b2-5a7ea1d771eb",
+"t": "other"
+},
+{
+"id": "c430f816-c457-4479-a988-6a4c027c9824",
+"t": "0.0"
+},
+{
+"id": "014270ea-1173-43fd-8a34-66bb5742c2c7",
+"t": "0.1"
+},
+{
+"id": "7d76dbf8-1e57-432e-9bb3-03ccd639d49d",
+"t": "0.0"
+},
+{
+"id": "9172dfb1-8826-4257-ae45-0c920de4399b",
+"t": "sampled in all"
+},
+{
+"id": "d551c952-59bd-4174-b4d0-c30cf0d8c301",
+"t": "2184.4"
+},
+{
+"id": "b3dc39b4-0203-48f7-b352-218e3f5f0892",
+"t": "2204.5"
+},
+{
+"id": "5dd11c6b-ad9c-4036-a8cc-a076d0106d64",
+"t": "2185.3"
+},
+{
+"id": "48c5c62e-67a6-46aa-98e1-9ce60583de22",
+"t": "How the scripts are told apart (node/sky-frames.mjs): by the script a sample’s function is in."
+},
+{
+"id": "d51a149a-cee6-45ce-9b9c-74dd1a5c7c30",
+"t": "The page is world/app.js; Hazel’s library, hazel-lib.js; the code the library evaluates is told by its text (the compiled sky by its own definitions’ names, mix$ and hill_y$; the runtime by its first definition; a converter by its head, (function (f, slow); the world’s rules, compiled when the page loaded, by being the other program); the canvas’s own work is native code, getImageData apart from the rest."
+},
+{
+"id": "682b205f-e3f7-4924-b772-8f5808b59beb",
+"t": "The check’s own loop and the browser’s “(program)” are left out."
+},
+{
+"id": "be565f24-8987-4c90-aeb7-5a815ecbf1aa",
+"t": "The compiled sky’s samples are put to the Hazel function they are in by drivers/split_profiles.py, from the compiled text the job kept."
+},
+{
+"id": "dc8f88d9-51b7-42a8-bf0c-2d4874372784",
+"t": "The job also profiles the sky alone, drawn, but its loops differ from way to way (a Hazel way’s round times its call, its replay and both together; JavaScript’s, the whole and its own computing), so those profiles are in the data and not drawn here."
+},
+{
+"id": "a5dcc624-99b3-4ab4-9167-6880252b8f24",
+"t": "The one function that holds over half of the compiled sky’s own time (section 7) is cx, a single line of Sky.hz that says where a cloud is across the view."
+},
+{
+"id": "bcdcf52d-962a-4b95-a795-80c6d3849ade",
+"t": "It is small, but it runs once for every cloud in its depth’s pass, 1,320 times a frame in a storm and 900 on the land; and each call, as hazel-jit compiles it, counts a step, reads nine fields each behind a guard, and calls float_mod twice through Hazel’s table of builtins."
+},
+{
+"id": "9de7a654-9ef1-4af2-b745-cc8195756e43",
+"t": "The page’s JavaScript does the same arithmetic inline in its loop, with plain field reads and JavaScript’s own %."
+},
+{
+"id": "6a27a7a2-889c-4226-b0af-aceb07aea777",
+"t": "What it works out is figure 2’s: where a cloud started, moved on by the drift at its speed and depth, wrapped round its span, less the camera’s movement at its depth."
+},
+{
+"id": "c33a6bf9-afdf-4314-8948-18a2654aa8cd",
+"t": "Its caller, pass, takes each cloud of the sky’s list in turn, skips those of other depths, and calls cx for the rest before it tests whether the cloud is in view; so every fair cloud costs one call a frame, in view or not, and in a storm so does each cloud of the deck."
+},
+{
+"id": "4f156ba0-ef5b-42d2-a8f4-d9c48f19ffe6",
+"t": "Figure 8."
+},
+{
+"id": "090f239d-1d35-43a0-bba6-b165bbd0c5bd",
+"t": "One call of cx beside the page’s own line: the code as it is in world/app.js (drawSkyClouds, build 1) and as hazel-jit compiled Sky.hz in the sky-frames job (Hazel trial/915-cells-speed 1b6ff6fef0, build 3; the job’s profiles/sky-compiled-*.js), its names shortened and each guarded field read written o·f."
+},
+{
+"id": "c61eae99-708e-4245-82b3-a9a06a77e581",
+"t": "The counts of calls are the page’s clouds; the time a call is the profiles’ (the table below)."
+},
+{
+"id": "4ae7b0ba-d596-46b5-afe2-f193ac3d363b",
+"t": "Measured, cx’s own samples come to about 52 µs a frame in a storm and 36 µs on the land, about 39 ns a call; that is 70% and 64% of what the all-JavaScript sky’s own computing takes for the whole sky, clouds and hills and all (74 and 57 µs a frame)."
+},
+{
+"id": "e5240c53-9296-42bc-abd4-0668b9ccd08b",
+"t": "The profiles are section 7’s, of the computing alone (1,260 frames each, a sample every 50 µs), each sample of the compiled sky put to the Hazel function it was taken in (drivers/split_profiles.py)."
+},
+{
+"id": "1c44f991-63b8-47c0-88c6-97372d0f0715",
+"t": "A sample in $R.c2 or float_mod themselves counts as Hazel’s runtime, and the pairs they make as the collector’s, so the table’s figures for cx are its own code alone: the step, the guards, the arithmetic and the calls."
+},
+{
+"id": "3c355cca-a9dc-4cab-85ad-dd67dd236242",
+"t": "scene"
+},
+{
+"id": "1a667b71-1bb5-469f-b5b9-702329f1eb40",
+"t": "profile of the computing alone"
+},
+{
+"id": "f80f0fcc-5b20-4b59-9458-4da391a9b6ef",
+"t": "cx’s own samples, ms"
+},
+{
+"id": "bc3e3009-a0bc-4f7b-af63-987b7d4a7a16",
+"t": "of the compiled sky’s"
+},
+{
+"id": "3a29958c-a158-4ec6-b776-5189075c2d39",
+"t": "µs a frame"
+},
+{
+"id": "79ad184e-66af-4fdc-9013-5bf3002ecb2f",
+"t": "calls a frame"
+},
+{
+"id": "5026a72c-96b4-4bbf-acca-494c759fb883",
+"t": "ns a call"
+},
+{
+"id": "4533dea3-0a42-4489-a60a-8715b3987214",
+"t": "the compiled sky’s other functions"
+},
+{
+"id": "e0bf6299-6f80-49bd-a70d-394492075acd",
+"t": "a storm, up in the sky"
+},
+{
+"id": "08487425-827e-4241-8cfc-a16cf90c2b45",
+"t": "3 · command buffer"
+},
+{
+"id": "095dfb9c-85c7-4234-a57c-bbd9dc01752d",
+"t": "65.0"
+},
+{
+"id": "fcb30c3a-c502-4848-b255-16621ab5ad35",
+"t": "57%"
+},
+{
+"id": "70afa1eb-04f0-419c-8092-d36830645654",
+"t": "51.6"
+},
+{
+"id": "cb31df63-d7e8-4ae9-b8e8-9be363d65674",
+"t": "1,320"
+},
+{
+"id": "9e5e38be-8671-4ce3-99ef-a3b16bb91821",
+"t": "39"
+},
+{
+"id": "889ef049-4d93-4746-a43b-1ecb6816620c",
+"t": "pass 24%; hill_y 16%; hill 2%; paint 1%"
+},
+{
+"id": "18d91773-35d2-4c52-9634-eae946fa8669",
+"t": "a storm, up in the sky"
+},
+{
+"id": "6e5a2583-a031-4d21-8383-4ca43f989cec",
+"t": "2 · display list"
+},
+{
+"id": "23e51205-c640-478b-aa4c-6c624fa44936",
+"t": "78.1"
+},
+{
+"id": "12118964-c736-412f-9863-6369a8eda351",
+"t": "54%"
+},
+{
+"id": "2360cb48-8807-4f86-ba36-01d615592375",
+"t": "62.0"
+},
+{
+"id": "c2771f8f-16c3-4670-9865-ec706b119fe1",
+"t": "1,320"
+},
+{
+"id": "b14361e0-4a30-4403-8027-8c0f8c137b17",
+"t": "47"
+},
+{
+"id": "8ccab548-98a5-4219-92db-88b1ab8b7b72",
+"t": "depth 21%; hill_y 12%; put 10%; hill 2%; width 1%"
+},
+{
+"id": "38d8ebe5-0beb-45af-91d9-8a46bea52558",
+"t": "on the land"
+},
+{
+"id": "2a0e902d-616a-4deb-ac98-6b193b924ee6",
+"t": "3 · command buffer"
+},
+{
+"id": "1cd7cbce-5205-4f32-ab79-aaf8384e7ce3",
+"t": "46.0"
+},
+{
+"id": "87dae408-8c08-46a5-af26-a7d0d296e32b",
+"t": "51%"
+},
+{
+"id": "505d8483-084b-4cbf-b1d0-849f31c51358",
+"t": "36.5"
+},
+{
+"id": "558b60aa-c485-4b34-bd86-5dc7389243b9",
+"t": "900"
+},
+{
+"id": "63afdee3-84ea-4848-9940-7a06ffbca784",
+"t": "41"
+},
+{
+"id": "4e800a5d-59f3-4895-8f93-e0315a8058d8",
+"t": "pass 27%; hill_y 19%; hill 2%; paint 1%"
+},
+{
+"id": "09206234-32ad-4443-8268-a65a0bf41eec",
+"t": "on the land"
+},
+{
+"id": "58bea036-bbbb-4d47-897a-578853f0e8fb",
+"t": "2 · display list"
+},
+{
+"id": "c79bee8e-999b-4a74-9fe1-44afe9dad3ac",
+"t": "52.4"
+},
+{
+"id": "4bd5bb36-e774-45d1-98d2-a98a26c68239",
+"t": "45%"
+},
+{
+"id": "9def63f6-0e37-4e8c-9f93-a3f40983672e",
+"t": "41.6"
+},
+{
+"id": "24f38bc0-3687-4fe6-b3cf-d13cd4ef6d26",
+"t": "900"
+},
+{
+"id": "2dd9820c-51be-4457-aa6e-0a7f471bd81b",
+"t": "46"
+},
+{
+"id": "f55f4439-1dc8-4038-a647-1ccbbffbd707",
+"t": "depth 28%; hill_y 12%; put 11%; hill 2%; shapes 1%"
+},
+{
+"id": "93282b14-840c-4d21-ad0c-924f47015773",
+"t": "a storm, up in the sky"
+},
+{
+"id": "7b85321b-0dc2-43dd-884f-4243a93f7e99",
+"t": "1 · all JavaScript: the whole sky’s own computing"
+},
+{
+"id": "42fd8559-eb1d-42df-af54-19a74a936872",
+"t": "92.7"
+},
+{
+"id": "ca53e2d4-4a5e-44d5-b8fa-815b3176f604",
+"t": "73.6"
+},
+{
+"id": "ed51f12f-161b-4e6e-a195-27b9d9574980",
+"t": "the page’s samples, every part of its sky"
+},
+{
+"id": "384561df-4241-467a-a861-2c397a54eddf",
+"t": "on the land"
+},
+{
+"id": "0549a528-63a0-4e90-bca9-d42ffea9e1f6",
+"t": "1 · all JavaScript: the whole sky’s own computing"
+},
+{
+"id": "184c12cc-e5e6-4d10-a684-e63cfd8d13b0",
+"t": "71.3"
+},
+{
+"id": "9c22980a-43e9-4833-b3bf-74c104111d02",
+"t": "56.6"
+},
+{
+"id": "93828371-edd0-46c6-b952-9396cf946cff",
+"t": "the page’s samples, every part of its sky"
+},
+{
+"id": "feee90ac-f9b8-457f-b7ef-f6cdc8e38362",
+"t": "Which part costs what is the question section 7’s hand variants ask of the whole compiled sky; in Node, the guards and the step counted took the most away, and the builtins’ table the least."
+},
+{
+"id": "51b09bb9-c725-4288-ab3c-8c3619d337d0",
+"t": "With float_mod and the other Float builtins called as JavaScript’s own, the compiled sky went from 1.13 and 1.29 times the JavaScript’s own computing (in the storm and on the land) to 1.11 and 1.32; with each field read unguarded as well, to 0.95 and 1.21; then with a list’s element read in place, 0.95 and 1.02; and with no step counted, 0.82 and 0.94."
+},
+{
+"id": "42dac44b-0fc2-4933-a7e9-861a0a1da6f4",
+"t": "So in Node the pair each float_mod call makes costs little; the nine guards a call, and the step, cost more."
+},
+{
+"id": "a33dd2ba-edf0-4785-8c5d-ef7a943a370c",
+"t": "What would take cx’s costs away is all in hazel-jit; Sky.hz would stay as it is."
+},
+{
+"id": "abe772af-03b4-4438-b12a-87ad1bed5bca",
+"t": "The guards.v and c are declared, a View and a Cloud, records whose fields are always there: a read of a field the type says is there could be the read alone, or one test of the record for all its reads rather than four tests for each."
+},
+{
+"id": "c771301c-7cc8-4967-be5d-91e2c6666661",
+"t": "The step."
+},
+{
+"id": "ce956c77-a83f-4b0b-9c12-23757d1c770f",
+"t": "A step counted at every call keeps a long run stoppable; ^ticket(911)’s trial (trial/911-jit-costs, not merged) counts one only in a recursive function or one that calls something it does not know. cx is neither, so there it would count none; not measured here."
+},
+{
+"id": "63d1b5df-0e8c-4b2d-b27f-2d5bdc468eeb",
+"t": "The builtins’ table.float_mod written as JavaScript’s own % where it is called, as + and * already are under use Float in; or at least given a direct entry, so that $R.c2 calls it with its two numbers rather than a pair."
+},
+{
+"id": "a0a06f1b-504a-4e13-ba25-3f97eb405c70",
+"t": "The call itself."
+},
+{
+"id": "6333a504-d2a3-4577-9d99-28fc421fd92c",
+"t": "The page works the line out inline, in its loop; hazel-jit calls cx once a cloud."
+},
+{
+"id": "717b84e8-a7db-4bff-827c-3ad6c19ae9c4",
+"t": "V8 may inline it into pass; this report did not look."
+},
+{
+"id": "a1d44151-9499-40c6-8fe5-d2d254727515",
+"t": "The ground is the frame’s tiles of earth and rock: every tile of ground in view filled in its kind’s colour at its depth, two dark flecks placed by a hash of where it is, its kind’s own marks, and a slope’s tile a triangle with its diagonal drawn faintly."
+},
+{
+"id": "cbefae8b-f1f2-4024-8767-e5b0225bb4f9",
+"t": "It is about twenty lines of the page’s JavaScript, it reads the world’s own arrays (what is in each tile, its slope, the land’s surface as made), and here it is 7 to 27% of a whole frame’s time, more the deeper the view."
+},
+{
+"id": "a923325e-45d9-44ec-9624-b10d59939b27",
+"t": "Matthew, after part one: “Yes, next component.”"
+},
+{
+"id": "82a787ac-b124-46b9-af9f-fa561661da2b",
+"t": "Figure 8."
+},
+{
+"id": "bfcbf70b-67ed-4e0a-b54e-89ccf9e4dd98",
+"t": "An illustration, drawn in the page’s own formulas (groundCol, groundLayerJS) at 32 pixels a tile and shown three times as large: six tiles, their places made up, their colours, flecks and marks the page’s for those places and depths."
+},
+{
+"id": "12e2de2c-9507-45dc-bb24-1f572db45a72",
+"t": "The flecks are drawn darker here than the page’s faint ones (12%, 10%, 14% black or cream) so they can be seen."
+},
+{
+"id": "0744f0b7-7d5f-4963-8557-3d7660039e60",
+"t": "Why the ground next, from section 13’s list as part one left it: after the sky it is the largest drawing a frame does that is all numbers, and it is the first that needs the world’s state as the rules keep it, the tiles in typed arrays, which ^report(74)’s actions were made to take as they are."
+},
+{
+"id": "31aa1fc2-a4c1-4ef1-b54c-d3b65bc42e99",
+"t": "Each frame looks at every tile in view (about 29 by 18 here, a tile more each side than the view), skips the air, masonry and timber (the walls, tunnels and rooms are later layers), and draws each tile of ground with one fill and, unless it is a slope, two to five small rectangles, which go into three paths filled once at the end."
+},
+{
+"id": "5cf5d59a-c445-44cd-a1f6-0f208e45bb03",
+"t": "Three scenes, from one saved world (the save check’s tour, 23,100 steps of the speed run; seed 7), the camera fixed over the gnome’s column:"
+},
+{
+"id": "9cfcd2f7-1249-459d-97e3-e17b136df7bf",
+"t": "scene"
+},
+{
+"id": "e746c9d5-15e8-4ef7-bb3d-ed396da33873",
+"t": "tiles in view"
+},
+{
+"id": "7df27b49-c411-44c4-b48f-64dde8fa5694",
+"t": "tiles of ground"
+},
+{
+"id": "df272447-aac9-44d5-b625-78d3a14c0dc8",
+"t": "of each kind"
+},
+{
+"id": "5f96c71d-5a69-4ada-b463-b280ac13a185",
+"t": "slopes"
+},
+{
+"id": "af7c0a7d-6f67-4df2-9362-b863195f558a",
+"t": "flecks and marks"
+},
+{
+"id": "3a867185-b8dc-48e7-9573-74754e267265",
+"t": "numbers in the buffer"
+},
+{
+"id": "94021e2d-d79d-4a6c-ac42-a5aa456f4b2d",
+"t": "on the land"
+},
+{
+"id": "e926e3c1-62c6-42d8-9e3d-6ac0b768d072",
+"t": "522"
+},
+{
+"id": "43bdf724-779f-410c-8002-a2c60380dd34",
+"t": "231"
+},
+{
+"id": "15f82cd4-5bf8-4e6a-929b-a4ecb5611055",
+"t": "sandstone 124, soil 105, clay 2"
+},
+{
+"id": "c5b50ec1-3443-4799-8b98-dee3afc58f31",
+"t": "1"
+},
+{
+"id": "5b601c9b-4730-4de1-9900-a14a97c22e91",
+"t": "584"
+},
+{
+"id": "7d540531-70cd-453e-a245-18c9b55ec15b",
+"t": "5,164"
+},
+{
+"id": "135ca777-5906-47c7-aed4-cb94a9649397",
+"t": "under the land"
+},
+{
+"id": "6abdecee-4704-4479-9c6f-f0d066380d40",
+"t": "522"
+},
+{
+"id": "575aa2df-cdc1-49ac-a7db-9fd7beb220a1",
+"t": "438"
+},
+{
+"id": "daeb1064-fa0f-45ee-818e-a4484c595bc4",
+"t": "sandstone 288, shale 56, soil 48, sand 30, clay 16"
+},
+{
+"id": "e5b75d4d-c08f-4780-8b16-382c11647312",
+"t": "0"
+},
+{
+"id": "6509fd08-cdea-4fc7-8a26-f8f66197107c",
+"t": "1,366"
+},
+{
+"id": "128888f5-0b61-49fc-a4c7-ac0def4a4c49",
+"t": "11,283"
+},
+{
+"id": "8ded19b6-8dc2-4754-abbb-d1f67cecf6e8",
+"t": "deep down"
+},
+{
+"id": "67eae1da-7ecc-4db8-bd2a-153a43cf62aa",
+"t": "464"
+},
+{
+"id": "8e8a44a2-5b50-4776-b393-7a288d57149c",
+"t": "464"
+},
+{
+"id": "f80d4967-6858-40ad-915b-c1e2baf355db",
+"t": "sandstone 348, granite 116"
+},
+{
+"id": "55c21952-700d-498a-97ef-489f5ee2779b",
+"t": "0"
+},
+{
+"id": "7f7e03af-7385-4d66-9c71-de0300a01426",
+"t": "1,624"
+},
+{
+"id": "84103fab-6134-4f3f-ad53-e7dcac41e4d4",
+"t": "13,013"
+},
+{
+"id": "fa36d05e-fb7c-4f13-8afe-aee51a91075f",
+"t": "Tiles in view: the columns and rows draw() works out, a tile more each side of the 25 by 14 the view shows."
+},
+{
+"id": "645fcfb6-007a-460a-a934-395937e40569",
+"t": "Flecks and marks: the rectangles added to the three paths."
+},
+{
+"id": "bcb8eeca-1ef0-44d2-8a09-4c6ee65a6341",
+"t": "Numbers: what Hazel writes into the buffer for the frame, four bytes each (at most 51 KB here)."
+},
+{
+"id": "e2d32dc6-54c6-49f8-9f9f-c4610637a525",
+"t": "the ground alone, on the land"
+},
+{
+"id": "0621b40b-c454-4af1-90af-2836c223fd43",
+"t": "the whole frame, on the land"
+},
+{
+"id": "8536ee0b-6c28-4410-aafc-441d0345d678",
+"t": "the ground alone, under the land"
+},
+{
+"id": "c1c9cc85-810d-4a24-8f9f-f7ce4518f74b",
+"t": "the whole frame, under the land"
+},
+{
+"id": "2e29fd76-7b98-4bd7-830c-16a6a8c441e3",
+"t": "the ground alone, deep down"
+},
+{
+"id": "b209f1f2-7289-4750-ad07-de9236a67d60",
+"t": "the whole frame, deep down"
+},
+{
+"id": "44646532-98a5-4085-a8a7-9925e4d9ee53",
+"t": "Pictures from the run: the ground alone, drawn by build 1 onto a canvas of its own (the air left clear), and the whole frame by build 1, in each scene (the job’s artifact, pictures/; every pixel of each the same in builds 4 and 5, section 11)."
+},
+{
+"id": "7010d6b2-38b1-4f85-ae5e-38c35b062c75",
+"t": "Under the land the camera is at the village under the gnome, whose rooms and walls are drawn over the rock."
+},
+{
+"id": "ceae86b9-2745-4d48-8c5b-08d586335842",
+"t": "This is where the arrays, cells and actions earn their keep: the ground reads the world’s own Bytes and Ints32 in place every frame and writes its calls into the page’s Float32Array, so nothing crosses as a list."
+},
+{
+"id": "7b4d180e-447c-43ef-89fc-78f007a739f6",
+"t": "The ground in Hazel is world/draw/Ground.hz, two definitions the page calls and four it uses: colours, an action that makes the table of colours once, every kind at every depth, as the page’s groundCol fills its cache as it goes; and paint, an action that reads the world’s arrays as the page keeps them and writes the canvas’s own calls as numbers into a Float32Array, which the page replays with one switch (replayCalls)."
+},
+{
+"id": "3341c561-64d3-42fe-8fa7-9120a142e3e8",
+"t": "The calls are the canvas’s, not the ground’s: fill a rectangle, move, line, fill, stroke, a rectangle into one of three paths."
+},
+{
+"id": "8a764f71-6d7a-41f8-a780-2f71d0601bdd",
+"t": "So the buffer is the start of a vocabulary any component can write."
+},
+{
+"id": "73d8a383-ee29-4fad-bc92-c5f1f8eae999",
+"t": "Figure 9."
+},
+{
+"id": "dc4fd9fd-ff61-48d7-8a49-f5cbbf047a56",
+"t": "An illustration of the way: the page’s arrays into Ground.paint as they are, the action’s loop over the tiles in view, its numbers into the buffer, the page’s replay."
+},
+{
+"id": "463c5f58-157e-4ba7-ba5a-e3f496f3aaf1",
+"t": "The tile’s numbers are the page’s for a tile of sand at 4 rows down, its place made up; the count is the census’s for the land (section 9)."
+},
+{
+"id": "d4a6ad6c-e055-45e6-b738-bf6cd54590ca",
+"t": "A tile of ground, in paint (the places in the buffer Ints, the values Floats under use Float in, each written as the page writes it, in the same order, so that each is the same double):"
+},
+{
+"id": "0f3314f9-1dd5-4de5-92a4-363ff56bcae4",
+"t": "number"
+},
+{
+"id": "d428797d-92ca-4e57-96a7-8521998d691a",
+"t": "the canvas’s call"
+},
+{
+"id": "26a34b83-80d9-4474-98fb-4cbd714c7892",
+"t": "its numbers"
+},
+{
+"id": "604b4f74-cd55-4a21-86a0-b88b79aed37f",
+"t": "1"
+},
+{
+"id": "02cd2303-5b7f-474e-ad90-c70f09faf214",
+"t": "the fill colour"
+},
+{
+"id": "55691694-12a1-4dbb-985b-d68945f7633c",
+"t": "one: red × 65536 + green × 256 + blue (the page makes its rgb(…) text once and keeps it)"
+},
+{
+"id": "45679298-735a-4eeb-a7b5-2d5162f6115b",
+"t": "2, 3"
+},
+{
+"id": "6196051e-1101-4e3a-a41f-2e5612df41d4",
+"t": "the fill or line colour with an opacity"
+},
+{
+"id": "1a7e10f2-474d-4a0d-8d17-0c50f3564859",
+"t": "red, green, blue, the opacity in thousandths"
+},
+{
+"id": "a387303e-1b72-42f0-94d8-e55d6f7844b6",
+"t": "4"
+},
+{
+"id": "a4489cd6-9f8c-4004-96d0-11ccc8ba6edd",
+"t": "the line width"
+},
+{
+"id": "2b6a968c-6da6-4bc1-92a9-f0746eeb8f6e",
+"t": "one"
+},
+{
+"id": "29709290-f650-4ab1-ac8c-24389d12f856",
+"t": "5"
+},
+{
+"id": "b69ddf7b-7497-4ad1-9172-c00f2808302b",
+"t": "a filled rectangle"
+},
+{
+"id": "758c1764-8144-458d-8f35-606ad70e5cc9",
+"t": "x, y, width, height"
+},
+{
+"id": "282c8203-3fe9-4cba-a3ed-d23139afebe6",
+"t": "6 to 11"
+},
+{
+"id": "26c908d0-b065-4421-a151-673deeda66dd",
+"t": "a new path; move to; a line to; close it; fill it; draw its line"
+},
+{
+"id": "5dc9c101-db43-469d-ad27-dbf2d3c98a00",
+"t": "none, or x and y"
+},
+{
+"id": "c5c11f83-44cd-48b4-8973-7ec18de52cf5",
+"t": "12, 13"
+},
+{
+"id": "36a82c3f-f742-46bc-9f64-a369e0a26c4e",
+"t": "a rectangle into one of three paths kept to the end; fill one of those"
+},
+{
+"id": "a3011cc5-fa41-43fb-a6f7-37418ffc95a2",
+"t": "which, x, y, width, height; which"
+},
+{
+"id": "aa812b10-a1a3-4572-9dcc-75249ec35629",
+"t": "What writing it taught:"
+},
+{
+"id": "cfd20335-75a4-4fab-8e84-bf429abc9cb4",
+"t": "A long run of writes nests as deep as it is long, and the browser’s stack is a megabyte."
+},
+{
+"id": "36c981e0-6dd9-4bfe-96a0-4c2e1e43deb6",
+"t": "The first version wrote a tile’s numbers as one run, 38 writes after each other for a tile of sand, and built in Node; the job’s first run (46465334815) found it would not build in Chrome: Stack_overflow, in the library’s own compiler, the module nested 38 deep in one place."
+},
+{
+"id": "da68f319-4a32-4dd6-a88c-49e16d45e75a",
+"t": "Each call’s numbers are now a group of their own (let _ <- (its writes) in …), so a tile nests about as deep as its longest call, and it builds in the page in 388 ms (the sky’s module, 773)."
+},
+{
+"id": "a3e5ca81-d83d-464f-a932-2d4c478668fb",
+"t": "Built in Node on the laptop with its stack set smaller, the ground needs between 0.88 and 0.98 MB and the sky between 0.7 and 0.8: both near the browser’s limit, a risk for every larger module until the compiler nests less."
+},
+{
+"id": "1904552b-0eb2-4500-b8a0-8a6cacc99688",
+"t": "The page must read its buffer after the call."
+},
+{
+"id": "b976abd2-e49c-4b08-8011-764566cc4232",
+"t": "The page makes the buffer larger when a view needs more (groundCall); a first replayCalls(GRH.buf, groundCall(…)) read the old buffer, which JavaScript takes before it makes the call."
+},
+{
+"id": "75a96548-ff19-4c29-ada4-fc3c069761b4",
+"t": "The call check caught it in one of its 25 views, the first larger than the buffer."
+},
+{
+"id": "13642983-5431-44a8-b58c-35fce64297b9",
+"t": "Hazel’s arrays are three kinds (Float32Array, Uint8Array, Int32Array); the land’s surface is the page’s Int16Array, so it is copied into an Int32Array at each call (896 numbers). mat and shape cross as themselves."
+},
+{
+"id": "4d9ab9cb-9f54-4621-8630-e628975ec8a3",
+"t": "A table made once replaces the page’s cache.groundCol mixes a colour the first time a kind and depth are seen and keeps its text; Hazel makes all 1,792 at once (2.7 ms in Node), every one the same as the page’s (0 differ), and the page keeps each colour’s text by its number."
+},
+{
+"id": "1febc27b-7004-401e-815c-71b8dc4b4021",
+"t": "Every pixel the same: the ground alone in 15 views (three scenes, the camera moved across and down by parts of a tile), and whole frames in each scene with the ground in Hazel (build 4) and with the ground and the sky in Hazel (build 5), 360,000 pixels each, every channel compared."
+},
+{
+"id": "e5c984e2-007e-4631-83c2-eb94bf4d01ac",
+"t": "The ground alone takes 1.06 to 1.08 times the all-JavaScript ground on the land and under it, 0.022 to 0.040 ms more a frame; whole frames take 1.00 to 1.03 times as long with the ground in Hazel and 1.01 to 1.05 with the ground and the sky, while all JavaScript measured again comes to 0.99 to 1.02 times itself."
+},
+{
+"id": "f633cefc-8427-4d64-a4b0-468082c71ce0",
+"t": "Deep down the measure is no finer than its noise: the all-JavaScript ground measured again took 0.89 times its first time, and the command buffer 0.92."
+},
+{
+"id": "fd25c751-4e83-4d97-8b47-c95c3570c6aa",
+"t": "scene"
+},
+{
+"id": "2a9a878d-a20c-455d-86c4-cac7d3bfe1db",
+"t": "the ground alone: views"
+},
+{
+"id": "10853804-92a3-4475-b0ce-d4e719e00ec5",
+"t": "pixels differing (most in a view)"
+},
+{
+"id": "06c36c99-3b32-47cb-ac2c-b30a1e2eb64b",
+"t": "whole frame, build 4: pixels differing"
+},
+{
+"id": "7a83fc5f-cea7-4e98-95e4-cb49cd9c9b2c",
+"t": "build 5"
+},
+{
+"id": "b2c707a6-01d5-4e36-adb0-9ba99cfe9fe0",
+"t": "build 1 drawn again"
+},
+{
+"id": "0cfc7e73-5a64-4e64-bd01-513cc7ef2876",
+"t": "on the land"
+},
+{
+"id": "e8160d17-5de9-4a24-bbfb-802f5ffea26b",
+"t": "5"
+},
+{
+"id": "628b4e24-4f5d-4080-899d-e988ecc7015e",
+"t": "0"
+},
+{
+"id": "05c022b2-bb86-48f9-9fa4-1db2ba0953d5",
+"t": "0"
+},
+{
+"id": "b86d635d-3ddd-4d50-90e1-20fb5d3a8696",
+"t": "0"
+},
+{
+"id": "f2f10fbc-3b61-41e5-a142-1895642f4b39",
+"t": "0"
+},
+{
+"id": "f8242afd-6f6e-4a64-90c2-0ad13a4ab985",
+"t": "under the land"
+},
+{
+"id": "49696bc1-5088-4bbb-864c-dbdfb0ba7230",
+"t": "5"
+},
+{
+"id": "b09f36cf-6ae9-42d2-990c-62e0d8104dbd",
+"t": "0"
+},
+{
+"id": "fcb05921-6bfb-4934-823f-2696a01fd115",
+"t": "0"
+},
+{
+"id": "9d070dd9-9434-4350-a0bc-8dc4f81ecd16",
+"t": "0"
+},
+{
+"id": "ed19c53a-aad1-49a7-a4bd-e5e61f6dfea6",
+"t": "0"
+},
+{
+"id": "846feb6a-0c9e-47da-9df1-8ce3d5baa678",
+"t": "deep down"
+},
+{
+"id": "95bad5ab-cd9a-4164-8aaf-60ae7563ea8e",
+"t": "5"
+},
+{
+"id": "97582b75-71ee-40d7-9ed7-e0c2c946c311",
+"t": "0"
+},
+{
+"id": "53bc423c-bdf4-4a4f-8958-b7d88bfccb02",
+"t": "0"
+},
+{
+"id": "0b9325f4-cb49-41dc-9aef-09e596b51092",
+"t": "0"
+},
+{
+"id": "b2de6aff-f894-4070-b314-a72e4151b8dd",
+"t": "0"
+},
+{
+"id": "dfe05e30-e9b0-4c94-8f6b-12da084dec9b",
+"t": "And the calls, before any browser (node/ground-check.mjs, in Node, in the same job): the page’s own ground code, cut from world/app.js between two markers and run as it is with the page’s groundCol and slopeTri, against Hazel’s, over a made-up world with every kind of ground, slopes both ways and depths from far above the land to past 255 rows under it."
+},
+{
+"id": "302fe7fb-a731-47c5-8eaa-edb76f7e8877",
+"t": "In 25 views (five tile sizes, five places), 19,704 drawing calls: the same in all 25 as 32-bit floats, which is how Chrome takes a rectangle’s and a path’s numbers (5 the same as doubles)."
+},
+{
+"id": "2217d537-190d-48e5-841e-64deb4b22391",
+"t": "Figure 10."
+},
+{
+"id": "8784419b-7a8b-4198-8a62-ff64113ea8e9",
+"t": "Builds 1, 4 and 5 (hazeljs-examples trial/908-drawing 63c8ac3; Hazel trial/915-cells-speed 1b6ff6fef0), the ground-frames job’s run 46466130606 on a GitHub runner (AMD EPYC 9V74 80-Core Processor, Chrome 158.0.8127.36, headless): whole frames, 800 by 450 pixels, from the saved world, the camera fixed in each scene; ms a frame, the median of 15 rounds of 60 frames, each frame’s drawing finished inside its time; the whisker, the fastest and slowest round."
+},
+{
+"id": "03491be2-8166-4083-80e1-6949b7985f31",
+"t": "Each build’s rounds in a block of their own, the collector run before each block, in the order 1, 4, 5, 1 again."
+},
+{
+"id": "0dbcdad2-d6ba-4721-8ec1-761f74263e56",
+"t": "scene"
+},
+{
+"id": "29f87527-5ec3-4c1e-a06c-1bc3422352b1",
+"t": "build"
+},
+{
+"id": "7ae819af-d8d9-440f-b82b-2851368d3d56",
+"t": "ms a frame (median)"
+},
+{
+"id": "aa9374e8-cdd8-4042-9295-230c3a7808da",
+"t": "its rounds, fastest to slowest"
+},
+{
+"id": "5172333b-395c-44f5-b4e5-4d6f96a23581",
+"t": "of which draw()"
+},
+{
+"id": "cf895f09-c756-4391-a405-50d869d3aa72",
+"t": "× all JS"
+},
+{
+"id": "780eec9b-7ee2-4595-bf4d-2eabee07252b",
+"t": "fps"
+},
+{
+"id": "70123c24-c73a-4f0f-be73-9e41ae452c88",
+"t": "on the land"
+},
+{
+"id": "ae3b8b82-1983-426a-8cd7-4f644cb199b7",
+"t": "1 · all JavaScript"
+},
+{
+"id": "7017709c-65d9-49e5-8bd6-09444406c745",
+"t": "3.880"
+},
+{
+"id": "766d6f45-b947-4c6b-96b6-d1bf9340c080",
+"t": "3.742 to 4.608"
+},
+{
+"id": "03a9ce96-09cd-4e85-b79d-ee8bca264097",
+"t": "0.983"
+},
+{
+"id": "e4e2b3db-4df5-4cf1-85a4-27871090e45c",
+"t": "1×"
+},
+{
+"id": "fc44f499-8f3d-41c8-a93e-e2a371054a91",
+"t": "258"
+},
+{
+"id": "fe91ddaa-686b-4f85-83a5-0274e9730535",
+"t": "on the land"
+},
+{
+"id": "e2e07a5b-1897-4a56-9c54-3c9d0e916bd3",
+"t": "4 · the ground in Hazel"
+},
+{
+"id": "25f12f81-404f-4e04-a7fd-71884697cde9",
+"t": "3.892"
+},
+{
+"id": "a3c3eaf3-5021-405d-8d6d-2f3f6b027344",
+"t": "3.807 to 4.850"
+},
+{
+"id": "053c79a2-2a04-4163-b9fb-da182c2bfc40",
+"t": "0.983"
+},
+{
+"id": "38cad9e6-2bc4-4d71-9176-0cd3b85634f7",
+"t": "1.00×"
+},
+{
+"id": "77806072-bd5a-402e-9b94-4b8796bc506c",
+"t": "257"
+},
+{
+"id": "f5858480-6df9-49f1-9366-e04f89f559d5",
+"t": "on the land"
+},
+{
+"id": "a60fd17d-0ac8-4371-bb74-4ccc86ebe796",
+"t": "5 · the ground and the sky in Hazel"
+},
+{
+"id": "37973e6e-d3a2-4629-9227-f6f9b316d858",
+"t": "3.928"
+},
+{
+"id": "a750bdfe-0eb2-4537-872f-a876494e0f26",
+"t": "3.825 to 5.185"
+},
+{
+"id": "53cb3675-0d36-40d2-bc3d-b7c18c27f3b4",
+"t": "1.037"
+},
+{
+"id": "fbe3d36e-eca9-4572-bd00-337bd287d975",
+"t": "1.01×"
+},
+{
+"id": "efa7d64e-24be-4921-9893-222fb4e6b925",
+"t": "255"
+},
+{
+"id": "5fe12be4-0b6e-43e0-a697-980625694a0c",
+"t": "on the land"
+},
+{
+"id": "b38b1827-b93e-42b4-8940-7bfc01fd265f",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "47ab603e-0b34-48ee-9b7d-6c434a4b7540",
+"t": "3.842"
+},
+{
+"id": "1360b488-0368-4f2f-bb1f-78abc2a9583e",
+"t": "3.732 to 4.568"
+},
+{
+"id": "778172e1-4af2-4006-b714-02e869998a8b",
+"t": "0.962"
+},
+{
+"id": "6ef586c0-0f45-4802-a14e-58eda01f120d",
+"t": "0.99×"
+},
+{
+"id": "c32a22f9-6281-4416-a427-81a2a290730b",
+"t": "260"
+},
+{
+"id": "efc9720f-cf9a-45d1-b402-75e89ce6b061",
+"t": "under the land"
+},
+{
+"id": "d96fd797-05eb-4744-977e-47c0a49d75c6",
+"t": "1 · all JavaScript"
+},
+{
+"id": "05e630dd-ce72-4648-97ca-bb5ab4c8d710",
+"t": "4.848"
+},
+{
+"id": "a5dd8d9e-02fa-4506-9e8d-353d0abc76d3",
+"t": "4.630 to 6.312"
+},
+{
+"id": "746edb7b-e02f-4f67-bbd2-f399e25a92ae",
+"t": "1.335"
+},
+{
+"id": "894def37-3a85-4570-87dd-d4c8483a30ba",
+"t": "1×"
+},
+{
+"id": "609b4eb7-4453-49c7-b718-9dfc06f8d507",
+"t": "206"
+},
+{
+"id": "b1751222-6a8b-4ac8-8fb4-4c7ff23f0cdb",
+"t": "under the land"
+},
+{
+"id": "d44c7b63-1d37-4069-91b6-f5dd6bc39e1e",
+"t": "4 · the ground in Hazel"
+},
+{
+"id": "57856db4-db28-47e8-ad9e-d52988b02aa5",
+"t": "4.940"
+},
+{
+"id": "c59b7661-d131-40d2-b5e4-3abddc4e0ea2",
+"t": "4.695 to 6.207"
+},
+{
+"id": "35bc18cd-c6c4-43d3-b57f-3485fbbb4a21",
+"t": "1.398"
+},
+{
+"id": "f7cfe3c0-7928-4a1e-a86c-85213d2523b3",
+"t": "1.02×"
+},
+{
+"id": "2e3d8f2b-4195-4f33-91e3-8125ce16378a",
+"t": "202"
+},
+{
+"id": "314b86e5-a595-4153-86c9-195adfb60608",
+"t": "under the land"
+},
+{
+"id": "92bb95ae-55f9-4645-9b8d-6c246b090af7",
+"t": "5 · the ground and the sky in Hazel"
+},
+{
+"id": "72113e5f-c978-4119-b6ac-b8598cbf1b9d",
+"t": "5.028"
+},
+{
+"id": "32e94563-f82b-4842-bb4e-cd9a86b44cc6",
+"t": "4.843 to 6.438"
+},
+{
+"id": "cffa10d0-a81b-43df-8181-d4f2428af681",
+"t": "1.438"
+},
+{
+"id": "e1b80c7e-2944-4e69-a0f4-2c80c3ad1138",
+"t": "1.04×"
+},
+{
+"id": "593a42e5-179e-4cfc-88a8-4635b3904bd5",
+"t": "199"
+},
+{
+"id": "be489e94-3252-4abc-8a09-6a6daa37ce88",
+"t": "under the land"
+},
+{
+"id": "5bbad263-6b0a-4a66-b4a0-5548854ff531",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "c9a514ce-ca6b-42b2-ba5a-0b4204fd1e8a",
+"t": "4.807"
+},
+{
+"id": "665d3d25-4ef7-44ce-9ee3-977805f71c8a",
+"t": "4.643 to 5.663"
+},
+{
+"id": "fa4750da-27d2-44b7-8952-447f8446e285",
+"t": "1.328"
+},
+{
+"id": "8fa8d750-8175-4bfa-a9fe-1a0dabe8c87c",
+"t": "0.99×"
+},
+{
+"id": "08a4fa82-c80c-44a2-9d47-9cfb0300a801",
+"t": "208"
+},
+{
+"id": "ce5f1ef7-834d-4b23-b2e9-7607a01c180d",
+"t": "deep down"
+},
+{
+"id": "304b8cdd-413d-44b9-a320-60f14167d20f",
+"t": "1 · all JavaScript"
+},
+{
+"id": "8b38650e-91ba-40e7-b440-5f6cf546a17c",
+"t": "3.333"
+},
+{
+"id": "e888f86a-d9c8-4426-bb72-e789d6bbb31b",
+"t": "3.283 to 3.810"
+},
+{
+"id": "14d10b67-c0ce-4d86-93d5-2fefd08d8f52",
+"t": "0.825"
+},
+{
+"id": "d8810aa4-33c7-4be1-9373-6645b6cd8b50",
+"t": "1×"
+},
+{
+"id": "57aff2dd-0f06-4269-b427-e35bc743af82",
+"t": "300"
+},
+{
+"id": "bc255aa5-cfd7-4b82-8084-6265366ebe39",
+"t": "deep down"
+},
+{
+"id": "ad50bb31-a87e-4951-bb35-203d3a756e99",
+"t": "4 · the ground in Hazel"
+},
+{
+"id": "ada04caf-5c4e-4c4d-9f37-9411e9516d29",
+"t": "3.433"
+},
+{
+"id": "4fb612af-2fab-405a-9fe3-1b125ceec2bb",
+"t": "3.370 to 4.080"
+},
+{
+"id": "8e33939e-7977-4935-8063-3a6539f64c6d",
+"t": "0.880"
+},
+{
+"id": "550114fa-4902-4d0a-b3e8-82a45f0490df",
+"t": "1.03×"
+},
+{
+"id": "3c6cd6ec-931b-4fee-a294-a8a4dd7ca15d",
+"t": "291"
+},
+{
+"id": "2bea0b24-1090-4497-bb6d-a1484efb922a",
+"t": "deep down"
+},
+{
+"id": "0f2bcdd6-d12b-47bf-8810-09ad86cfb1ab",
+"t": "5 · the ground and the sky in Hazel"
+},
+{
+"id": "a6fda972-5b43-4603-82e1-eb54e7f645a1",
+"t": "3.498"
+},
+{
+"id": "f61b5271-52c2-4977-a94d-244d35b04d71",
+"t": "3.452 to 4.217"
+},
+{
+"id": "946eaf72-1377-44af-94f2-18bdd3b9e65b",
+"t": "0.935"
+},
+{
+"id": "9bc3e7fd-dd22-4846-a42e-17cdeffb2be2",
+"t": "1.05×"
+},
+{
+"id": "ab239d96-1c0a-4500-ab4d-b75bf28b8e7d",
+"t": "286"
+},
+{
+"id": "cee3d8ec-50b2-4916-aab8-d9752576e633",
+"t": "deep down"
+},
+{
+"id": "209c0dfa-6567-4323-a519-a8d290df0d4d",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "04f6ffdf-4719-4fa8-8652-c504c4a2ab24",
+"t": "3.415"
+},
+{
+"id": "2d4c82cd-8558-445f-87ec-342df64abb28",
+"t": "3.325 to 3.872"
+},
+{
+"id": "821d515a-8431-48b2-8bfb-6b81b57fa2f1",
+"t": "0.843"
+},
+{
+"id": "f4fc3d23-e3c3-405a-969c-4a5342eb634d",
+"t": "1.02×"
+},
+{
+"id": "b6447694-de79-480f-908b-c1d07fca2be6",
+"t": "293"
+},
+{
+"id": "967c0d4d-dcbc-4696-b72c-d870d35e26ad",
+"t": "Figure 11."
+},
+{
+"id": "a3c62f2d-c1df-497d-b164-6c3d8d20d6f7",
+"t": "Builds 1 and 4, the same run: the ground alone on the page’s canvas, ms a frame, the median of 15 rounds of 60 frames, each frame’s drawing finished inside its time; build 1 measured again after build 4."
+},
+{
+"id": "10f11b70-83d4-45e3-a0e0-ea4127c01785",
+"t": "Each way’s own computing measured in a loop of its own (build 1 with the canvas and its paths stubs; build 4 Hazel’s call alone); the rest of each bar is the whole less that part."
+},
+{
+"id": "a7dbabb4-43fd-40c1-aee1-b03f95bd4d1f",
+"t": "scene"
+},
+{
+"id": "b3bb551c-2eae-4dc9-9b03-a02bc16bb34e",
+"t": "build"
+},
+{
+"id": "e023974f-a03e-44a2-b5d9-9ab13c0eaf4e",
+"t": "the ground, ms a frame"
+},
+{
+"id": "a03471d9-25ae-447a-9046-348c325db967",
+"t": "its rounds"
+},
+{
+"id": "cd915086-47eb-4fb4-8254-ddada09ef90c",
+"t": "its own computing"
+},
+{
+"id": "6573420b-8749-453e-8d0f-df64f8691aa0",
+"t": "the page’s replay"
+},
+{
+"id": "b89f7e26-f147-499b-8623-d9e6d3932d9e",
+"t": "× all JS"
+},
+{
+"id": "d4a6a36c-ccc8-4b91-bad9-050eb25cb4b1",
+"t": "of build 1’s whole frame"
+},
+{
+"id": "afed680e-c64e-4521-8b3a-0b28c1380602",
+"t": "on the land"
+},
+{
+"id": "ccccac6f-78c0-4df9-ba0d-3645478f81f3",
+"t": "1 · all JavaScript"
+},
+{
+"id": "99228e49-d7de-452d-98c5-058fb9b557f9",
+"t": "0.273"
+},
+{
+"id": "80fa38ab-1293-4a12-9ae8-5c93a7493d6b",
+"t": "0.267 to 0.285"
+},
+{
+"id": "eff93c78-dcd7-4074-9d0d-9c0e48276a6c",
+"t": "0.005"
+},
+{
+"id": "89813b18-c724-4ec7-91f2-c25970202be2",
+"t": "1×"
+},
+{
+"id": "46b83864-7dba-4614-b0ef-5548dd2fc600",
+"t": "7.04%"
+},
+{
+"id": "1d565e73-8049-4da2-87fc-4eb72a2cabef",
+"t": "on the land"
+},
+{
+"id": "8a2c6c33-db9b-4ae5-8acc-70ab0af7b30e",
+"t": "4 · command buffer"
+},
+{
+"id": "aaa4340b-b404-4d48-9ec0-6bc5acdfac9c",
+"t": "0.295"
+},
+{
+"id": "8f607eb4-1ffc-4401-8de5-fe2588c249fb",
+"t": "0.292 to 0.487"
+},
+{
+"id": "be4ab5b9-6816-47b1-bf48-f2b1986ecf2c",
+"t": "0.030"
+},
+{
+"id": "e0c25752-b7fc-41fa-ac95-d0de1decf7a7",
+"t": "0.260"
+},
+{
+"id": "f1331ba6-395e-4a7a-826e-490b1237ab29",
+"t": "1.08×"
+},
+{
+"id": "804312a6-860b-40dc-8494-2ad42c8e2d24",
+"t": "7.60%"
+},
+{
+"id": "acc0de69-e8b6-4f0f-bd11-0dea903381ce",
+"t": "on the land"
+},
+{
+"id": "da1864d1-2998-46bb-a1ad-39cfda83f808",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "106ab0bb-dc8c-4568-9065-a33ff6864f2f",
+"t": "0.268"
+},
+{
+"id": "c793ee19-ba17-4e4c-92c3-2acf0ceed64d",
+"t": "0.262 to 0.275"
+},
+{
+"id": "5dd63b12-af9c-4cbc-b35b-8f12f5050093",
+"t": "0.007"
+},
+{
+"id": "ac7649e9-f71c-41a3-9790-9a31b7743e37",
+"t": "0.98×"
+},
+{
+"id": "3162cadc-2248-40ac-b575-83d1cc314549",
+"t": "6.91%"
+},
+{
+"id": "217bdaa1-2296-453c-b832-4a0c2a08d9b6",
+"t": "under the land"
+},
+{
+"id": "cb4cf07d-96ac-4e46-98dc-b6c230c6b064",
+"t": "1 · all JavaScript"
+},
+{
+"id": "d9bc3673-0b1d-4221-8969-4d687778c23e",
+"t": "0.653"
+},
+{
+"id": "546d831e-7de6-4d09-90ea-8f952b8334b2",
+"t": "0.650 to 0.880"
+},
+{
+"id": "a3c9f495-5bf8-4f91-a530-dd2da3ba34bd",
+"t": "0.010"
+},
+{
+"id": "2c9066bf-3055-4457-a65d-cc2af8b938e0",
+"t": "1×"
+},
+{
+"id": "bc6b34a5-ba2b-405b-9daf-71639834c2ef",
+"t": "13.47%"
+},
+{
+"id": "2c4340a1-1ec1-4fb6-8eb3-d255164e91fd",
+"t": "under the land"
+},
+{
+"id": "6690bf06-e22d-462d-b9cc-0c57fd3a1ef4",
+"t": "4 · command buffer"
+},
+{
+"id": "40940803-e3f2-4765-86fd-d8ff2c4fb44d",
+"t": "0.693"
+},
+{
+"id": "a54dca28-67f1-4646-b860-8f7030465ad0",
+"t": "0.682 to 0.777"
+},
+{
+"id": "8f5ace4b-4d2c-43cc-a82e-c58bae9f66c8",
+"t": "0.057"
+},
+{
+"id": "93b00fcc-6b82-4700-ad81-12ddc2aaf1fe",
+"t": "0.623"
+},
+{
+"id": "e5980317-c87a-4638-b986-09a78271e765",
+"t": "1.06×"
+},
+{
+"id": "ab418f70-67c1-444d-b8aa-e0adaed9ef05",
+"t": "14.30%"
+},
+{
+"id": "5835959d-e047-41b6-ac5a-2471724a5c1f",
+"t": "under the land"
+},
+{
+"id": "b52fb68e-ddf8-4fbf-b3e6-c189f10b24e6",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "7823bdfb-29cc-4163-b911-0a15e6b1837f",
+"t": "0.652"
+},
+{
+"id": "9189614c-ad1d-4834-b1fc-1174124b42e4",
+"t": "0.638 to 0.665"
+},
+{
+"id": "52a8aca9-3be3-4a4d-ac98-9c152ec6f989",
+"t": "0.010"
+},
+{
+"id": "57eef5db-2a28-438a-b1a7-a4be7d435b92",
+"t": "1.00×"
+},
+{
+"id": "f5908c74-26b4-4f36-ad92-58d3a03e0ce3",
+"t": "13.44%"
+},
+{
+"id": "a0793a35-13ff-422b-9109-686a131eda77",
+"t": "deep down"
+},
+{
+"id": "2ebb3ac0-5389-420e-a2a3-319712566664",
+"t": "1 · all JavaScript"
+},
+{
+"id": "3b2726b3-bcff-4f3a-9558-e4a61b391082",
+"t": "0.912"
+},
+{
+"id": "6b04be28-80a7-4768-bc4e-c86bf26c3dfd",
+"t": "0.773 to 1.815"
+},
+{
+"id": "8f89e4cd-0dd1-4a1d-b8de-f4675cb7af30",
+"t": "0.010"
+},
+{
+"id": "e7f01c58-c012-429f-ab1d-3bf45de14c53",
+"t": "1×"
+},
+{
+"id": "17b71ad2-fbd5-4a94-845a-b8e91373e759",
+"t": "27.35%"
+},
+{
+"id": "898c873c-d073-44cb-aad5-d240bc8004f3",
+"t": "deep down"
+},
+{
+"id": "8093b4f7-a9e2-4b7e-b68c-e5315d5d41c8",
+"t": "4 · command buffer"
+},
+{
+"id": "f1102858-4514-4c57-bb93-d9151f23fc5f",
+"t": "0.843"
+},
+{
+"id": "1e358fcb-3a4b-42b9-abe7-0d993ec19163",
+"t": "0.817 to 1.338"
+},
+{
+"id": "f1660097-96ff-4378-bc7d-7f678e49cdcd",
+"t": "0.062"
+},
+{
+"id": "83701c05-9e53-4aa7-a5ef-bd4424f18cc2",
+"t": "0.770"
+},
+{
+"id": "7aee9d33-2b0c-4aad-90d2-9bae9fd89cf7",
+"t": "0.92×"
+},
+{
+"id": "1e567840-f4e3-4fc2-9c27-46bfdddd346a",
+"t": "25.30%"
+},
+{
+"id": "13185ca3-7fdc-44a7-af2b-cbc9014ff1cf",
+"t": "deep down"
+},
+{
+"id": "915919d9-3bb5-4c3d-ba30-dc8bc575e020",
+"t": "1 · all JavaScript, again, last"
+},
+{
+"id": "438256c7-6ca6-42a1-b97f-a0cad48df2c9",
+"t": "0.810"
+},
+{
+"id": "b91ebf5c-8dcd-4e1d-b56e-66ebcb06e887",
+"t": "0.758 to 1.108"
+},
+{
+"id": "d6450b13-31ab-480c-9216-991937469498",
+"t": "0.010"
+},
+{
+"id": "36598e91-8952-4533-a7f4-ce8d6516872d",
+"t": "0.89×"
+},
+{
+"id": "8e229b8f-ab87-4ea6-9f3e-a8976ad251dd",
+"t": "24.30%"
+},
+{
+"id": "9485da53-0708-4003-a08d-f2f89190ff78",
+"t": "The ground’s own computing is small beside the clock: JavaScript’s takes 5 to 10 µs a frame and Hazel’s part 30 to 62 µs, while a round of 60 frames is timed to 0.1 ms, so these medians are a few ticks of the clock each."
+},
+{
+"id": "14b44b17-77b4-428d-9191-fff5727688bb",
+"t": "Section 12 compares them by the profiler’s samples instead."
+},
+{
+"id": "5d5ce2f2-527c-43fe-bb9e-3a7a530bdced",
+"t": "By the profiler’s samples, Hazel’s part takes 7.62 times JavaScript’s own computing under the land and 5.70 times on the land, and 40% of it is one builtin: float_mod, the hash’s remainders, three or four a tile, each called through the builtins’ table with its two numbers in a new array."
+},
+{
+"id": "8a0fdeec-9251-4763-b448-f79301367bf2",
+"t": "With float_of_int and the table’s call of two numbers, the builtins’ table is 49% of Hazel’s part; the compiled ground itself is 29%, the collector 12%, the converters at the call 9%."
+},
+{
+"id": "a983e0f4-54bc-4692-b8c0-55cbeb5f074d",
+"t": "In a whole frame all of Hazel’s ground is 1.1 to 1.5% of the samples."
+},
+{
+"id": "7bd92fb4-7ab2-4b49-b746-0a31ac091932",
+"t": "Figure 12."
+},
+{
+"id": "ab6888b5-c8dc-4f4c-aa8b-eb779bc35dcf",
+"t": "Builds 1 and 4, the same run: under the land, each way’s own computing alone (build 1 with the canvas and its paths stubs; build 4 Hazel’s call), 41 rounds of 60 frames under Chrome’s sampling profiler (a sample each 50 µs), each sample’s time put to the function it is in."
+},
+{
+"id": "531b8481-3505-4af2-8cb2-e63e7308edea",
+"t": "ms of samples, 41 rounds of 60 frames"
+},
+{
+"id": "4d6b3824-5638-4642-8d8a-34921b1c5da2",
+"t": "1 · its own computing"
+},
+{
+"id": "4bc0dec1-0a68-45cd-9693-e63d6f19de0f",
+"t": "4 · Hazel’s part"
+},
+{
+"id": "4fc55a18-7211-48c8-a3fb-563c9119d508",
+"t": "1, on the land"
+},
+{
+"id": "f1b5d9e7-9643-49b6-87b5-7bd050ab51e6",
+"t": "4, on the land"
+},
+{
+"id": "66d91423-ac80-4d38-aa42-33636672a6a4",
+"t": "the page (world/app.js)"
+},
+{
+"id": "fa2e90ee-fd9a-4071-9b00-32d6338e8557",
+"t": "24.7"
+},
+{
+"id": "29ffec03-fe15-4a11-bb40-4529ba0e00fb",
+"t": "1.5"
+},
+{
+"id": "f4a090f7-55fa-49a1-9f5d-427ca458ac63",
+"t": "23.1"
+},
+{
+"id": "15a9f739-44c8-4874-94fc-154dae45ef80",
+"t": "1.3"
+},
+{
+"id": "bf0e5dd3-b974-4b8b-bc44-adc8f28d413f",
+"t": "the compiled ground"
+},
+{
+"id": "2bce88bc-9ed8-49ef-837f-5baffad3bb83",
+"t": "0.0"
+},
+{
+"id": "5d90d314-5309-4317-a78b-f2e7a94ab81c",
+"t": "57.8"
+},
+{
+"id": "07f20353-b91d-4b24-86af-99df34f7d250",
+"t": "0.0"
+},
+{
+"id": "8deb4206-45c9-4f96-a51b-91cb1bb2290d",
+"t": "43.4"
+},
+{
+"id": "4b43f707-cd69-453c-9773-7344e40dcc6e",
+"t": "Hazel’s runtime ($R)"
+},
+{
+"id": "abb01b33-aa1f-40bb-9c94-62a77c31afa7",
+"t": "0.0"
+},
+{
+"id": "37e3beb4-5e03-4c61-8277-18bb6b9b96f2",
+"t": "97.7"
+},
+{
+"id": "3968c66e-d271-469a-b338-daac22f33730",
+"t": "0.0"
+},
+{
+"id": "98107957-2982-4f5f-9798-6de658d52677",
+"t": "56.0"
+},
+{
+"id": "dcf4def8-f7fd-4a0c-8f41-9b0ab301b000",
+"t": "the converters"
+},
+{
+"id": "b8a8809b-fc2e-40cf-9846-c4c8454b8536",
+"t": "0.0"
+},
+{
+"id": "f7979cc5-6319-42bf-b128-305ab2757633",
+"t": "17.7"
+},
+{
+"id": "9e610488-d4d2-4622-88e9-79308aa0b9a1",
+"t": "0.0"
+},
+{
+"id": "0940ccbf-76ac-4125-8e79-1224d3416b64",
+"t": "11.7"
+},
+{
+"id": "a2aa5326-7bdf-42dc-8702-db9a86556105",
+"t": "the collector"
+},
+{
+"id": "7abcff4a-a476-44d2-a42a-6a95a80453ad",
+"t": "1.2"
+},
+{
+"id": "5de39939-b6b1-4cac-82d3-1dd76c258494",
+"t": "22.9"
+},
+{
+"id": "461296d9-afa5-4674-adb1-aea2691c2da6",
+"t": "1.3"
+},
+{
+"id": "d977138e-0f23-4c44-81f1-15104202c790",
+"t": "26.4"
+},
+{
+"id": "e619a8a3-3f0d-4362-9796-61f07009cadd",
+"t": "in all, the check’s loop left out"
+},
+{
+"id": "3da41881-b48b-45e1-b8bc-429bae698a04",
+"t": "26.1"
+},
+{
+"id": "2e3fca39-a3ae-4c68-993c-3ea4e3aa50b0",
+"t": "198.1"
+},
+{
+"id": "91cd30d4-d16e-4e10-8b50-0e87be4fd09e",
+"t": "24.5"
+},
+{
+"id": "2f9b9055-e26b-44d6-8b24-6d9075ebc6b4",
+"t": "138.8"
+},
+{
+"id": "9c7ac7a5-c8e2-44bb-aa6b-b2fd7df8aa80",
+"t": "The compiled code shows why."
+},
+{
+"id": "13d516d0-3248-45ad-82c5-371991de3726",
+"t": "A remainder in Ground.hz, float_mod(hsh, 5), is compiled to $R.c2($R.b[\"float_mod\"], hsh, 5); the table’s float_mod takes its arguments as one array (([a, b]) => a % b), so c2 makes a new array for each call; and float_of_int(c) is $R.b[\"float_of_int\"](c), a call of Number."
+},
+{
+"id": "ce5b78ce-c437-49b3-9081-0809a98045dd",
+"t": "JavaScript’s own is (c * 73 + r * 151) % 97, inline."
+},
+{
+"id": "cbcdb2b1-d557-400e-8e2e-cbf9303615bf",
+"t": "Two other allocations a tile come from how Ground.hz is written for the browser’s stack: the pair of a let (x, y) = …, and the unit each group of writes gives back ([])."
+},
+{
+"id": "b9457040-8e17-4550-a65f-be3f9234d64f",
+"t": "What it would take: the jit compiling the Float builtins as JavaScript’s own operators (% for float_mod, nothing for float_of_int on a number), which part one’s hand variants and section 8’s look inside cx already pointed at for the sky (sections 7 and 8); and the unit and a let’s pair not made at all in action mode."
+},
+{
+"id": "0f23399b-1a2f-4a9f-8954-23daafe02818",
+"t": "By the samples alone, without the table’s calls Hazel’s part would be about 3.9 times JavaScript’s own computing under the land; an estimate, not a measurement."
+},
+{
+"id": "feb68bff-6ec0-4975-a203-eac634779116",
+"t": "The sky needed four kinds of shape, a picture the page keeps, a list made once from the seed, and nothing written back; the ground, the world’s arrays as they are and the canvas’s own calls."
+},
+{
+"id": "3823d136-f48a-4967-b359-9cafeece79da",
+"t": "The rest of the drawing needs a larger vocabulary and its own state written back; and the measure that decides it is the one both parts found: the canvas is most of a frame, so what Hazel adds is a small share of it, once Hazel’s part is near JavaScript’s own computing."
+},
+{
+"id": "c22249a0-7398-480d-a767-fb8dd4a48759",
+"t": "component"
+},
+{
+"id": "3196c65a-a83c-4289-bb2b-931d2f46dcf4",
+"t": "a frame’s work"
+},
+{
+"id": "3c173076-8c9e-4b98-910f-1cab3f4478d0",
+"t": "what Hazel would need"
+},
+{
+"id": "35493d60-3ad2-4621-93a7-9e071bbff848",
+"t": "the ground’s tiles (part two)"
+},
+{
+"id": "604c61f5-ef6c-4203-ae27-03bb1106b8d4",
+"t": "every tile of ground in view, a square or a slope, flecks by a hash"
+},
+{
+"id": "f7feb864-8ceb-41cf-924b-94f7de5a6d2d",
+"t": "done, and in the game since 0.0.180 (⚙️ Hazel/JS Balance): mat and shape read in place, the canvas’s calls as numbers (sections 9 to 12)"
+},
+{
+"id": "dc111de8-351c-4000-9022-77d9701ec338",
+"t": "the open water (next, in progress)"
+},
+{
+"id": "588607ce-6b03-4dbd-8de3-8abc65a08536",
+"t": "each wet tile: a rectangle, a wedge clipped to a slope, or a surface of waves in the wind"
+},
+{
+"id": "52f7af23-d00b-4d1c-9369-44910eb2aabb",
+"t": "wat, mat, shape read in place, as the ground reads them; save, clip and restore added to the buffer’s calls"
+},
+{
+"id": "83370ea3-bace-434c-a57a-e220890cc2d1",
+"t": "the walls, tunnels and the surface"
+},
+{
+"id": "41bb9a8b-1e24-4d8e-9b9f-1dcb7812206a",
+"t": "the same tiles again: a texture placed for masonry, timber and the rooms’ walls; a dug tile’s back wall and edges; grass blades, topsoil, water, gems along the land"
+},
+{
+"id": "75f96a7e-86be-4ffc-abef-0e8f434a1e78",
+"t": "bg, fix, wat, gem as they are; a picture the page keeps, placed by number (a call for the buffer); quadratic curves and line widths; the clock, for the grass’s sway"
+},
+{
+"id": "2c0c3a59-ab16-447b-b04d-67a4f5976cbe",
+"t": "trees, bushes, great trees, houses"
+},
+{
+"id": "72a8ccb3-753b-4d71-9402-ee39e304e95e",
+"t": "pictures painted once and kept; a frame places them"
+},
+{
+"id": "980cdd3c-0020-4beb-b879-346f104f925b",
+"t": "placing pictures, as CloudAt does; painting a picture once (limbs, leaf pads) is a display list of curves, made once, where speed matters less"
+},
+{
+"id": "dcb1a73a-02ec-43aa-a3c0-903344eef152",
+"t": "creatures: the gnome, villagers, birds, rabbits, frogs, beavers, bats, fish"
+},
+{
+"id": "a33f6d77-e8f4-45e9-8363-5fa59464f4af",
+"t": "each its pose from the rules’ state, drawn with a dozen calls"
+},
+{
+"id": "f8168eaf-2b51-4acf-8545-c0f33628ae8e",
+"t": "transforms (save, translate, scale, restore), ellipses, arcs, quadratic curves, strokes with a width and cap, colours with an opacity, radial gradients: several times the sky’s vocabulary"
+},
+{
+"id": "5fe87d54-a962-4ad1-8c1b-b7927a519625",
+"t": "caves, the lightning, birds up high"
+},
+{
+"id": "92e73f11-3af6-40f0-9baf-adbd704b6303",
+"t": "by the page’s random numbers; the bats and fish move as they are drawn"
+},
+{
+"id": "2459ff6c-914d-4e1b-a44d-042e95b94337",
+"t": "the page’s random numbers handed in, as Folk.hz takes them, and the creatures’ state written back (^report(74)’s writable fields)"
+},
+{
+"id": "1d110d4b-e959-4ef0-a61f-1f0bfa36b53d",
+"t": "the words over the picture"
+},
+{
+"id": "53a08202-03bf-4d7f-b610-49c59ca575c0",
+"t": "text, measured"
+},
+{
+"id": "80f9d34b-b32e-45a1-878f-1300c44d7abd",
+"t": "text and its measure: the page’s to keep"
+},
+{
+"id": "0ea2819d-991d-451a-9d94-801bf935607c",
+"t": "The Float builtins compiled as JavaScript’s own: float_mod as %, float_of_int as nothing, round, floor, sin, float_max as Math’s, with no array made for two numbers; and no unit or let’s pair made in action mode."
+},
+{
+"id": "c065a4f4-ce7a-4c7a-8aab-67ce5ee61392",
+"t": "Both parts found it: the sky by hand and inside cx (sections 7 and 8), the ground by the profiler (49% of its part, section 12)."
+},
+{
+"id": "dbed8ca8-539b-48b9-bb89-8abe98de2307",
+"t": "A change to hazel-jit on Hazel’s trial, then both parts measured again."
+},
+{
+"id": "3a45d7e1-fc40-4241-8564-4e61ce24e18d",
+"t": "The walls, tunnels and surface next, in the same buffer: the canvas’s calls already there, with a picture the page keeps placed by number and quadratic curves added; then the frame’s whole tile layer is Hazel’s."
+},
+{
+"id": "81433ef6-d144-4022-bfaa-fda4abd9f9a9",
+"t": "Less nesting in the library’s compiler, or the module written to nest less: both modules need most of the browser’s megabyte of stack to build (section 10)."
+},
+{
+"id": "09e427c8-337a-41b1-ad31-4352a2e2a52f",
+"t": "A shared drawing vocabulary: the ground’s buffer is the canvas’s own calls by number (section 10); the sky’s calls, ellipses and arcs, strokes with caps, transforms pushed and popped, gradients and pictures join it, and each component writes into one buffer the page replays once."
+},
+{
+"id": "68701484-3e19-4f8d-a988-2f91ee7ad4a7",
+"t": "m; e by type: the action syntax runs m first when m’s type is an action, not only when its form is a builtin’s call (section 3); a change to Hazel’s trial."
+},
+{
+"id": "89778efd-d035-4521-a0b1-39be7c2c1c78",
+"t": "Places under use Float in: a way to write an index inside a Float region (Int-typed operands left Int, or an index operator), so an action that writes numbers reads as one piece."
+},
+{
+"id": "3716f48d-dc22-457c-adb0-e31a77ad9372",
+"t": "The compiled sky’s own costs, and the call’s: each field read guarded, a list’s element read by a call (nth), the Float builtins through the builtins’ table, a step counted at each function’s start (section 7: by hand they take Hazel’s part from 1.13 and 1.29 times the JavaScript’s own computing to 0.82 and 0.94 in Node); and at the page’s call, the converters and the collector, which in the page keep Hazel’s part at 1.44 to 1.57 times."
+},
+{
+"id": "4d361fe0-068e-4353-847c-105f500d820b",
+"t": "^report(74)’s list of what is left in an action’s gap, met again."
+},
+{
+"id": "d00c83e4-8880-4ca8-9f79-f2646c90ec70",
+"t": "The same frames on the laptop’s browsers and the iPad, where a graphics card draws the canvas and the canvas’s share of a frame changes; with the pixel check, as here."
+},
+{
+"id": "cde6922c-1de4-4058-b045-cfb21a1ec844",
+"t": "build"
+},
+{
+"id": "76819532-a796-4944-8c48-0c8c3181852a",
+"t": "what it is"
+},
+{
+"id": "b893243e-3afd-4579-baea-ff2f0bba044f",
+"t": "Hazel trial/915-cells-speed"
+},
+{
+"id": "cba997d8-a75f-4cdc-ae97-0a3497f8586e",
+"t": "hazelgrove/hazel 1b6ff6fef0 (^report(74)): arrays, cells and actions as builtins, action mode with its Int sums written inline and its reads and writes tested by value; its library at build.hazel.org/trial/915-cells-speed, which a page’s ?libat=trial/915-cells-speed loads."
+},
+{
+"id": "653526df-e6d2-4f9b-8526-28d530688a49",
+"t": "No change to Hazel was needed."
+},
+{
+"id": "0b52ee78-38d2-4a9c-8a95-d44f3e6649ba",
+"t": "hazeljs-examples trial/908-drawing"
+},
+{
+"id": "933d8369-3ff4-4ef6-9bef-707f7f60ac38",
+"t": "525b0ce, from trial/916-js-baseline (fda3207, ^report(74)’s all-JavaScript app): world/draw/preamble.hz and world/draw/Sky.hz; in world/app.js, the sky moved whole from draw() into skyLayerJS, and SKYH, skyBuild (the module built in the page by Hazel.jitProgram, 855 ms on the runner), skyLayer, skyPaintList, skyPaintBuf, ?sky=js|list|act and test hooks; node/sky-check.mjs, node/sky-frames.mjs, node/sky-frames-page.js and the job sky-frames.yml, on every push to trial/908-**."
+},
+{
+"id": "8640bd3c-5632-4d0c-8209-c1f6929730a2",
+"t": "Gnome world’s save check (world-save.yml, run 46445294614) passed on the branch’s first push, which changed world/app.js; the later pushes changed only the checks."
+},
+{
+"id": "00217004-3d30-441b-9c7d-c438d73de9e9",
+"t": "builds 1, 2, 3"
+},
+{
+"id": "a8587842-eb10-4613-97f9-2def61507873",
+"t": "one page of that commit on that library, the sky switched by the check: skyLayerJS; Sky.shapes and skyPaintList; Sky.paint and skyPaintBuf."
+},
+{
+"id": "94079d08-6332-4c44-a862-db25a10b5889",
+"t": "part two: hazeljs-examples trial/908-drawing 63c8ac3"
+},
+{
+"id": "c3de0700-ef19-4663-93f3-12b2b32e4ef6",
+"t": "on part one’s commit: world/draw/Ground.hz and a GroundView type in the drawing’s preamble; in world/app.js, the ground moved whole from draw() into groundLayerJS, and GRH, groundBuild (388 ms in the page), groundCall, groundLayer, replayCalls, ?ground=js|act and test hooks; node/ground-check.mjs, node/ground-frames.mjs, node/ground-frames-page.js and the job ground-frames.yml, now the one run on each push to trial/908-** (the sky’s job by hand)."
+},
+{
+"id": "11b5e4ce-15bc-4fde-a62f-381dd6be6d6c",
+"t": "builds 1, 4, 5"
+},
+{
+"id": "729c12f5-eca5-429f-b1d4-b9c7a06d8d2a",
+"t": "one page of that commit on the same library, switched by the check: the ground by groundLayerJS or Ground.paint and replayCalls, the sky by skyLayerJS or Sky.paint."
+},
+{
+"id": "fe8469ff-e0ec-4d2b-a72b-2d12f4d14f06",
+"t": "The run: the sky-frames job’s run 46447408132 on a GitHub runner (AMD EPYC 9V74 80-Core Processor, 4 processors, Chrome 158.0.8127.36 headless, Node 22)."
+},
+{
+"id": "f5a5e6a0-e602-406d-818d-c05065584b86",
+"t": "First the call check in Node (node/sky-check.mjs, on the library downloaded fresh)."
+},
+{
+"id": "fc6d0f49-a2c9-46b2-b55c-543c6e4c0177",
+"t": "Then node/sky-frames.mjs: the save check’s tour in a page of its own (18,900 steps: the girl, three hearts, the speed run until it had dug, found things and gems, a beaver had felled a tree and it rained), the world saved by 💾’s own code; a page on the trial library with the save loaded, every rule the page’s JavaScript, the view 800 by 450 at 32 pixels a tile, its own frames stopped and its clock tied to its frame; Sky.hz built in the page; the census, the pixels, the times and the profiles, in that order; then the control page."
+},
+{
+"id": "7063c859-c634-40c8-bb72-47c789b7ddbd",
+"t": "The times: a round is 60 frames timed as a whole on the page’s real clock, whose grain is 0.1 ms in a page that is not cross-origin isolated, divided by 60; each frame’s drawing finished inside its time (getImageData of one pixel, without which the canvas would put its drawing off)."
+},
+{
+"id": "a4ef7ad0-31b6-4a38-b4ab-3e692220f372",
+"t": "Each build’s rounds come in a block of their own after three rounds to warm it, with the collector run before the block (HeapProfiler.collectGarbage), and the display list, which makes objects, last; whole frames end with build 1 again, whose difference from its first block is the noise between blocks."
+},
+{
+"id": "6e805398-7c66-4b3b-a34a-98720f0d85da",
+"t": "The figure is the median of 15 rounds; the tables give the fastest and slowest."
+},
+{
+"id": "1bb79a49-0124-4f41-84ee-7d921c263802",
+"t": "A whole frame’s clock moves a sixtieth of a second each frame, so the clouds drift and the world’s animations play; the same random numbers each round."
+},
+{
+"id": "20e8ec9e-a9ba-4694-a056-6442dff23042",
+"t": "The profiles: Chrome’s sampling profiler, a sample each 50 µs, over a block of each build of its own (21 rounds of Hazel’s part alone; six of the sky alone; six of whole frames), each sample’s self time put to its script (section 7)."
+},
+{
+"id": "b4556db6-1f10-4c2e-b7f8-0224d2582cf4",
+"t": "Three runs, three kinds of runner: the job ran on each push to the branch, and GitHub gave it a different processor each time."
+},
+{
+"id": "758574ca-0a28-48a3-af41-ac6c19d6243e",
+"t": "The times differ from runner to runner by up to three times; the ratios to the all-JavaScript app do not, much."
+},
+{
+"id": "3a61eba7-c916-41f4-ab0a-9b8ad08c7857",
+"t": "The figures plot the last (46447408132); the first had 11 rounds of 40 frames and no profile of Hazel’s part alone; the second compared the land’s whole frames after a dozen draws (section 4)."
+},
+{
+"id": "ce2c39e7-b63a-4ad1-9f2c-0385a5faeeb1",
+"t": "run"
+},
+{
+"id": "d26b635c-50b0-4203-8f80-74ac55fb73ea",
+"t": "commit"
+},
+{
+"id": "92685188-0f71-4f26-a6b8-b49ca0d07c6a",
+"t": "the runner’s processor"
+},
+{
+"id": "1689caa8-64a9-4ec6-8e55-fc2f627c34d0",
+"t": "rounds × frames"
+},
+{
+"id": "4b9393bc-e6fb-47a4-8154-75072e587e78",
+"t": "pixels differing, most"
+},
+{
+"id": "cb6a215c-e5e9-4a3d-91af-af169781964e",
+"t": "sky: 3 × JS"
+},
+{
+"id": "8c10d4a4-5e7c-4f2b-bc2d-92e1cb027e8e",
+"t": "sky: 2 × JS"
+},
+{
+"id": "a2b2a85e-7346-4c96-97dd-37c31ae7c7b4",
+"t": "Hazel’s part: 3"
+},
+{
+"id": "71dac10a-d32c-42a5-80c8-41da471a9674",
+"t": "Hazel’s part: 2"
+},
+{
+"id": "8fb03037-812f-4ddc-8539-a7182ba0f39c",
+"t": "frame: 3 × JS"
+},
+{
+"id": "f3e408e3-7c8b-4c7d-9c91-34085795bec4",
+"t": "frame: 2 × JS"
+},
+{
+"id": "82309be3-8f9a-4224-9116-7b39d9b951d9",
+"t": "frame: JS again"
+},
+{
+"id": "ca934e3f-add4-41b9-9e6b-914ce4e2eb30",
+"t": "46445294676"
+},
+{
+"id": "6f64430d-2db2-4e13-b215-f55578f98702",
+"t": "8fafbf8"
+},
+{
+"id": "c57ff18f-3cbe-4259-9fa2-fd4bfe15125e",
+"t": "AMD EPYC 9V45 96-Core Processor"
+},
+{
+"id": "fa3bdd0a-4805-4664-ba34-58a41cf6a568",
+"t": "11 × 40"
+},
+{
+"id": "50a22f25-b8f3-4787-ae55-e7ace72abe09",
+"t": "0"
+},
+{
+"id": "62c92e16-bafb-44e2-a7c3-b297a9c09cc0",
+"t": "1.09 to 1.15"
+},
+{
+"id": "1dbff74a-0185-42c1-9128-e4ad8afcdfb7",
+"t": "1.19 to 1.26"
+},
+{
+"id": "5a5b5360-f6a2-4ba8-a0c2-c5d61a505bdd",
+"t": "1.76 to 1.92"
+},
+{
+"id": "37154aed-79c4-4c68-980e-9f42f838406e",
+"t": "2.65 to 3.14"
+},
+{
+"id": "b076d453-d4f6-47e3-9aef-4d40e05a8d36",
+"t": "0.94 to 1.01"
+},
+{
+"id": "5558e337-6ae5-4987-a953-20d5fd25d1fa",
+"t": "1.03 to 1.06"
+},
+{
+"id": "42ade390-cb7f-4040-ae67-50f3f26f525e",
+"t": "0.91 to 1.04"
+},
+{
+"id": "5bdc53b0-6069-41b3-a0fb-68aa1fcb6332",
+"t": "46446339561"
+},
+{
+"id": "bdd61b1c-6a3f-4d37-b317-29e0a2ccc7a4",
+"t": "69891e4"
+},
+{
+"id": "8d2ea1c0-aaee-42d4-a7b9-db234219d87f",
+"t": "AMD EPYC 7763 64-Core Processor"
+},
+{
+"id": "4eadcd38-5fe5-493e-aafb-1fecbedd4166",
+"t": "15 × 60"
+},
+{
+"id": "ca665eca-23b8-428c-9640-8f9a22fe54d5",
+"t": "18"
+},
+{
+"id": "445351dd-3b17-46bd-ba43-9ed925290579",
+"t": "1.05 to 1.08"
+},
+{
+"id": "1b29f46c-7093-4aed-8747-24659ba1941a",
+"t": "1.11 to 1.18"
+},
+{
+"id": "0a1c5978-61f3-4f84-a4e2-9eb1faccf75d",
+"t": "1.73 to 1.83"
+},
+{
+"id": "09d812a1-9675-4888-bf72-9ff68ca73e2d",
+"t": "2.44 to 2.56"
+},
+{
+"id": "8b792a61-6ea9-4f7d-b10c-13209f39562d",
+"t": "1.00 to 1.02"
+},
+{
+"id": "c4bdf08b-ba27-4c87-9a05-301ffe343b74",
+"t": "1.02 to 1.06"
+},
+{
+"id": "739f95f7-4b07-4706-b197-1ce4dbddcdcc",
+"t": "1.01 to 1.02"
+},
+{
+"id": "39ae02dc-7751-413d-a980-5ca5e65c7238",
+"t": "46447408132 (these figures)"
+},
+{
+"id": "b5efa448-832d-4285-beb2-2c6902665451",
+"t": "525b0ce"
+},
+{
+"id": "df51bbf6-b642-42ea-a7d0-48cba439a660",
+"t": "AMD EPYC 9V74 80-Core Processor"
+},
+{
+"id": "a48e0a97-9fd6-4460-b762-a7e225cfd18e",
+"t": "15 × 60"
+},
+{
+"id": "b911ac62-21fb-420b-b157-185f87e57ae8",
+"t": "0"
+},
+{
+"id": "fc76a382-e2bb-4d36-b2ba-174364c1c760",
+"t": "1.06 to 1.09"
+},
+{
+"id": "8e951e25-1aa1-4924-910d-98301d9be820",
+"t": "1.15 to 1.21"
+},
+{
+"id": "3e840ca0-1ab0-4cc1-a125-96f9e3382594",
+"t": "1.44 to 1.57"
+},
+{
+"id": "59ca5873-2408-46c3-8b93-ff6c9f454aa0",
+"t": "2.22 to 2.33"
+},
+{
+"id": "9861fdad-7e01-4011-a7af-09cffc5a49fc",
+"t": "0.99 to 1.02"
+},
+{
+"id": "d5184008-a823-4314-a400-6b14131df828",
+"t": "1.01 to 1.03"
+},
+{
+"id": "bd81c9ee-4848-4d0d-b826-b4723e952edb",
+"t": "0.98 to 1.00"
+},
+{
+"id": "7944e3c3-c279-4cf1-8727-1721adc8307e",
+"t": "Part two’s run: the ground-frames job’s run 46466130606 (AMD EPYC 9V74 80-Core Processor, Chrome 158.0.8127.36 headless), as part one’s: the call check in Node (node/ground-check.mjs), the tour (23,100 steps) and its save, a page on the trial library with every rule the page’s JavaScript, the ground’s and the sky’s modules built in the page; the census; the pixels (the ground alone onto canvases of its own, the camera at five places in each scene; whole frames after 160 draws to settle); the times (15 rounds of 60 frames, the ground alone in the order 1, 4, 1 again, whole frames 1, 4, 5, 1 again); the profiles (41 rounds of each way’s own computing; six of the ground alone and of whole frames); then the control page."
+},
+{
+"id": "8c7d6b1f-34ab-443f-b146-010bb6c2908d",
+"t": "The job’s first run (46465334815) stopped when Ground.hz did not build in Chrome (section 10)."
+},
+{
+"id": "15192ccc-0e73-4249-a9c4-162aa66b02b7",
+"t": "The data: part two’s run’s result.json (data/ground-frames.json, staged by drivers/stage_ground.py) and call check (data/ground-check.json); part one’s: the last run’s result.json (data/sky-frames.json, staged by drivers/stage_run.py), its call check’s (data/sky-check.json), its profiles put to scripts and functions (data/profile-split.json, by drivers/split_profiles.py), its runner (data/machine.txt); the three runs’ summaries (data/runs.json); the hand variants in Node (data/node-hand.json, by drivers/hand_variants.mjs, Node v22.23.2 on the laptop); the pictures in img/, as WebP."
+},
+{
+"id": "8e7c22ef-15ca-4338-a122-210b26c5162d",
+"t": "Each run’s artifact (sky-frames) also has the save, the profiles and the compiled sky’s text."
+},
+{
+"id": "a631e843-a2df-4932-a3ae-74ff63d836bc",
+"t": "The numbers, for programs too: every table in this report, and what its numbers measure, is also in this page as JSON, in its <script type=\"application/json\" id=\"report-data\"> element, so a reader or an agent that fetches the page alone has the dataset."
+},
+{
+"id": "e170fe2e-fd27-4f4f-980f-4209d5dab903",
+"t": "The same, with any raw files that survive, is in 075/data/."
+}
+]
