@@ -106,6 +106,10 @@
   #cnav a.cn-linked::after { content: " •"; color: #2563eb; }
   #cnav .cn-on { margin: 2px 0 6px 1.4rem; padding-left: 0.5rem; border-left: 2px solid #2563eb; }
   #cnav .cn-on a { color: GrayText; font-size: 12px; } #cnav .cn-on a:hover { color: CanvasText; }
+  /* (Matthew, 2026-11-30: "let's indicate the current section on the LHS ... the section itself with a highlighted bracket") */
+  #cnav .cn-on > li { position: relative; }
+  #cnav .cn-on > li.cn-cur::before { content: ""; position: absolute; left: -0.66rem; top: 0; bottom: 0; width: 7px; border: 3px solid #f59e0b; border-right: none; border-radius: 6px 0 0 6px; pointer-events: none; }
+  #cnav .cn-on > li.cn-cur > a { color: CanvasText; font-weight: 600; }
   #cnav .cn-more { color: GrayText; font-style: italic; }
   #cnav .cn-label { color: GrayText; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0.9rem 0 0.25rem; }
   #cnav-grip { position: fixed; top: 0; bottom: 0; left: calc(var(--cnav-w) - 3px); width: 7px; cursor: col-resize; z-index: 2147483001; touch-action: none; }
@@ -244,6 +248,23 @@
     grip.addEventListener("pointerup", done); grip.addEventListener("pointercancel", done);
     grip.addEventListener("dblclick", () => { root.style.removeProperty("--cnav-w"); store.set("cnav-w", null); });
     const a = nav.querySelector('a[aria-current="page"]'); if (a) nav.scrollTop = Math.max(0, a.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 3);
+    // (Matthew, 2026-11-30: "let's indicate the current section on the LHS, including the section itself with a highlighted
+    // bracket") The section in sight, the last heading above a third of the way down the window: its entry in "on this page"
+    // bracketed, with whatever a page puts under it (a report's highlighted sentences), and kept in sight in the nav as the page scrolls
+    { const ul = nav.querySelector("ul.cn-on");
+      if (ul && !ownOutline) {
+        const rows = () => [...ul.children].map(li => { const x = li.querySelector(":scope > a[href^='#']"), h = x && document.getElementById(decodeURIComponent(x.getAttribute("href").slice(1)));
+          return h ? { li, h } : null; }).filter(Boolean);
+        let cur = null, q = 0;
+        const pick = () => { q = 0; const rs = rows(), y = innerHeight * 0.3; let at = null;
+          for (const r of rs) { if (r.h.getBoundingClientRect().top <= y) at = r; else break; }
+          const li = at ? at.li : null; if (li === cur) return;
+          if (cur) cur.classList.remove("cn-cur"); cur = li; if (!li) return; li.classList.add("cn-cur");
+          const nr = nav.getBoundingClientRect(), lr = li.getBoundingClientRect();
+          if (nr.height && (lr.top < nr.top + 40 || lr.top > nr.bottom - 60)) nav.scrollTop += lr.top - nr.top - nr.height / 3; };
+        const soon = () => { if (!q) q = requestAnimationFrame(pick); };
+        addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+        pick(); } }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
