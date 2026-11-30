@@ -173,9 +173,12 @@
     const ownOutline = document.querySelector("nav#outline, #outline.outline");
     const headings = ownOutline ? [] : [...document.querySelectorAll("main h2, main h3, article h2, article h3, body > h2, body > h3, .contents h2")].filter(h => !h.closest("#cnav"));
     const el = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v); e.append(...[].concat(kids)); return e; };
+    // (a heading's own words: without a report's "#" link and "copy link" button beside them, which had read "Outline#copy link")
+    const headText = h => { const c = h.cloneNode(true); c.querySelectorAll("a.anchor, .copyanchor, button").forEach(x => x.remove());
+      return (c.textContent || "").replace(/\s+/g, " ").replace(/#\s*$/, "").trim(); };
     const onPage = () => { if (!headings.length) return null; const ul = el("ul", { class: "cn-on" });
-      for (const h of headings.slice(0, 40)) { if (!h.id) h.id = "cn-" + (h.textContent || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
-        ul.append(el("li", {}, el("a", { href: "#" + h.id }, (h.textContent || "").replace(/#\s*$/, "").trim()))); }
+      for (const h of headings.slice(0, 40)) { if (!h.id) h.id = "cn-" + headText(h).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+        ul.append(el("li", {}, el("a", { href: "#" + h.id }, headText(h)))); }
       return ul; };
     const MANY = 9;
     const list = (ns) => { const ul = el("ul"); let shown = ns;
