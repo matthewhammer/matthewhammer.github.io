@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<!-- theme: head begin -->
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<!-- theme: head end -->
+<!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS into Hazel for JIT, and Challenges for Hazel Livelits</title>
 <!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="JS into Hazel for JIT, and Challenges for Hazel Livelits">
@@ -11,12 +17,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/077/og.png">
 <!-- og: end -->
-<!-- theme: head begin -->
-<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-<!-- theme: head end -->
-<!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JS into Hazel for JIT, and Challenges for Hazel Livelits</title>
 <meta name="description" content="Gnome world into Hazel a part at a time: each module compiled by hazel-jit and held bit for bit to the JavaScript it replaces, run on CI all-JavaScript and all-Hazel. What it took (cells, Float, call, callback), what the checks found, and six challenges a whole game poses for livelits.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;
