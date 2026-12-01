@@ -83,17 +83,17 @@
   addEventListener("storage", e => { if (e.key === "theme") { applyTheme(); themeButtons(); } });
 
   const CSS = `
-  :root { --cnav-w: 15rem; }
+  :root { --cnav-w: clamp(240px, 19vw, 380px); }
   #cnav { position: fixed; top: 0; left: 0; bottom: 0; width: var(--cnav-w); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
     padding: 0.9rem 0.6rem 3rem 0.85rem; background: Canvas; color: CanvasText; border-right: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
-    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; z-index: 2147483000; scrollbar-width: thin; text-align: left; }
+    font: 400 clamp(13px, calc(var(--cnav-w) / 17), 22px)/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; z-index: 2147483000; scrollbar-width: thin; text-align: left; }
   #cnav * { box-sizing: border-box; }
-  #cnav .cn-top { display: flex; align-items: center; gap: 4px; margin: 0 1.8rem 0.7rem 0; flex-wrap: wrap; }
-  #cnav .cn-theme button { font: inherit; font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+  #cnav .cn-top { display: flex; align-items: center; gap: 4px; margin: 0 1.8em 0.7em 0; flex-wrap: wrap; }
+  #cnav .cn-theme button { font: inherit; font-size: 0.92em; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
     background: Canvas; color: GrayText; cursor: pointer; }
   #cnav .cn-theme button[aria-pressed="true"] { color: CanvasText; border-color: CanvasText; font-weight: 600; }
   #cnav ul { list-style: none; margin: 0; padding: 0; }
-  #cnav ul ul { margin-left: 0.55rem; padding-left: 0.5rem; border-left: 1px solid color-mix(in srgb, CanvasText 15%, transparent); }
+  #cnav ul ul { margin-left: 0.55em; padding-left: 0.5em; border-left: 1px solid color-mix(in srgb, CanvasText 15%, transparent); }
   #cnav li { margin: 0; }
   #cnav .cn-row { display: flex; align-items: baseline; gap: 2px; }
   #cnav .cn-tw { flex: none; width: 1.1em; padding: 0; border: 0; background: none; color: GrayText; cursor: pointer; font: inherit; line-height: 1.4; }
@@ -104,36 +104,36 @@
   #cnav li.cn-site > .cn-row > a { font-weight: 700; }
   #cnav a[aria-current="page"] { background: color-mix(in srgb, #2563eb 16%, Canvas); font-weight: 600; }
   #cnav a.cn-linked::after { content: " •"; color: #2563eb; }
-  #cnav .cn-on { margin: 2px 0 6px 1.4rem; padding-left: 0.5rem; border-left: 2px solid #2563eb; }
-  #cnav .cn-on a { color: GrayText; font-size: 12px; } #cnav .cn-on a:hover { color: CanvasText; }
+  #cnav .cn-on { margin: 2px 0 6px 1.4em; padding-left: 0.5em; border-left: 2px solid #2563eb; }
+  #cnav .cn-on a { color: GrayText; font-size: 0.92em; } #cnav .cn-on a:hover { color: CanvasText; }
   /* (Matthew, 2026-11-30: "let's indicate the current section on the LHS ... the section itself with a highlighted bracket") */
   #cnav .cn-on > li { position: relative; }
-  #cnav .cn-on > li.cn-cur::before { content: ""; position: absolute; left: -0.66rem; top: 0; bottom: 0; width: 7px; border: 3px solid #f59e0b; border-right: none; border-radius: 6px 0 0 6px; pointer-events: none; }
+  #cnav .cn-on > li.cn-cur::before { content: ""; position: absolute; left: -0.66em; top: 0; bottom: 0; width: 7px; border: 3px solid #f59e0b; border-right: none; border-radius: 6px 0 0 6px; pointer-events: none; }
   #cnav .cn-on > li.cn-cur > a { color: CanvasText; font-weight: 600; }
   #cnav .cn-more { color: GrayText; font-style: italic; }
-  #cnav .cn-label { color: GrayText; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0.9rem 0 0.25rem; }
+  #cnav .cn-label { color: GrayText; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; margin: 0.9em 0 0.25em; }
   #cnav-grip { position: fixed; top: 0; bottom: 0; left: calc(var(--cnav-w) - 3px); width: 7px; cursor: col-resize; z-index: 2147483001; touch-action: none; }
   #cnav-grip:hover, #cnav-grip.cn-drag { background: color-mix(in srgb, CanvasText 20%, transparent); }
   .cn-btn { position: fixed; top: 0.55rem; z-index: 2147483002; width: 1.9rem; height: 1.9rem; display: flex; align-items: center; justify-content: center;
     padding: 0; border-radius: 5px; border: 1px solid color-mix(in srgb, CanvasText 22%, transparent); background: Canvas; color: GrayText; cursor: pointer; font: 15px/1 system-ui, sans-serif; }
   .cn-btn:hover { color: CanvasText; }
-  #cnav-hide { left: calc(var(--cnav-w) - 2.45rem); }
-  #cnav-show, #cnav-open { left: 0.55rem; display: none; }
+  #cnav-hide { left: calc(var(--cnav-w) - 2.45em); }
+  #cnav-show, #cnav-open { left: 0.55em; display: none; }
   html.cnav-on body { padding-left: var(--cnav-w) !important; }
   html.cnav-on body > #outline, html.cnav-on .outline-toggle, html.cnav-on .outline-grip, html.cnav-on .outline-hide, html.cnav-on .outline-show { display: none !important; }
-  #cnav #outline { position: static !important; display: block !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 2px 0 6px 1.4rem !important;
+  #cnav #outline { position: static !important; display: block !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 2px 0 6px 1.4em !important;
     border: 0 !important; border-left: 2px solid #2563eb !important; background: none !important; overflow: visible !important; font: inherit !important; z-index: auto !important; }
-  #cnav #outline > ul { border-left: 0 !important; margin: 0 0 0.4rem 0 !important; padding-left: 0.5rem !important; }
+  #cnav #outline > ul { border-left: 0 !important; margin: 0 0 0.4em 0 !important; padding-left: 0.5em !important; }
   #cnav #outline .outline-pages, #cnav #outline .outline-label { display: none !important; }
-  #cnav #outline a { font-size: 12px !important; padding: 1px 4px !important; }
+  #cnav #outline a { font-size: 0.92em !important; padding: 1px 4px !important; }
   /* (2026-10-25, Matthew on ^report(33)'s outline here: "indentation on LHS is too extreme --- but let's keep some more minor
      version") a page's own numbered outline: a small step in per level, not the browser's 40px, and its links inline, so a
      line's subtitle and its "·" run on after the link rather than each on a line of its own */
   #cnav #outline ol { margin: 0 !important; padding-left: 1.3em !important; }
   #cnav #outline > ol { padding-left: 1.6em !important; }
-  #cnav #outline ol li { margin: 1px 0 !important; font-size: 12px !important; line-height: 1.35 !important; }
+  #cnav #outline ol li { margin: 1px 0 !important; font-size: 0.92em !important; line-height: 1.35 !important; }
   #cnav #outline ol li > a { display: inline !important; padding: 0 2px !important; }
-  #cnav #outline > p { margin: 0 0 2px 0.5rem !important; font-size: 13px !important; }
+  #cnav #outline > p { margin: 0 0 2px 0.5em !important; font-size: 1em !important; }
   html.cnav-on main, html.cnav-off main { margin-left: auto !important; }   /* (ticket 348: folded too, the page's own outline margin is not kept for a bar that is gone) */
   html.cnav-off.cnav-widen main { max-width: 54rem !important; }   /* (ticket 348, Matthew: "use that margin": a narrow column widens into the room the folded bar leaves) */
   html.cnav-on .theme-toggle, html.cnav-off .theme-toggle { display: none !important; }   /* (add_theme.py's pill: the bar's choice replaces it) */

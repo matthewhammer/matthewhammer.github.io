@@ -32,6 +32,20 @@ html {
   background: var(--bg);
   font-size: clamp(16px, 11px + 0.55vw, 22px);
 }
+/* (Matthew, 2026-12-01, of a screenshot with the dead space in red: "the red boxes indicate dead space to reclaim, with larger
+   text filling it, by default") Beside the nav bar, the rem is the room the column has, divided by its 45rem (its padding
+   included, box-sizing being border-box): the window less the nav bar (nav/nav.js's --cnav-w, or the 2.8rem its folded button
+   keeps) and the fungi's strip. So the column fills the space between them, and its text grows with it, rather than sitting
+   at 22px in the middle with margins either side. (In the root's own font-size a rem is the browser's 16px, so the
+   nav's default width, a px value, is what this reads; no circle.) */
+@media (min-width: 48rem) {
+  html { --nav-room: var(--cnav-w, 0px); --fungi-w: 0px; font-size: clamp(16px, (100vw - var(--nav-room) - var(--fungi-w) - 24px) / 45, 40px); }
+  html.cnav-off { --nav-room: 2.8rem; }
+}
+@media (min-width: 1440px) {
+  html { --fungi-w: min(340px, 14vw); }
+  body { padding-right: var(--fungi-w); }   /* (the column centred in the room left of the fungi, never under them) */
+}
 
 body {
   margin: 0;
@@ -48,7 +62,7 @@ main {
 
 /* ---- masthead ------------------------------------------------- */
 
-header { margin-bottom: 4.5rem; }
+header { margin-bottom: 1.6rem; }
 
 h1, h2, h3 { color: var(--ink); font-family: var(--ui); font-weight: 600; }
 
@@ -321,10 +335,10 @@ body.outline-open { overflow: hidden; }
 /* ---- the fungi -------------------------------------------------
    A border of strange fungi, bright on black, in the right-hand gutter of
    wide windows (^ticket(686); tools/fungi.py draws it, after Cyrus Omar's
-   flora). The gutter is what main's 45rem column leaves of the width the
-   outline's 15rem leaves: (100vw - 60rem) / 2, in this page's growing rems.
-   The panel fills it, up to the drawing's 340px; where it is narrower, the
-   panel is a full-height slice of the forest rather than a smaller one.
+   flora). Its width is --fungi-w, 14% of the window up to the drawing's
+   340px; the column's rem leaves exactly that much on the right (see html).
+   Where it is narrower than the drawing, the panel is a full-height slice of
+   the forest rather than a smaller one.
    Never over text, and it takes no clicks. (The media query is in px, as a
    media query's rem is the browser's 16px, not this page's.) The drawing is
    a background set only inside the media query, so a narrower window, a
@@ -337,7 +351,7 @@ body.outline-open { overflow: hidden; }
     position: fixed;
     top: 0;
     right: 0;
-    width: min(340px, calc((100vw - 60rem) / 2 - 1rem));
+    width: var(--fungi-w);
     height: 100vh;
     background: #000 url(fungi/fungi-neon-1.svg) 50% 100% / cover no-repeat;
     pointer-events: none;
