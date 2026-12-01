@@ -36,8 +36,8 @@
 "t": "The point: arrays, cells and actions are what make this fast: the drawing in Hazel reads the world’s own arrays in place and writes the canvas’s calls into the page’s own array; that is why it runs near JavaScript’s speed."
 },
 {
-"id": "8935897d-fcea-4e6d-a1b7-6e0ce3db6262",
-"t": "The baseline: Gnome world, all in JavaScript: the app every number is a ratio to, what a frame of it draws, and the eleven builds this report measures."
+"id": "a3fdd1a3-23a5-4cc3-ae2b-372b19446dc5",
+"t": "The baseline: Gnome world, all in JavaScript: the app every number is a ratio to, what a frame of it draws, and the twenty-one builds this report measures."
 },
 {
 "id": "d1a5c0f1-4057-4fc7-bda9-5d3a90c5b720",
@@ -108,12 +108,44 @@
 "t": "Part seven: the rooms: the rooms’ things (the page’s painter, by number), lamps and doorways; every pixel the same once a thing’s place is carried as whole numbers; 1.07 times."
 },
 {
-"id": "606ae882-5494-4b25-9759-b17695cf39de",
-"t": "Part eight: ladders, platforms, hatches and rope bridges: every pixel the same; the cheapest part, 0.014 ms more a frame; and a float literal Hazel cannot read back."
+"id": "d0af1b87-6c6a-4d33-bf3b-ff34401af0a2",
+"t": "Part eight: ladders, platforms, hatches and rope bridges: every pixel the same; the cheapest part, 0.014 ms more a frame; a float literal Hazel cannot read back; and later the ladders up the great trees."
 },
 {
-"id": "66512124-958c-4922-a8dd-f7cf4d20b7f9",
-"t": "In the game: the sky, the ground, the water, the walls, the tunnels and the land’s top drawn by Hazel are choices in ⚙️ Hazel/JS Balance (0.0.180 to 0.0.186), with the rooms and the fixtures."
+"id": "ae236ac5-94f7-44d5-925d-b86053b0ccdc",
+"t": "Part nine: the beavers’ lodges and dams: the lodges’ kept pictures placed, the logs as rounded rectangles; every pixel the same, 1.03 times."
+},
+{
+"id": "5a949e75-ef01-49f1-90b1-e0fd51a61cb8",
+"t": "Part ten: the village’s works: porches, ducts’ caps, pipes and beams, and the smoke; four new calls; every pixel the same, 1.05 times."
+},
+{
+"id": "b6c576d0-754e-4197-a45f-b5fc3e70f79f",
+"t": "Part eleven: the rivers’ plants, and the lilies over the water: ribbons, weeds, reeds and lilies, then the pads and lotuses over the water, a lotus’s place told back; every pixel the same, 1.20 times, 1.24 with the lilies; and the shared preamble outgrew the browser’s stack."
+},
+{
+"id": "db4e9ad4-c47e-4700-9be0-58df0788e155",
+"t": "Part twelve: the dark under the ground: each tile’s darkness and light written into the page’s picture in place; every pixel the same, 1.04 times."
+},
+{
+"id": "2cc5ff78-6c2b-42fe-a2a4-4829e2970cd9",
+"t": "Part thirteen: the weather: the rain and the falling leaves; a transform’s numbers need more than 32 bits; every pixel the same, 1.11 times."
+},
+{
+"id": "ecb8158f-9a6a-4fca-9692-28592ab59ea4",
+"t": "Part fourteen: boulders, hearts and the bits flying: every pixel the same, but 1.74 times, 0.07 ms more: the many small records handed over each frame cost more than drawing them."
+},
+{
+"id": "f5c5c229-bcdb-4b50-a435-24b7c3ef10de",
+"t": "Part fifteen: the magic: coins, rainbow clouds and beams; Hazel only draws, the page forgets a faded beam; every pixel the same, 1.04 times."
+},
+{
+"id": "76632cc4-2d8c-47b6-a163-063949bdc05c",
+"t": "Part sixteen: the flowers: stems, leaves and heads bending in the wind; a petal flying off is the page’s dice, rolled where Hazel says; every pixel the same, 1.18 times."
+},
+{
+"id": "4bb22d8f-fc40-4e0b-9e65-7c036a5d9aab",
+"t": "In the game: the sky, the ground, the water, the walls, the tunnels and the land’s top drawn by Hazel are choices in ⚙️ Hazel/JS Balance (0.0.180 to 0.0.196), with the rooms, the fixtures, the lodges and dams, the village’s works, the rivers’ plants, the dark, the weather, the bits, the magic and the flowers."
 },
 {
 "id": "0d5d97a0-1daf-423a-8d88-c717ca9966b5",
@@ -204,8 +236,8 @@
 "t": "Its state is the world’s (the tiles in typed arrays, the creatures in records), the camera, and the page’s clock."
 },
 {
-"id": "f5375d18-2de4-4376-a928-7926f3db2845",
-"t": "This report measures eleven builds of one page, switched between by the check (?sky=js, list or act, and ?ground=js or act, on a page); part one’s three from one saved world, part two’s three (build 1 again among them) from another, saved by the same tour in a run of its own:"
+"id": "4dbd5171-a054-4a67-81c4-c095ac480463",
+"t": "This report measures twenty-one builds of one page, switched between by the check (?sky=js, list or act, and ?ground=js or act, on a page); part one’s three from one saved world, part two’s three (build 1 again among them) from another, saved by the same tour in a run of its own:"
 },
 {
 "id": "b4b6f04c-c4e7-4ac4-8a94-79377f14f2c4",
@@ -336,6 +368,126 @@
 "t": "the all-JavaScript app’s"
 },
 {
+"id": "332ada04-458d-4057-91cb-dd7b892b6d0d",
+"t": "12 · the lodges and dams in Hazel (part nine)"
+},
+{
+"id": "08bd7780-8dc7-48d7-9c3b-e536ec5995d1",
+"t": "Lodges.paint: the lodges’ kept pictures by number (call 26), the dams’ logs as rounded rectangles (call 27) and stakes; Gnome world 0.0.187 on the default library"
+},
+{
+"id": "639bdc8c-8c57-46d9-b119-7b0fec34c7bf",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "6f492429-b3b4-4155-8743-2c71927a4d1b",
+"t": "13 · the village’s works in Hazel (part ten)"
+},
+{
+"id": "a96f2ac8-ee51-457c-9508-ebd979c053e1",
+"t": "Works.paint: the porches, the ducts’ caps, pipes and beams, the smoke (calls 28 to 31); Gnome world 0.0.188 on the default library"
+},
+{
+"id": "dc79c4e0-b9b9-4841-9af7-0b425d57ffce",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "2ce33f17-29d1-44bf-906c-e4107acaf47d",
+"t": "14 · the rivers’ plants in Hazel (part eleven)"
+},
+{
+"id": "911abc19-c83a-4618-95f6-0b50bf4bbc1a",
+"t": "Plants.paint: tape grass, pondweed, milfoil, reeds and lilies under the water, each lotus’s place told back (calls 32 to 37); each module built with only its own types; Gnome world 0.0.189 on the default library"
+},
+{
+"id": "6f3607d2-b06b-410a-ac9e-37e1480cc1ed",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "980e72a5-f91d-4d3a-8158-c33b5d7b83b8",
+"t": "15 · the dark in Hazel (part twelve)"
+},
+{
+"id": "a5376a0e-3074-4343-a1af-7554476bcfe8",
+"t": "Dark.paint: each tile’s darkness and light, written into the page’s ImageData bytes in place; Gnome world 0.0.190 on the default library"
+},
+{
+"id": "afb46883-cebe-45e3-84e6-f782f26111ae",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "4c2b5657-5d49-4f36-8702-fb3c8e0e5e39",
+"t": "16 · the weather in Hazel (part thirteen)"
+},
+{
+"id": "af9a8032-0446-4efa-b512-7d6eff774375",
+"t": "Weather.rain and Weather.leaves: the rain’s streaks, the leaves turned (calls 38, 39: a transform’s numbers as two 32-bit floats each); Gnome world 0.0.191 on the default library"
+},
+{
+"id": "9aec62d1-bb1f-44ac-a3a0-200c3b599f66",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "23231997-0a72-4068-a17e-d07ef9d0b226",
+"t": "17 · the lilies over the water in Hazel (part eleven, later)"
+},
+{
+"id": "4a74bed4-5c2d-41b3-a008-d155d18cc1a9",
+"t": "Plants.over: the pads and the lotuses over the water (call 40, a fill fading along a petal; transforms and the lotus’s place as two 32-bit floats each); Gnome world 0.0.192 on the default library"
+},
+{
+"id": "ea44924d-e122-4289-9ea6-e3b8c524e982",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "d027af4b-b71d-49d6-bbc8-df9a6f0f42cd",
+"t": "18 · the boulders, hearts and bits in Hazel (part fourteen)"
+},
+{
+"id": "791bca05-8690-4c93-9812-73256fc9465d",
+"t": "Bits.paint and Bits.bits: the boulders and hearts (call 41, a glow), the dirt and fire flying; Gnome world 0.0.193 on the default library"
+},
+{
+"id": "9188faf8-839a-4b37-bea3-0d441f66017a",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "b34de52f-64ca-433d-8307-7b81c4316ac2",
+"t": "19 · the ladders up the great trees in Hazel (part eight, later)"
+},
+{
+"id": "1ec90aa3-b2c4-45c8-b204-767b571abcac",
+"t": "Fixtures.trees: each ladder tree’s stretches, swaying; Gnome world 0.0.194 on the default library"
+},
+{
+"id": "5b4e532b-737d-4020-97bd-5b2b93ab0573",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "305d6571-f8fd-4304-8e82-ec6add3d3c7e",
+"t": "20 · the magic in Hazel (part fifteen)"
+},
+{
+"id": "496c95de-7cd8-4b9f-8640-d14f9dc73627",
+"t": "Magic.coins and Magic.rainbows: the coins, the rainbow clouds and beams (call 42, a fill fading along a line); Gnome world 0.0.195 on the default library"
+},
+{
+"id": "c5376d3d-a9a3-4703-bd6d-7d39676becbf",
+"t": "the all-JavaScript app’s"
+},
+{
+"id": "f07be803-c2ec-45ed-b9cf-3b2fe5eb1b15",
+"t": "21 · the flowers in Hazel (part sixteen)"
+},
+{
+"id": "c5945157-bef8-4ce0-8642-2029b788c41f",
+"t": "Flowers.paint: stems, leaves, heads (call 43, scale; 44, a petal may fly, the page’s dice); Gnome world 0.0.196 on the default library"
+},
+{
+"id": "017db8c3-d31a-4455-9cb5-0a6892cd1346",
+"t": "the all-JavaScript app’s"
+},
+{
 "id": "38589a39-5da7-495c-9fa3-3e337b6c4290",
 "t": "All three run on Hazel’s trial/915-cells-speed library (1b6ff6fef0, ^report(74)’s faster action mode), since builds 2 and 3 need its arrays and actions; build 1 touches no Hazel while it draws."
 },
@@ -388,8 +540,8 @@
 "t": "And it needs only four kinds of shape."
 },
 {
-"id": "c268e073-ab92-4b67-a9e4-a7a898f7f544",
-"t": "The trees, 121,000 characters, are painted once into pictures, so a frame only places them; the ground’s tiles need the world’s arrays; the creatures need transforms and a dozen kinds of shape (section 21)."
+"id": "6b689313-91db-4667-8717-c863810a225b",
+"t": "The trees, 121,000 characters, are painted once into pictures, so a frame only places them; the ground’s tiles need the world’s arrays; the creatures need transforms and a dozen kinds of shape (section 28)."
 },
 {
 "id": "ba3875bb-9bd9-456a-85f6-f7a3ed8e5844",
@@ -2592,8 +2744,8 @@
 "t": "The flecks are drawn darker here than the page’s faint ones (12%, 10%, 14% black or cream) so they can be seen."
 },
 {
-"id": "fd670082-3f35-40e2-bcac-b08cbb48b4ac",
-"t": "Why the ground next, from section 21’s list as part one left it: after the sky it is the largest drawing a frame does that is all numbers, and it is the first that needs the world’s state as the rules keep it, the tiles in typed arrays, which ^report(74)’s actions were made to take as they are."
+"id": "affd00e3-2d8e-4056-b3c0-083811925eca",
+"t": "Why the ground next, from section 28’s list as part one left it: after the sky it is the largest drawing a frame does that is all numbers, and it is the first that needs the world’s state as the rules keep it, the tiles in typed arrays, which ^report(74)’s actions were made to take as they are."
 },
 {
 "id": "31aa1fc2-a4c1-4ef1-b54c-d3b65bc42e99",
@@ -4048,8 +4200,8 @@
 "t": "The pictures stay the page’s (tex); what Hazel adds is the choice of picture for each tile, from mat and bg read in place."
 },
 {
-"id": "2ad61097-3ac6-4964-9d99-4e92d9e824c0",
-"t": "This is the first of section 21’s “pictures the page keeps, placed by number”: the trees, bushes and houses can be placed the same way."
+"id": "088f0ed8-df5d-4d3d-8130-4f0740a9b161",
+"t": "This is the first of section 28’s “pictures the page keeps, placed by number”: the trees, bushes and houses can be placed the same way."
 },
 {
 "id": "f89443c2-b97c-42e7-b470-09e0a0cd58e6",
@@ -4284,12 +4436,444 @@
 "t": "Checks: in Node (node/fixtures-check.mjs), 12 views, 8,394 calls, with stair trees whose ladders are skipped, the same in all 12; in Chrome (node/fixtures-frames.mjs), the six views with the most fixtures, three moments each, all 18 frames the same in every pixel."
 },
 {
-"id": "aaf2123a-93bc-4408-aa3b-5f7e7c04fd24",
-"t": "Build 11: Gnome world 0.0.186 (main 93dc75b, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+"id": "41cdb432-0bac-4f21-b8d1-89e94c930d0d",
+"t": "Then the ladders up the great trees (build 19, Gnome world 0.0.194): the same module’s second action, Fixtures.trees, draws what the first skips, the ladder up each great tree’s trunk: a stretch from the foot to each limb’s row and on to the top, swaying with the tree (the page’s sway and treePush, worked out in Hazel), a little askew by the page’s seeded numbers, with its shadow, rungs, rails, lit edges and rope lashings."
 },
 {
-"id": "dded9f5d-1d3b-4f7d-ad26-71628ae66ad0",
-"t": "Since Gnome world 0.0.180 the sky and the ground drawn by Hazel are choices in ⚙️ Hazel/JS Balance, since 0.0.181 the open water, since 0.0.182 the walls, since 0.0.183 the tunnels, since 0.0.184 the land’s top, since 0.0.185 the rooms, and since 0.0.186 the ladders, platforms, hatches and rope bridges."
+"id": "facbed0e-7320-4960-a45f-3571ceefe0e5",
+"t": "The limbs’ rows are sorted and made unique in Hazel, as the page does with a Set."
+},
+{
+"id": "d722f34f-0be9-4f49-92c0-93ca2ddef349",
+"t": "Checks: in Node, the fixtures and 12 made-up ladder trees, 12,519 calls, the same in all 12 views; in Chrome, the six views with the most fixtures and four at two ladder trees’ feet and tops, three moments each: all 30 frames the same in every pixel."
+},
+{
+"id": "e792c4d8-7280-4f5c-aacf-d47bb6228b2d",
+"t": "Build 11: Gnome world 0.0.186 (main 93dc75b); build 19: Gnome world 0.0.194 (main 87a1104); each measured on trial/908-ports before it went to main, on the default library, Hazel 09051be2fa."
+},
+{
+"id": "d40d645a-ea49-4861-8331-19b190c8d882",
+"t": "The ninth component is the beavers’ work on the rivers: each lodge in view, a dome of sticks the page paints once and keeps, and each dam, its logs stacked from the river bed up to the water in two browns by turns, see-through at 0.45, with its stakes across the top."
+},
+{
+"id": "002909f3-b98d-4d20-b04a-9ff628394212",
+"t": "Hazel’s world/draw/Lodges.hz places the lodges by number (call 26, the lodge’s place in the page’s list) and draws the dams’ logs as rounded rectangles (call 27, new)."
+},
+{
+"id": "71663dc7-fb6d-4a32-8e09-9f154ba5c94e",
+"t": "Every pixel the same, at 1.03 times the JavaScript’s time."
+},
+{
+"id": "5055370b-fd9e-48b0-adf1-ebd83c21c189",
+"t": "Fresh records for what moves."
+},
+{
+"id": "59a484ed-6de1-43be-b242-4bed093eedc6",
+"t": "The lodges are handed over once a world, a list of records (where each is, how wide, whether it is on a river)."
+},
+{
+"id": "33e81f2b-3d60-4b6c-b084-fe432f106924",
+"t": "The dams are handed over each frame as new records, the river’s left, width, the water’s level and the bed under each column, since a dam’s level rises and falls as the beavers add logs and the logs rot, and the converters remember an object they have seen: a record changed after it crossed would be read as it was."
+},
+{
+"id": "8d57af30-4820-4638-9e7d-a6e8b1b0ead2",
+"t": "Mostly the page’s painting."
+},
+{
+"id": "27e51bfc-2b49-4cf8-85aa-57dcdda64c88",
+"t": "Of the 1.356 ms a frame the JavaScript takes, nearly all is the canvas placing the lodges’ pictures and filling the logs; Hazel’s own computing is 0.034 ms."
+},
+{
+"id": "101bc566-bc7d-47b8-ab2f-fa1f1c330505",
+"t": "Call by call, in Node (node/lodges-check.mjs): 12 views over 24 made-up rivers, the water from under the bed’s top to over the dam, some lodges off any river (skipped, as the page skips them), a dam with no river: 1,224 calls, 34 lodges by the page’s painter and 736 logs, the same in all 12."
+},
+{
+"id": "abae61d0-2f71-40f9-ad61-c21c0a016a11",
+"t": "It passed the first time."
+},
+{
+"id": "8c13f2cc-f575-4d87-b697-1c0914376a90",
+"t": "Pixel by pixel, in Chrome (node/lodges-frames.mjs): a view at each of the game’s two dams and its two lodges, at two moments each: all 8 frames the same in every pixel."
+},
+{
+"id": "f25e4938-09cb-4906-aa02-e01f0bbc13f3",
+"t": "The lodges and dams alone, timed in Chrome: 1.356 ms a frame all JavaScript, 1.400 ms in Hazel, 1.03 times."
+},
+{
+"id": "f7289435-05b4-4185-a68f-906c2e926708",
+"t": "Build 12: Gnome world 0.0.187 (main 1a97c05, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "4c5c7173-046e-4e34-9c61-7279ed46533a",
+"t": "The tenth component is the village’s works above ground: each village’s porch over its hatch (two posts, a red roof, three white spots), each duct’s cap on the land (a chimney, a light shaft’s glass dome, an air shaft’s cowl), its pipe down the wall of each room above its own, a light shaft’s beam into its room, and the smoke, every puff."
+},
+{
+"id": "ab1a24b1-64ae-42b7-86f2-ca3e641144f7",
+"t": "Hazel’s world/draw/Works.hz draws them all; every pixel the same, at 1.05 times the JavaScript’s time."
+},
+{
+"id": "e813bad9-cd9d-4e62-80cd-eeba6a6d731d",
+"t": "Four new calls."
+},
+{
+"id": "9c9d3bcf-de18-4ff5-8c15-5ccd94c2f03d",
+"t": "28, an arc (the porch’s spots, the dome, every puff); 29, an ellipse (the cowl); 30, a fill fading down, its top and foot and its colour’s opacity at each, in thousandths, so the replay writes the colour as the page does (rgba(255,240,180,0.45)); 31, the smoke’s grey at a puff’s age."
+},
+{
+"id": "20d867a8-c8fb-4d42-8ea0-e12565dfe0f7",
+"t": "The last keeps the page’s own formula in the replay, (0.5 * (1 - age / 200)).toFixed(3): Hazel has no way to write a number to three places, and the buffer’s 32-bit floats can tip a third decimal that sits on a half, so Hazel hands over the age, a whole number, exact."
+},
+{
+"id": "27d1e644-dce8-416b-bed3-d060a5b7d2f5",
+"t": "A room by its place."
+},
+{
+"id": "71b2c57c-d8c6-4220-b7d2-ce03c2906acc",
+"t": "A duct’s pipe goes through every room above its own that it crosses, so the page hands over its rooms once a world as records, and each duct its own room’s place in that list; the smoke is handed over each frame, fresh, since every puff moves."
+},
+{
+"id": "80c2b5a2-d0e4-45cd-acfa-9cf86bb5ca47",
+"t": "Checks: in Node (node/works-check.mjs), 12 views over a made-up world of 8 villages, 40 rooms, ducts of every kind and 160 puffs of every age: 2,306 calls, the same in all 12, the first time; in Chrome (node/works-frames.mjs), after 600 steps so the chimneys have smoked (88 puffs), a view at each village’s door and at a duct of each kind, two moments each: all 10 frames the same in every pixel."
+},
+{
+"id": "acb50ea4-9511-4c91-a071-86e1fc18d11d",
+"t": "The works alone, timed in Chrome: 0.356 ms a frame all JavaScript, 0.373 ms in Hazel, 1.05 times; Hazel’s writing of the buffer, with the page’s copying of the smoke, 0.017 ms."
+},
+{
+"id": "93a093f9-0061-46ad-b10c-2053b3f8e32f",
+"t": "Build 13: Gnome world 0.0.188 (main 1d97cf7, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "0af3bd75-880c-420e-aa2f-b49ab0f8682b",
+"t": "The eleventh component is what grows on the rivers’ beds, drawn under the water before it is laid over: tape grass (ribbons swaying in the current), pondweed (a stem of oval leaves), milfoil (feathery whorls), reeds and bulrushes leaning in the wind, and the lilies’ rhizomes, roots, stems up to the pads, and a lotus’s stalk."
+},
+{
+"id": "419bb443-7293-41a8-adc7-5b90160d0c51",
+"t": "Hazel’s world/draw/Plants.hz draws them all, finding the bed under each plant in the world’s own tiles; every pixel the same, at 1.20 times the JavaScript’s time."
+},
+{
+"id": "1eba0fa9-e218-45a0-a57d-c0d27440a389",
+"t": "The most arithmetic of any part."
+},
+{
+"id": "40b28d42-11d3-4c09-adb3-4129043ffc3a",
+"t": "A ribbon is the page’s taper: nine points along a quadratic curve, each with its tangent and a width, out along one edge and back along the other, 19 points to a path."
+},
+{
+"id": "ebd1eb37-fd2b-4476-a4d2-b8bfdccfd024",
+"t": "Hazel’s tpt works out a point as the page does, term for term, so the 32-bit floats come out the same; the tangent’s length is sqrt of the squares where the page has Math.hypot, and every number still agrees as a 32-bit float."
+},
+{
+"id": "8d281d24-7d6f-4a57-859f-cd0ed24187ca",
+"t": "Told back to the page."
+},
+{
+"id": "cfa30aec-c412-4d9c-88dd-5b292a4d6539",
+"t": "A lotus’s place (its stalk’s top and lean) is remembered on its plant for the page’s drawRiverOver, which draws the bloom over the water later in the frame."
+},
+{
+"id": "1df6f3f3-73b1-49b9-b503-81cc436514e9",
+"t": "Hazel cannot write to the page’s records, so it writes the place into the buffer (call 36, or 37 for a lily with none) and the replay sets it."
+},
+{
+"id": "42af6f84-dafe-4bb6-ae42-b97d823ed889",
+"t": "The place crosses as 32-bit floats, and the blooms drawn from it are still the same in every pixel."
+},
+{
+"id": "18d49f88-2b54-4ed4-99a3-1ac8555e96b8",
+"t": "Four more calls: 32 a line’s cap (the rhizome is round), 33 a bezier curve, 34 translate and 35 rotate (a bulrush’s head is drawn turned with the wind)."
+},
+{
+"id": "352b99af-85bd-4a27-a175-b119c92fe122",
+"t": "A limit found: the preamble."
+},
+{
+"id": "de3f634a-265e-49e3-ab84-7d69dec6b957",
+"t": "With this part’s types the shared preamble of types reached 31, each a type … in nested around the module, and on GitHub’s Chrome both Plants.hz and the long-built Ground.hz overflowed the browser’s stack while building (Stack_overflow; Node’s larger stack built them)."
+},
+{
+"id": "fa873367-d55e-4c8c-a479-6ff03bb48382",
+"t": "Now the page hands each module only the types it names (preambleFor): Ground gets 2, Plants 4, the sky 9."
+},
+{
+"id": "0260926a-f0bb-40b9-8e63-7a5f10d6a15a",
+"t": "The games’ rules modules met a limit of the same kind (one module per game, under about 45 top-level lets); why the build nests so deeply is not measured here."
+},
+{
+"id": "305f5864-64e7-4697-b041-1486ad715f49",
+"t": "Checks: in Node (node/plants-check.mjs), the page’s own plantRiver growing 133 plants on 14 made-up rivers (beds flat, sloped and dug away), 12 views at three winds and clocks: 2,050 calls, 550 ribbons and 568 strokes, with every lotus told back, the same in all 12; in Chrome (node/plants-frames.mjs), the four rivers with plants in the game’s world, two moments each: all 8 frames the same in every pixel."
+},
+{
+"id": "ca4d7291-c1b9-4fef-b61a-4363970bd301",
+"t": "The plants alone, timed in Chrome (build 14): 0.170 ms a frame all JavaScript, 0.204 ms in Hazel, 1.20 times; Hazel’s computing 0.041 ms."
+},
+{
+"id": "1602bae6-4825-4873-9926-da1fc5c2a49f",
+"t": "Then the lilies over the water (build 17, Gnome world 0.0.192): the same module’s second action, Plants.over, draws each pad floating on the waves (its rim, the leaf with its notch, its veins and shine, tilted with the waves) and each lotus on its stalk, in bloom (eleven petals, each a fill fading from white to pink, the seed pod and stamens) or a bud; the page’s drawRiverOver and lotus, call for call."
+},
+{
+"id": "64107438-d576-48c2-b95b-0f49266f1e30",
+"t": "It turns things often, so every translate and rotate crosses as two 32-bit floats (as the weather’s leaves, part thirteen), and a lotus’s place, told back to the page, does too: with it told back as 32-bit floats, Node’s check found the bloom’s turn off in the seventh digit."
+},
+{
+"id": "dbad3265-5c6c-4535-8bc9-4dd11f80f0e2",
+"t": "New call 40: a fill fading along the petal, its stops in thousandths."
+},
+{
+"id": "9ecaf48c-d310-4883-83dd-74c1895ca30e",
+"t": "Checks: in Node, the plants and the lilies over them, 12 views, 5,510 calls, the same in all 12; in Chrome, the same four rivers: all 8 frames the same in every pixel."
+},
+{
+"id": "d80b82ff-7519-4569-b6d5-bc39f78235ce",
+"t": "The plants and lilies together, timed: 0.333 ms a frame all JavaScript, 0.412 ms in Hazel, 1.24 times; Hazel’s computing 0.063 ms."
+},
+{
+"id": "b8dbd9c9-6e12-48f8-90ab-a34d586d9010",
+"t": "Build 14: Gnome world 0.0.189 (main 65affc7); build 17: Gnome world 0.0.192 (main 0fd9481); each measured on trial/908-ports before it went to main, on the default library, Hazel 09051be2fa."
+},
+{
+"id": "202371c8-df21-4a69-a8a5-eaa2f28770df",
+"t": "The twelfth component is the dark: for each tile in view and one more each side, how dark it is, the deeper under the sky the darker (a sixth more a row, to 0.9), lit by the nearest light, the lantern, a room’s lamp, a gem not taken, a cave’s glowing mushroom or fish."
+},
+{
+"id": "92b2a198-94c0-453d-84cd-a0200a4329be",
+"t": "The page writes it as a picture of a pixel a tile and stretches it smooth over the view."
+},
+{
+"id": "6060920a-5efe-4f30-80a1-ea558d7a090f",
+"t": "Hazel’s world/draw/Dark.hz works it out and writes the picture’s bytes in place; every pixel the same, at 1.04 times the JavaScript’s time."
+},
+{
+"id": "bfba67d8-104f-49d3-a3e8-642174e97399",
+"t": "No calls at all."
+},
+{
+"id": "8167235f-85b9-417f-8cd9-08d60e648f6c",
+"t": "Unlike the other parts, this one draws nothing through the buffer: it is the page’s own ImageData, its bytes seen as a Uint8Array (the same memory, no copy), that Hazel writes, red, green, blue and opacity for each tile, and the page puts and stretches as before."
+},
+{
+"id": "4b06c4bc-a131-4b09-bc0c-b5bd6fb7cae0",
+"t": "It is the most arithmetic per tile of any part: the distance to every light, for every tile under the land."
+},
+{
+"id": "72defc6f-faa6-4bee-9c93-d9a96e23d54c",
+"t": "A copy where Hazel lacks the type."
+},
+{
+"id": "2c122a99-4fdc-4a9e-a8b2-94c15da10d58",
+"t": "The land’s top, as made and as dug (surf0, top), are the page’s Int16Arrays, which Hazel’s arrays do not include; the page copies them into Int32Arrays each frame (a column each, a few hundred numbers)."
+},
+{
+"id": "f1929efc-31d0-495b-911f-1d0ff540b677",
+"t": "The lights are handed over each frame as fresh records, gathered as the page gathers them."
+},
+{
+"id": "aaf62ee6-bfb9-45cf-90a4-6ec7fa103fea",
+"t": "Checks: in Node (node/dark-check.mjs), 13 views over a made-up world of rolling land dug down here and there, 40 lamps, 60 gems (some taken) and 30 caves’ lights, one view at the world’s edge: 21,099 tiles’ darkness, 5,368 of them lit part way, the same byte for byte in all 13; in Chrome (node/dark-frames.mjs), views at two rooms, two gems and the gnome, two moments each: all 10 frames the same in every pixel."
+},
+{
+"id": "ab31a292-1ed0-4134-af53-947135d14c3d",
+"t": "The dark alone, timed in Chrome: 1.240 ms a frame all JavaScript, 1.295 ms in Hazel, 1.04 times; Hazel’s working out of the bytes, with the page’s copying and gathering, 0.107 ms."
+},
+{
+"id": "6a1309f3-b16d-4ea7-8c4d-bd970f776057",
+"t": "Most of the dark’s time is the canvas’s, putting and stretching the picture."
+},
+{
+"id": "267b8190-dcd9-4d46-896e-4e9f5e216d36",
+"t": "Build 15: Gnome world 0.0.190 (main 9cc20d3, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "60a5528d-0ad0-4377-9136-190a131699e3",
+"t": "The thirteenth component is the weather: the rain in a shower, 120 streaks placed by the frame count and wrapping round the view, each drawn where the sky is open over it and slanting with the wind; and the leaves and petals the wind tears off, each turned as it falls."
+},
+{
+"id": "23388527-92c5-426b-9f96-3e8a79f55cd9",
+"t": "Hazel’s world/draw/Weather.hz draws both; every pixel the same, at 1.11 times the JavaScript’s time."
+},
+{
+"id": "33b3494c-0cf5-4dcb-a1a5-7d16141e8107",
+"t": "A transform needs more than 32 bits."
+},
+{
+"id": "d84c690a-71d3-4d06-99f0-8ee9c66040c6",
+"t": "With the leaves’ places and turns written as 32-bit floats, a few hundred channel values in a frame differed, by up to 6: most likely because the canvas composes a translate and a rotate with the camera’s in 64-bit floats before it rounds, so a turn or place moved by a 32-bit float’s rounding moves a leaf’s edge pixels."
+},
+{
+"id": "29d887d5-b390-4d1f-b301-d7372188b8e6",
+"t": "The other parts’ points (rectangles, lines, curves) passed as 32-bit floats; that explanation, not measured further, is why they could and the leaves’ transforms could not."
+},
+{
+"id": "c9631a3b-1af9-4ff6-beab-795a7facf2d0",
+"t": "Now each of those numbers crosses as two 32-bit floats, the number as near as 32 bits hold it and what is left over (Hazel writes the first, reads it back and writes the difference; calls 38 and 39), and the replay adds them: the JavaScript’s number to 48 bits."
+},
+{
+"id": "45125101-eab8-40bd-ba2d-69c642df0e4d",
+"t": "Then every pixel is the same."
+},
+{
+"id": "c9944490-00ba-493a-9bd7-e4cdaecbc23e",
+"t": "The bulrushes’ heads (part eleven) turn by 32-bit floats and passed; this is the safer way for any transform."
+},
+{
+"id": "22f6fcd1-0bf4-4801-bf00-c8adc81549d3",
+"t": "The rain’s arithmetic is float_mod’s: each streak’s place is a remainder of the view’s width, so the jit’s exact % is what makes the streaks fall where the JavaScript’s do."
+},
+{
+"id": "ca8b5d0f-d075-4caf-9a70-697c48fb4279",
+"t": "Checks: in Node (node/weather-check.mjs), 12 views at three frame counts and winds over a made-up land with 160 leaves and petals: 9,612 calls, 670 streaks and 1,920 leaves, the same in all 12; in Chrome (node/weather-frames.mjs), a shower set going and 600 steps of a strong wind (which tore off no leaves, so the check scatters 80 over the view in the page’s colours), views at the gnome and two trees, two moments each: all 6 frames the same in every pixel, but for 33 values in one that two all-JavaScript draws of it also differ in."
+},
+{
+"id": "fe433179-be03-45cd-8207-adeae9c1f695",
+"t": "The weather alone, timed in Chrome: 0.337 ms a frame all JavaScript, 0.375 ms in Hazel, 1.11 times; Hazel’s computing 0.032 ms."
+},
+{
+"id": "46ed995d-3710-4c95-8f65-22736d1dd0dc",
+"t": "Build 16: Gnome world 0.0.191 (main ab27935, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "cd2fd7c6-21cc-480e-b756-fddf78b1adab",
+"t": "The fourteenth component is the creatures’ layer’s small shapes: the boulders (a grey stone and its light side, shaking when about to fall), the hearts in the gnomes’ homes (red, bobbing and beating on a soft pink glow, with a shine), and, over everything, the bits flying (dirt from a dig, and fire from the cat tail, yellow, then orange, then red as it dies)."
+},
+{
+"id": "ad26a515-046d-47ca-9ead-c8bfd534a2be",
+"t": "Hazel’s world/draw/Bits.hz draws them; every pixel the same, but at 1.74 times the JavaScript’s time, the largest ratio yet, 0.07 ms a frame more."
+},
+{
+"id": "bd1979c8-cfef-43a2-a860-a84ae30f0a5d",
+"t": "Where the time goes: handing the bits over."
+},
+{
+"id": "d51ac352-9b23-4a95-b797-4cf4ea1ad974",
+"t": "These are the cheapest shapes there are (a square of dirt, a disc of fire), and there are many: the check’s view had 240 bits."
+},
+{
+"id": "c073ffa1-ee67-4104-b760-cecc41163b23",
+"t": "Each frame the page makes a fresh record of each, since every one moves, and the converters read each record into Hazel’s; Hazel’s whole part, records and buffer together, was 0.056 ms of the 0.169 ms, against the JavaScript’s 0.097 ms for all of it."
+},
+{
+"id": "304e3fc3-95ee-4ca8-a4ed-6a2ac745c64c",
+"t": "The other parts with many records each frame (the smoke, part ten; the leaves, part thirteen) drew more per record."
+},
+{
+"id": "39581ca9-d4fe-4717-9ac9-6384700c3af2",
+"t": "This is the converters’ cost per record, which Hazel’s arrays avoid: the bits kept in a Floats32 by the page (where, colour, age) would cross with no copy, as the tiles do."
+},
+{
+"id": "23b427eb-9363-43c5-aa38-4e4283c2f71b",
+"t": "A new call: 41, a fill glowing out from a point (the hearts’ glow), its middle and reach as two 32-bit floats each, its stops’ colours and opacities in thousandths."
+},
+{
+"id": "a3a135c2-3237-4a61-beb2-13ea50b51325",
+"t": "A heart’s beat is ** 6, Hazel’s float power, which the jit compiles to JavaScript’s own **."
+},
+{
+"id": "07813574-5e65-4bce-b08a-eb4b71b11045",
+"t": "Checks: in Node (node/bits-check.mjs), 12 views and clocks over 120 made-up boulders (some wobbling, some dropping into the tile below), 40 hearts (some taken) and 300 bits of dirt and fire of every age: 3,828 calls, the same in all 12; in Chrome (node/bits-frames.mjs), views at two boulders (set wobbling) and two hearts, with 60 bits of dirt and fire scattered over each view, two moments each: all 8 frames the same in every pixel."
+},
+{
+"id": "f993e06e-47a5-4ed3-bdbe-46d518b10b8a",
+"t": "The bits alone, timed in Chrome: 0.097 ms a frame all JavaScript, 0.169 ms in Hazel, 1.74 times."
+},
+{
+"id": "d7463a76-4dec-4a32-aacc-73efdb7156f6",
+"t": "Build 18: Gnome world 0.0.193 (main e5cfa25, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "b0254e20-a948-4bb7-97a9-d07ea6ed600e",
+"t": "The fifteenth component is the magic: the coins, spinning and bobbing (rising and fading when taken), the rainbow clouds (a soft halo, a white cloud of seven puffs, the rainbow over it, a shine, three twinkles), and the beams of rainbow light that burst out where a cloud was taken, fourteen rays turning out and fading over a second and a half."
+},
+{
+"id": "b0e5de58-24dd-4716-803f-b3fda0a759de",
+"t": "Hazel’s world/draw/Magic.hz draws them; every pixel the same, at 1.04 times the JavaScript’s time."
+},
+{
+"id": "5f2489ee-05ea-41cd-94c9-ec7a7884bf92",
+"t": "Drawing only, as a view should."
+},
+{
+"id": "a23c8461-3b26-48b7-8a63-181f87a4f6e8",
+"t": "The page’s drawRainbows also forgets each beam once it has faded, writing the game’s state as it draws."
+},
+{
+"id": "0c08d110-081a-48e5-bd81-78dbf2f689d6",
+"t": "Hazel only draws, so the page forgets the faded beams itself after Hazel’s frame, by the same rule."
+},
+{
+"id": "355e184a-96ef-4d7a-bfbb-d399388709b3",
+"t": "It is the shape the model-view-update arrangement asks for (the view reads the state; only the update writes it), and the second part where the JavaScript’s drawing writes the game’s state, after a lotus’s place (part eleven, which Hazel tells back by a call)."
+},
+{
+"id": "a961400d-dd2e-46c4-9125-a5cd31a38d96",
+"t": "A new call: 42, a fill fading along any line, its ends as two 32-bit floats each, its stops at k/den of the way (the rainbow’s seven colours at sixths, which thousandths would not hit)."
+},
+{
+"id": "d3db90ee-5b5e-4788-a8fe-98ec79b830df",
+"t": "The stack again: Magic.hz written as a few long functions overflowed Chrome’s stack while building, as part eleven’s preamble did; the same module in shorter functions (a cloud’s body, a twinkle, a ray, a flash, a coin’s ring and shine) builds."
+},
+{
+"id": "ba027154-dccd-41f6-ab15-7de127d74dbc",
+"t": "Node’s checks now build with the page’s preambleFor too, and run at Chrome’s stack size before a push (--stack-size=984), so they catch it first."
+},
+{
+"id": "3b75545a-03ec-4e91-97ec-ee79fa486f8f",
+"t": "Checks: in Node (node/magic-check.mjs), the page’s own drawCoins and drawRainbows against Hazel’s, 12 views and clocks over 150 coins (some taken, rising), 30 clouds (some gone) and 12 beams of every age: 2,909 calls, 141 gradient fills and 1,848 rays, and the beams the page keeps after, the same in all 12; in Chrome (node/magic-frames.mjs), with coins, a cloud and beams placed by the gnome (the first level has none of its own), two views, two moments each: all 4 frames the same in every pixel."
+},
+{
+"id": "d5838f7c-b104-4a4e-ba46-9807b0b9c13d",
+"t": "The magic alone, timed in Chrome: 1.599 ms a frame all JavaScript, 1.663 ms in Hazel, 1.04 times; Hazel’s computing 0.045 ms."
+},
+{
+"id": "616b61cd-d8c2-453f-9042-0097e73ba8c4",
+"t": "Most of it is the canvas’s gradients."
+},
+{
+"id": "4c1418d5-85c0-4862-af37-aff5bf148a47",
+"t": "Build 20: Gnome world 0.0.195 (main c4be638, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "4d68487c-eceb-4fb8-8800-be7c72a8e016",
+"t": "The sixteenth component is the flowers: each clump on the land where it is as made (not dug), each flower a stem bending with the wind and fluttering, two leaves, and its head turned with the stem and drawn two and a half times its size: daisies and buttercups (petals round a middle), poppies, bluebells, lupines, the petals drawn out downwind in a strong wind."
+},
+{
+"id": "907fb73f-dff5-4099-81ba-bc346161e12f",
+"t": "Hazel’s world/draw/Flowers.hz draws them; every pixel the same, at 1.18 times the JavaScript’s time."
+},
+{
+"id": "4f980592-6b3c-432b-bce3-2d138c6e8057",
+"t": "The page’s dice stay the page’s."
+},
+{
+"id": "e299aca4-2a5a-4e6f-b5b8-24cfcc84c732",
+"t": "In a strong wind the page’s drawFlowers lets a petal fly off now and then, by Math.random, adding it to the leaves the weather draws."
+},
+{
+"id": "fe12b873-f1d2-4610-aaae-ee5f70028fe0",
+"t": "Hazel has no dice of its own and only draws, so it says where each head is (call 44) and the replay rolls the page’s dice there, as drawFlowers did, call for call in the same order."
+},
+{
+"id": "f3ff1f5a-dfe5-48b9-8cb2-84e7a88ea992",
+"t": "The checks fix the dice for each frame they draw, so both ways roll the same numbers; Node’s check compares the petals torn off too."
+},
+{
+"id": "3839fe1c-c6d4-475b-96e1-e704b5a6442a",
+"t": "Transforms in two 32-bit floats, as the weather’s and the lilies’ (parts thirteen and eleven): each head is moved, turned and scaled (new call 43), and each petal turned, moved and stretched."
+},
+{
+"id": "2dec8559-b47e-4322-912e-b9e99b65a6d8",
+"t": "Checks: in Node (node/flowers-check.mjs), the page’s own drawFlowers and landY against Hazel’s, 5 views at five winds over 120 made-up clumps of every kind on rolling land, sloped here and there, dug in places: 7,479 calls, 235 heads, 3 petals torn off, the same in all 5; in Chrome (node/flowers-frames.mjs), the four clumps of the game’s world with the most flowers, at three winds and clocks: all 12 frames the same in every pixel."
+},
+{
+"id": "a9bb5a61-8699-41e0-83c6-60e7b3b0b55e",
+"t": "The flowers alone, timed in Chrome: 0.499 ms a frame all JavaScript, 0.591 ms in Hazel, 1.18 times; Hazel’s computing 0.067 ms."
+},
+{
+"id": "5fb4aa4e-d2b7-48a0-b58c-0ec3181de853",
+"t": "Build 21: Gnome world 0.0.196 (main 171922c, measured on trial/908-ports before it went to main), on the default library, Hazel 09051be2fa."
+},
+{
+"id": "c6b43fd0-33c0-4bee-b55b-2470ebd0a4d5",
+"t": "Since Gnome world 0.0.180 the sky and the ground drawn by Hazel are choices in ⚙️ Hazel/JS Balance, since 0.0.181 the open water, since 0.0.182 the walls, since 0.0.183 the tunnels, since 0.0.184 the land’s top, since 0.0.185 the rooms, since 0.0.186 the ladders, platforms, hatches and rope bridges, since 0.0.187 the beavers’ lodges and dams, since 0.0.188 the village’s works, since 0.0.189 the rivers’ plants, since 0.0.190 the dark under the ground, since 0.0.191 the weather, since 0.0.192 the lilies over the water, with the plants, since 0.0.193 the boulders, hearts and bits flying, since 0.0.194 the ladders up the great trees, with the fixtures, since 0.0.195 the magic, and since 0.0.196 the flowers."
 },
 {
 "id": "54dd3237-e201-454f-b379-ad7ba4842488",
