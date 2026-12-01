@@ -6,17 +6,6 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gnome World’s Drawing in Hazel: Twenty-Two Parts, from the Sky to the Rabbits</title>
-<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="Gnome World’s Drawing in Hazel: Twenty-Two Parts, from the Sky to the Rabbits">
-<meta property="og:description" content="Twenty-two components of Gnome world’s drawing ported from JavaScript to Hazel, the sky, the ground, the open water, the walls, the tunnels, the land’s top, the rooms, the ladders, platforms, hatches and rope bridges, the beavers’ lodges and dams, the village’s works, the rivers’ plants, the…">
-<meta property="og:url" content="https://matthewhammer.org/hazel/reports/075/">
-<meta property="og:image" content="https://matthewhammer.org/hazel/reports/075/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/075/og.png">
-<!-- og: end -->
 <meta name="description" content="Twenty-two components of Gnome world’s drawing ported from JavaScript to Hazel, the sky, the ground, the open water, the walls, the tunnels, the land’s top, the rooms, the ladders, platforms, hatches and rope bridges, the beavers’ lodges and dams, the village’s works, the rivers’ plants, the dark under the ground, the weather, the boulders, hearts and flying bits, the coins and rainbow clouds, the flowers, the mushrooms and piles of logs, and the first creatures: the caverns’ bats and fish, the frogs and bugs, the birds, the squirrels and beavers, and the rabbits, each drawing every pixel the same as Gnome world all in JavaScript, and each now a choice in the game’s Hazel/JS Balance. What makes them fast is Hazel’s new arrays, cells and actions: the drawing reads the world’s own arrays in place and writes the canvas’s calls into the page’s own Float32Array, with no list copied either way. The sky, written two ways, takes 1.06 to 1.09 times the all-JavaScript sky’s time as a command buffer an action writes into the page’s Float32Array, and 1.15 to 1.21 times as a display list. The ground’s tiles, an action reading the world’s own arrays and writing the canvas’s calls as numbers, takes 1.06 to 1.08 times; whole frames with the ground and the sky in Hazel, 1.01 to 1.05 times. Hazel’s own part is what is off: 1.44 to 1.57 times JavaScript’s own computing for the sky, 5.70 to 7.62 for the ground, 40% of that one builtin, float_mod, called through the builtins’ table. The open water, the third, takes 1.02 to 1.13 times the all-JavaScript water’s time; the walls, pictures the page keeps placed by Hazel, 1.03 to 1.045 times; the tunnels, 1.04 to 1.05 times; the land’s top, 1.22 times, and porting it found a bug in the page’s topsoil colour; the rooms, 1.07 times; the ladders and bridges, 0.014 ms more a frame; the lodges and dams, 1.03 times; the village’s works and its smoke, 1.05 times; the rivers’ plants, 1.20 times, and 1.24 with the lilies over the water; the dark, written into the page’s picture in place, 1.04 times; the rain and falling leaves, 1.11 times; the boulders, hearts and flying bits 1.74 times (0.07 ms a frame more), where handing over 240 fresh records a frame costs more than drawing them; the coins and rainbows, 1.04 times; the flowers, 1.18 times; the mushrooms and piles, 1.15 times. The creatures: the caverns with their bats and fish, 1.5 times, their 32-bit hash built of whole-number sums since Hazel has no bit operations; the frogs and bugs, 1.01 times with the page’s birds between; the birds, 1.56 times, most of it the page replaying 25,000 calls; the squirrels and beavers, 0.06 ms more a frame; the rabbits, 1.33 times. The gnome, the villagers, the jellyfish and the carpet are still the page’s.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;
@@ -210,7 +199,7 @@ svg text .sx-com { fill: var(--sx-com); font-style: italic; } svg text .sx-op { 
 </style><!-- syntax: end -->
 </head>
 <body><main><svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ahd" d="M0 0 L10 5 L0 10 z"/></marker></defs></svg>
-<p class="series"><a href="../">Hazel reports</a> · <code class="ref"><b>^report(</b>75<b>)</b></code> · Drawing in Hazel, parts one to twenty-two · 2026-11-30, revised 2026-11-30 20:27 MST · <span class="wip">work in progress</span> · after <a href="../074/"><code class="ref"><b>^report(</b>74<b>)</b></code></a></p>
+<p class="series"><a href="../">Hazel reports</a> · <code class="ref"><b>^report(</b>75<b>)</b></code> · Drawing in Hazel, parts one to twenty-two · 2026-11-30, revised 2026-11-30 20:30 MST · <span class="wip">work in progress</span> · after <a href="../074/"><code class="ref"><b>^report(</b>74<b>)</b></code></a></p>
 <!-- listen: begin -->
 <style>
   .listen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 10px; font: 13px system-ui, sans-serif; color: var(--muted, GrayText); }
@@ -799,7 +788,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li><b>Checks</b>: in Node (<code>node/caves-check.mjs</code>), 22 views over made-up caverns with ponds, bats hanging and flying each way, fish: 1,810 calls, the same in all 22, the lights compared exactly; in Chrome (<code>node/caves-frames.mjs</code>), four caverns, three moments each, half of each cavern’s bats set flying: all 12 frames the same in every pixel.</li>
 </ul>
 <figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="The cavern hash in Hazel: a 32-bit exclusive-or made of four byte lookups in a table Hazel fills once, and a light's number carried as three 32-bit floats">
-<style>.hb{fill:var(--card,#f6f4ef);stroke:var(--ink,#333);stroke-width:1}.ht{font:13px var(--mono,monospace);fill:var(--ink,#222)}.hs{font:12px sans-serif;fill:var(--ink,#222)}.hh{font:bold 13px sans-serif;fill:var(--ink,#222)}.hl{stroke:var(--ink,#444);stroke-width:1;fill:none}.ha{fill:var(--accent,#c0392b)}</style>
+<style>.hb{fill:var(--paper);stroke:var(--line);stroke-width:1}.ht{font:13px monospace;fill:var(--ink)}.hs{font:12px sans-serif;fill:var(--ink)}.hh{font:bold 13px sans-serif;fill:var(--ink)}.hl{stroke:var(--line);stroke-width:1;fill:none}</style>
 <text class="hh" x="10" y="20">a ^ b, 32 bits, in whole-number sums</text>
 <text class="ht" x="10" y="48">a = 0x5D 0x2C 0x81 0x0F</text>
 <text class="ht" x="10" y="70">b = 0x00 0x02 0xE9 0x64</text>
