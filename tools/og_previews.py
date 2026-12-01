@@ -83,7 +83,11 @@ def draw(src, out, is_svg):
 
 def blurb(index, n):
     """The report's line on its series card (a Hazel card's p.blurb, a Dress Up card's div.q), as plain text."""
-    i = index.find(f'href="{n}/"')
+    # (2026-12-01) the card's own thumbnail link first: a link to the report inside another card's blurb (006's to 001)
+    # had been taken for its card, and the next card's blurb read as its
+    i = index.find(f'<a class="thumb" href="{n}/"')
+    if i < 0:
+        i = index.find(f'href="{n}/"')
     m = re.search(r'<(?:p class="blurb"|div class="q")>(.*?)</(?:p|div)>', index[i:i + 6000], re.S) if i >= 0 else None
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
 
@@ -155,9 +159,18 @@ def run_index(series, index):
         put_tags(LANDING[0], LANDING[1], base + name, INDEX_DESC[series])
     print(f"{series}: index picture from {min(9, len(pics))} reports")
 
+# (Matthew, 2026-12-01: "let's enforce a word limit on the blurbs") a Hazel card's blurb, at most this many words; their
+# one source is blurbs.json in hazel-performance-analysis (its tools/blurbs.py writes them onto the cards)
+BLURB_WORDS = 50
+
+def long_blurbs(index):
+    return [(n, len(blurb(index, n).split())) for n, _ in cards(index) if len(blurb(index, n).split()) > BLURB_WORDS]
+
 def run(series):
     root, base = SERIES[series]
     index = open(os.path.join(root, "index.html")).read()
+    if series == "hazel" and long_blurbs(index):
+        raise SystemExit("blurbs over " + str(BLURB_WORDS) + " words: " + ", ".join(f"{n} ({w})" for n, w in long_blurbs(index)))
     done, skipped = 0, []
     for n, th in cards(index):
         page_path = os.path.join(root, n, "index.html")
@@ -188,6 +201,9 @@ def run(series):
     run_index(series, index)
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["check-blurbs"]:   # (the pre-commit hook's check)
+        bad = long_blurbs(open(os.path.join(SERIES["hazel"][0], "index.html")).read())
+        print("\n".join(f"hazel/reports {n}: {w} words; at most {BLURB_WORDS}" for n, w in bad)); sys.exit(1 if bad else 0)
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     for s in (SERIES if which == "all" else [which]):
         run(s)

@@ -67,7 +67,7 @@
       <div>
       <div class="num"><a href="077/"><code class="ref"><b>^report(</b>77<b>)</b></code></a> · 2026-11-30 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="077/">Gnome World’s Hazel: Its Structure, and the Way to a Livelit</a></div>
-      <p class="blurb">Gnome world after seventeen parts of its drawing were ported: its Hazel is 3,373 lines in 37 files, the rules (1,418 lines, 42 entry points) and the drawing (1,955 lines, every part pixel for pixel the JavaScript’s). A survey of the 524 functions of JavaScript still in world/app.js: 38.7% is drawing not yet ported (the creatures most of it), 18.5% is JavaScript twins of what is now Hazel, kept as choices and baselines, 15.0% the page’s HUD, menus and input, 7.7% the update around the rules. The shape to move to is Hazel’s model-view-update app (Html.App, on the livelits branch); what it lacks for a game: a canvas node that replays a buffer and keeps pictures, an update that acts on arrays in place, the jit in its runtime. A livelit whose model in the program text is the game’s settings, and the PRs, in order, that get there, with what to expect.</p>
+      <p class="blurb">Gnome world after seventeen drawing parts were ported, and a survey of the JavaScript left: 38.7% drawing not yet ported, 18.5% twins of what is Hazel, 15% the page, 7.7% the update. The shape to move to, Hazel’s model-view-update app; what it lacks; and the PRs, in order.</p>
       </div>
     </li>
     <li>
@@ -75,7 +75,7 @@
       <div>
       <div class="num"><a href="076/"><code class="ref"><b>^report(</b>76<b>)</b></code></a> · 2026-11-30</div>
       <div class="title"><a href="076/">Gnome World’s Hazel, a Tour</a></div>
-      <p class="blurb">Gnome world’s speed run played beside its own Hazel: as each kind of thing happens on the screen for the first time, the code behind it, lit, with what it does. 16 stops in 23,964 steps, from the world’s plan to a boulder’s fall: the gnome’s step, the wind, the birds, the way, a dig, swimming, a thing found, roots, a jump, a villager’s words, a beaver’s tree, a climb, a frog, a gem. Each recorded on a GitHub runner as the tour showed it, the code beside the world, with the definition in full and how often the page called Hazel by then. Then the drawing in Hazel: the sixteen parts of the drawing ported from JavaScript, each its code and the picture it draws, alone and in the whole frame.</p>
+      <p class="blurb">Gnome world’s speed run played beside its own Hazel: 16 stops in 23,964 steps, each the code behind something happening on the screen for the first time, lit, with what it does. Then the drawing parts ported to Hazel, each its code beside the picture it draws.</p>
       </div>
     </li>
     <li>
@@ -83,7 +83,7 @@
       <div>
       <div class="num"><a href="075/"><code class="ref"><b>^report(</b>75<b>)</b></code></a> · 2026-11-30 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="075/">Gnome World’s Drawing in Hazel: Twenty-Seven Parts, from the Sky to the Gnome</a></div>
-      <p class="blurb">Twenty-seven components of Gnome world’s drawing ported from JavaScript to Hazel, the sky, the ground, the open water, the walls, the tunnels, the land’s top, the rooms, the ladders, platforms, hatches and rope bridges, the beavers’ lodges and dams, the village’s works, the rivers’ plants, the dark under the ground, the weather, the boulders, hearts and flying bits, the coins and rainbow clouds, the flowers, the mushrooms and piles of logs, and the creatures: the caverns’ bats and fish, the frogs and bugs, the birds, the squirrels and beavers, the rabbits, the villagers, the magic carpet and the jellyfish, the gnome himself, facing us and from the side, and Clover ridden and the flocks up in the sky, so every creature, each drawing every pixel the same as Gnome world all in JavaScript, and each now a choice in the game’s Hazel/JS Balance. What makes them fast is Hazel’s new arrays, cells and actions: the drawing reads the world’s own arrays in place and writes the canvas’s calls into the page’s own Float32Array, with no list copied either way. The sky, written two ways, takes 1.06 to 1.09 times the all-JavaScript sky’s time as a command buffer an action writes into the page’s Float32Array, and 1.15 to 1.21 times as a display list. The ground’s tiles, an action reading the world’s own arrays and writing the canvas’s calls as numbers, takes 1.06 to 1.08 times; whole frames with the ground and the sky in Hazel, 1.01 to 1.05 times. Hazel’s own part is what is off: 1.44 to 1.57 times JavaScript’s own computing for the sky, 5.70 to 7.62 for the ground, 40% of that one builtin, float_mod, called through the builtins’ table. The open water, the third, takes 1.02 to 1.13 times the all-JavaScript water’s time; the walls, pictures the page keeps placed by Hazel, 1.03 to 1.045 times; the tunnels, 1.04 to 1.05 times; the land’s top, 1.22 times, and porting it found a bug in the page’s topsoil colour; the rooms, 1.07 times; the ladders and bridges, 0.014 ms more a frame; the lodges and dams, 1.03 times; the village’s works and its smoke, 1.05 times; the rivers’ plants, 1.20 times, and 1.24 with the lilies over the water; the dark, written into the page’s picture in place, 1.04 times; the rain and falling leaves, 1.11 times; the boulders, hearts and flying bits 1.74 times (0.07 ms a frame more), where handing over 240 fresh records a frame costs more than drawing them; the coins and rainbows, 1.04 times; the flowers, 1.18 times; the mushrooms and piles, 1.15 times. The creatures: the caverns with their bats and fish, 1.5 times, their 32-bit hash built of whole-number sums since Hazel has no bit operations; the frogs and bugs, 1.01 times with the page’s birds between; the birds, 1.56 times, most of it the page replaying 25,000 calls; the squirrels and beavers, 0.06 ms more a frame; the rabbits, 1.33 times; the villagers, 1.47 times; the carpet and the jellyfish, 0.075 ms more a frame; the gnome, about 1.4 times, facing us and from the side.</p>
+      <p class="blurb">Gnome world’s drawing ported from JavaScript to Hazel in twenty-seven parts, from the sky and the ground to every creature, each pixel for pixel the same and each a choice in the game. Hazel’s arrays, cells and actions make it fast: most parts within 1.5 times the JavaScript’s time.</p>
       </div>
     </li>
     <li>
@@ -91,7 +91,7 @@
       <div>
       <div class="num"><a href="074/"><code class="ref"><b>^report(</b>74<b>)</b></code></a> · 2026-11-29 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="074/">Cells and Actions in Hazel, Prototyped</a></div>
-      <p class="blurb">Report 73’s proposal, built on a trial branch of Hazel: arrays that cross as themselves, cells and actions as builtins, the interpreter running an action in order and hazel-jit compiling one to loops on the page’s arrays. Gnome world’s water, written as one action, gives every tile the same water as the all-JavaScript app, to the bit, in 3.05 times its water step, and 1.87 times on a faster action mode (Water.hz, called a block’s row at a time: 23.9 times in the same rounds), and makes no objects. Against Gnome world all in JavaScript, the speed run from one save takes 12.2 times as long with every piece in Hazel, 3.37 times with the water as an action; with every check out, the action is still 1.45 to 1.51 times the JavaScript, half for where its arrays come from and half for the shape of the code the jit writes. Since: typed Cell(T) and Act(T), a page’s arrays in interpreted code, and the syntax (let x &lt;- m in, a[i] := v), each merged, and writes undone when an action stops at a hole, writable record fields, and run with a scope the statics check, with its three leaks.</p>
+      <p class="blurb">Report 73’s proposal built on a trial branch: arrays that cross as themselves, cells and actions as builtins, compiled to loops by hazel-jit. Gnome world’s water as one action matches the JavaScript to the bit at 1.87 to 3.05 times its time, making no objects. Since: typed cells, syntax, records.</p>
       </div>
     </li>
     <li>
@@ -99,7 +99,7 @@
       <div>
       <div class="num"><a href="073/"><code class="ref"><b>^report(</b>73<b>)</b></code></a> · 2026-11-29 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="073/">The Water, a Step</a></div>
-      <p class="blurb">Gnome world’s water seeps down and spreads across its ground, an awake block of tiles at a time. Compiled by hazel-jit, Water.hz takes 19.7 times the page’s JavaScript a step (20 to 31 times over three runs). Four versions, every tile’s water the same to the bit, split the gap: 28% is handing each block’s row over as fresh objects, 50% is Hazel’s shape of the rules (a new record for each tile, a row as a list), 22% is what compiled code adds to that shape written by hand.</p>
+      <p class="blurb">Gnome world’s water in Hazel, compiled by hazel-jit, takes 19.7 times the page’s JavaScript a step. Four versions, every tile’s water the same to the bit, split the gap: 28% handing rows over as fresh objects, 50% Hazel’s shape of the rules, 22% what compiled code adds.</p>
       </div>
     </li>
     <li>
@@ -107,7 +107,7 @@
       <div>
       <div class="num"><a href="072/"><code class="ref"><b>^report(</b>72<b>)</b></code></a> · 2026-11-29 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="072/">The State of hazel-jit</a></div>
-      <p class="blurb">After the jit, Hazel runs as JavaScript: the 14 example games take 4.0 times their plain JavaScript (now written in Floats, every answer the same), the interpreter 3,670 times the jit. How values and computation look after the jit, what Floats changed, and next steps: the interpreter carrying the jit's values without converting them, and mutual tail recursion as one loop.</p>
+      <p class="blurb">After the jit, Hazel runs as JavaScript: the 14 example games take 4.0 times their plain JavaScript (now in Floats, every answer the same), the interpreter 3,670 times the jit. How values look after the jit, what Floats changed, and next steps.</p>
       </div>
     </li>
     <li>
@@ -115,7 +115,7 @@
       <div>
       <div class="num"><a href="071/"><code class="ref"><b>^report(</b>71<b>)</b></code></a> · 2026-11-28 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="071/">Lists as Arrays in hazel-jit</a></div>
-      <p class="blurb">Compiled Hazel keeps a list as cells, so every call turns a page’s arrays into cells and back: in Gnome world, 5% to 70% of a Hazel call’s time. The hybrid of 11-23 (cells for ::, array segments for a page’s arrays) was never merged; now that crossing goes by declared type, lists are the cost left at the edge. Since, the same day: Gnome world’s creatures, way and rivers in Floats (an insect’s step 4.7 µs → 0.37), and lists as array segments built on a trial of hazel-jit: a water step 2.38 ms → 1.60, a search for the way 4.3 → 2.6, every answer the same; what crossing is left is type checks.</p>
+      <p class="blurb">Compiled Hazel keeps lists as cells, so every call turns a page’s arrays into cells and back: 5% to 70% of a call’s time. Since, Floats for the creatures (an insect’s step 4.7 µs to 0.37), and lists as array segments (a water step 2.38 to 1.60 ms).</p>
       </div>
     </li>
     <li>
@@ -123,7 +123,7 @@
       <div>
       <div class="num"><a href="070/"><code class="ref"><b>^report(</b>70<b>)</b></code></a> · 2026-11-28 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="070/">Gnome World’s Planning, Rivers and Folk, in Hazel</a></div>
-      <p class="blurb">Three more pieces of Gnome world in Hazel, each off by default and the same as the page’s JavaScript on every push: the speed run’s planning, the rivers and rain, and the villagers, squirrels, insects and hawks, with the page’s own random numbers worked out in Hazel. A piece takes from about as long to 26 times as long in Hazel; one at a time, the speed run takes what it did (20.0 s). Hazel is now 14% of the game’s code; the drawing, 44% of app.js, is next. Since, the same day: the creatures, way and rivers in Floats, an insect’s step 4.7 µs → 0.37.</p>
+      <p class="blurb">Three more pieces of Gnome world in Hazel, each matching the page’s JavaScript on every push: the speed run’s planning, the rivers and rain, and the villagers, squirrels, insects and hawks. A piece takes about as long to 26 times as long; Hazel is now 14% of the game’s code.</p>
       </div>
     </li>
     <li>
@@ -131,7 +131,7 @@
       <div>
       <div class="num"><a href="069/"><code class="ref"><b>^report(</b>69<b>)</b></code></a> · 2026-11-27 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="069/">Gnome World’s Water and Way, in Hazel</a></div>
-      <p class="blurb">The water and the speed run’s way, made cheaper in Gnome world 0.0.150 and written in Hazel too: each Hazel version gives the page’s answers to the bit, at 13 and 28 times the time, as Hazel has no arrays; the speed run 65.1 s → 56.9 s; letting seepage sleep makes it 2.2 times as fast: Matthew chose it, in 0.0.151.</p>
+      <p class="blurb">The water and the speed run’s way, made cheaper in Gnome world 0.0.150 and written in Hazel too, each giving the page’s answers to the bit, at 13 and 28 times the time. The speed run went from 65.1 to 56.9 s; letting seepage sleep made it twice as fast.</p>
       </div>
     </li>
     <li>
@@ -139,7 +139,7 @@
       <div>
       <div class="num"><a href="068/"><code class="ref"><b>^report(</b>68<b>)</b></code></a> · 2026-11-27 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="068/">Gnome World’s Speed Run, Frame by Frame</a></div>
-      <p class="blurb">Why Gnome world&#x27;s speed run played at a poor frame rate, and what 0.0.149 changes: not Hazel (its compiled rules are under 2% of the page&#x27;s time, and in plain JavaScript the frames are the same), but a fixed 12 ms of steps in every frame and pictures painted as the view swept the world; in a 1920×1080 window at 2×, 30 fps becomes 60.</p>
+      <p class="blurb">Why Gnome world’s speed run played at a poor frame rate: not Hazel (under 2% of the page’s time), but a fixed 12 ms of steps every frame and pictures painted as the view swept the world. 0.0.149 fixes both: in a 1920×1080 window at 2×, 30 fps becomes 60.</p>
       </div>
     </li>
     <li>
@@ -147,7 +147,7 @@
       <div>
       <div class="num"><a href="067/"><code class="ref"><b>^report(</b>67<b>)</b></code></a> · 2026-11-27 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="067/">Hazel as an npm Package, Then and Now</a></div>
-      <p class="blurb">Report 063&#x27;s questions and charts, asked again four days later of hazeljs 0.0.14, the first version on npm with hazel-jit: on each game&#x27;s own run the jit now takes 0.32 of the time of code compiled ahead of time (7.50 times on 11-23&#x27;s operations), Gnome world&#x27;s whole speed run takes 6% longer in Hazel than in plain JavaScript, and what is slow now is building the rules, nearly all Hazel&#x27;s type checker.</p>
+      <p class="blurb">Report 63’s questions asked again of hazeljs 0.0.14, the first npm version with hazel-jit: the jit now takes 0.32 of the time of ahead-of-time code, Gnome world’s speed run takes 6% longer in Hazel than in plain JavaScript, and building the rules, mostly type checking, is now the slow part.</p>
       </div>
     </li>
     <li>
@@ -155,7 +155,7 @@
       <div>
       <div class="num"><a href="066/"><code class="ref"><b>^report(</b>66<b>)</b></code></a> · 2026-11-27 · agenda · <span class="wip">work in progress</span></div>
       <div class="title"><a href="066/">Agenda: Matthew and Cyrus, Friday 2026-11-27, 09:00 Mountain</a></div>
-      <p class="blurb">The topics for Friday's meeting (2026-11-27, about 9:00 Mountain), each comparing last week (11-20) with now, each with its charts: hazel-jit (#2859) and the hazeljs package (#2857), both building on dev, the 14 games' compiled calls at 3.8 times plain JavaScript's time, from 11.9, npm at 0.0.14, the first with the jit, and five trials from the night of 11-26 waiting on a decision; the back burner, 46 open PRs; and if there is time, advice on an email, and a demo of Gnome dig and Gnome world 0.0.146, with N's flying jellyfish.</p>
+      <p class="blurb">The topics for Friday’s meeting (2026-11-27), each comparing 11-20 with now: hazel-jit and the hazeljs package building on dev, the games’ compiled calls at 3.8 times plain JavaScript (from 11.9), npm 0.0.14 with the jit, five trials awaiting a decision, and 46 open PRs.</p>
       </div>
     </li>
     <li>
@@ -163,7 +163,7 @@
       <div>
       <div class="num"><a href="065/"><code class="ref"><b>^report(</b>65<b>)</b></code></a> · 2026-11-25, revised 2026-11-25 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="065/">hazel-jit’s PR, Described</a></div>
-      <p class="blurb">A working draft of the description for hazelgrove/hazel#2859, hazel-jit for dev, to iterate on before it goes on GitHub: an executive summary for whoever decides, an engineering summary for whoever reviews, then the details. Every evaluator test also runs compiled where it compiles: 234 of 289 do, and none differs from the interpreter. Beside ReScript, Melange and js_of_ocaml, hazel-jit now lays out records as they do, as plain objects. Four ways on the games of hazeljs-examples: hazel-jit now runs their rules 4,211 times as fast as the interpreter and 2.9 times as fast as on 2026-11-19, and takes 4.4 times the time of the same game written by hand in JavaScript, where it took 10.0 times. With the day&#x27;s changes merged: tail calls as loops, a named function&#x27;s tuple parts as JS arguments, constructors without arguments made once, a module&#x27;s members by name; and where conversion at the edges still costs, and how to bring it down.</p>
+      <p class="blurb">A draft description for hazelgrove/hazel#2859, hazel-jit for dev: summaries for whoever decides and whoever reviews, then the details. Every evaluator test that compiles (234 of 289) gives the interpreter’s answer. On the example games the jit runs 4,211 times as fast as the interpreter, at 4.4 times hand-written JavaScript’s time.</p>
       </div>
     </li>
     <li>
@@ -171,7 +171,7 @@
       <div>
       <div class="num"><a href="064/"><code class="ref"><b>^report(</b>64<b>)</b></code></a> · 2026-11-24, revised 2026-11-27 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="064/">Gnome World: Which Parts Are Hazel</a></div>
-      <p class="blurb">Which parts of Gnome world are Hazel and which JavaScript, then (0.0.103, 11-24) and now (0.0.148, 11-27). Then Hazel decided 2 of the 12 parts of a step, the gnome&#x27;s step and the beavers&#x27;; now 7 of 16: every way the gnome moves, the boulders, picking things up, the wind, and the bunnies&#x27;, frogs&#x27; and birds&#x27; minds, each moved in its own module and checked against the JavaScript it replaced at every step. Hazel&#x27;s code nearly doubled (40,213 characters to 74,118), but the JavaScript grew too, mostly drawing, so its share of the code went only from 8% to 10%. In Hazel, compiled by hazel-jit, each piece takes 1.9 to 6.6 times its JavaScript&#x27;s time a call, at most about 4 µs, and the whole game, every piece Hazel&#x27;s, about 6% longer than every piece in JavaScript; and since 0.0.147 the rules are compiled ahead of time, ready in 0.2 s instead of 4 to 16.</p>
+      <p class="blurb">Which parts of Gnome world were Hazel and which JavaScript, on 11-24 and 11-27: Hazel went from 2 of a step’s 12 parts to 7 of 16, each checked against the JavaScript it replaced. Each piece takes 1.9 to 6.6 times its JavaScript’s time; the whole game, about 6% longer.</p>
       </div>
     </li>
     <li>
@@ -179,7 +179,7 @@
       <div>
       <div class="num"><a href="063/"><code class="ref"><b>^report(</b>63<b>)</b></code></a> · 2026-11-23, revised 2026-11-24 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="063/">Hazel as an npm Package: What to Decide Next</a></div>
-      <p class="blurb">Where the hazeljs package stands at 0.0.11, for Matthew and Cyrus: one PR (#2857) that it is built from, how that branch differs from dev, and every game in hazeljs-examples timed four ways. The package&#x27;s jit runs the games 317× as fast as its interpreter (geometric mean over 45 operations), from 4.2× to 4,955×: on searches it is as fast as code compiled ahead of time, but on light calls with a large state most of its time goes to converting values in and out. Compiled ahead of time, the games run 2,392× as fast as interpreted, and the five written by hand in JavaScript about 16× faster again. A day later, with #2857&#x27;s converters by declared type, the jit ran them 9.0× as fast again on the benchmark&#x27;s repeated positions; on each game&#x27;s own run of states it takes 0.91 of the time of code compiled ahead of time, and 0.76 with the converters&#x27; memos kept as links on the objects rather than in WeakMaps (build 6); 2.2 times its own when every state is a fresh copy. Then the decisions before it merges into dev.</p>
+      <p class="blurb">Where the hazeljs package stood at 0.0.11, for Matthew and Cyrus: its PR (#2857), how it differs from dev, and every hazeljs-examples game timed four ways. The jit ran the games 317 times as fast as the interpreter, and a day later, converting by declared type, 9 times faster again.</p>
       </div>
     </li>
     <li>
@@ -187,7 +187,7 @@
       <div>
       <div class="num"><a href="062/"><code class="ref"><b>^report(</b>62<b>)</b></code></a> · 2026-11-21 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="062/">One Search Tree for Two Players</a></div>
-      <p class="blurb">A prototype of Matthew&#x27;s tree-streams for Hazel&#x27;s Checkers search: one tree of boards both players grow, answers kept as ranges and found by a partial order. When the two players&#x27; searches end on the same move, the one that comes second does about half the work; lining them up costs one player a move of look-ahead, and black 6 with white 5 runs 63% faster than Hazel now. Keeping the tree itself halves the moves worked out but saves no time in JavaScript, and deepening a step at a time saves nothing here.</p>
+      <p class="blurb">A prototype of Matthew’s tree-streams for Hazel’s Checkers search: one tree of boards both players grow, answers kept as ranges. When both searches end on the same move, the second does about half the work; black 6 with white 5 runs 63% faster. Keeping the tree saves no time.</p>
       </div>
     </li>
     <li>
@@ -195,7 +195,7 @@
       <div>
       <div class="num"><a href="061/"><code class="ref"><b>^report(</b>61<b>)</b></code></a> · 2026-11-21 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="061/">Does Hazel Repeat Itself? Checkers, Six Moves Ahead</a></div>
-      <p class="blurb">Hazel playing Checkers against itself, looking six moves ahead: two thirds of what it searches it has searched before, nearly all within the same move&#x27;s search, never at the same look-ahead in the other player&#x27;s. A memo table each would save a third of its time; sharing one between the players saves nothing more.</p>
+      <p class="blurb">Hazel playing Checkers against itself, six moves ahead: two thirds of what it searches it has searched before, nearly all within the same move’s search. A memo table for each player would save a third of its time; sharing one between them saves nothing more.</p>
       </div>
     </li>
     <li>
@@ -243,7 +243,7 @@
       <div>
       <div class="num"><a href="055/"><code class="ref"><b>^report(</b>55<b>)</b></code></a> · 2026-11-17, revised 2026-11-25 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="055/">Holes Across the Boundary</a></div>
-      <p class="blurb">Holes in hazel-jit, done in mixed mode: a hole crosses into compiled code unopened, code with a hole compiles, and every answer is the interpreter&#x27;s own, casts and all. A list of 2,000 with a hole in it runs about 17 times as fast as the interpreter, where before it ran slower; calls with no hole as before. First a brief for John (2026-11-17); done 2026-11-25.</p>
+      <p class="blurb">Holes in hazel-jit, done in mixed mode: a hole crosses into compiled code unopened, code with a hole compiles, and every answer is the interpreter’s own, casts and all. A list of 2,000 with a hole runs about 17 times as fast as the interpreter, where before it ran slower.</p>
       </div>
     </li>
     <li>
@@ -251,7 +251,7 @@
       <div>
       <div class="num"><a href="054/"><code class="ref"><b>^report(</b>54<b>)</b></code></a> · 2026-11-16, revised 2026-11-26 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="054/">Same Answers as the Interpreter</a></div>
-      <p class="blurb">hazel-jit after the 2026-11-13 meeting: compiled code now gives the interpreter&#x27;s answers, checked in CI on 313 programs. Six of the seven planned changes are done. Next: mixed mode, and seventeen questions for the team. Revised since: lists as arrays and holes, a page&#x27;s list crossing at every size, what a closure keeps, records held the page&#x27;s way, with five decisions for Matthew, and a sequence type beside List.</p>
+      <p class="blurb">hazel-jit after the 2026-11-13 meeting: compiled code now gives the interpreter’s answers, checked in CI on 313 programs; six of seven planned changes are done; next, mixed mode, and seventeen questions for the team. Revised since: lists as arrays, holes, records held the page’s way, and five decisions.</p>
       </div>
     </li>
     <li>
@@ -259,7 +259,7 @@
       <div>
       <div class="num"><a href="053/"><code class="ref"><b>^report(</b>53<b>)</b></code></a> · 2026-11-10 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="053/">Fewer, Deeper Fixes</a></div>
-      <p class="blurb">Matthew Keenan's reply to report 048's ledger of costs, in his words, with Matthew Hammer's replies and our response to each point. His message: fix the costs together, in a few well-chosen changes, not one at a time. The series' numbers bear out each of his points that it measured, with two refinements: a hash belongs on the node it describes, and a probe's environments are large only on their way to the page. Six fixes, all from his message, would address the causes of 116 of the 196 costs: Merkle hashes in the grammar, cheap ids kept temporary inside the evaluator, a type checked once, the worker as a language server, per-item statics on dev, and Bonsai for derived state. With the questions the message left open, for a gut opinion.</p>
+      <p class="blurb">Matthew Keenan’s reply to report 48’s ledger of costs, with Matthew Hammer’s replies and ours: fix the costs together, in a few chosen changes. Six fixes from his message address the causes of 116 of the 196 costs, among them Merkle hashes and the worker as a language server.</p>
       </div>
     </li>
     <li>
@@ -267,7 +267,7 @@
       <div>
       <div class="num"><a href="052/"><code class="ref"><b>^report(</b>52<b>)</b></code></a> · 2026-11-10 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="052/">What Mattered, Ranked</a></div>
-      <p class="blurb">Five days of making a livelit's slider in Hazel fast, summarized for the team. On the Witch slide a slider's step now shows in the picture 20 to 30 ms after the click (4.2 to 6.5 s on 11-08), and a drag runs at 55 to 58 frames a second. Ten changes did it, ranked by how much each helped: sending the worker's answer without what the page does not read, and compiling the slide's whole run to JavaScript, did most; of the page's own work after the picture, keeping the livelits a change did not touch. With an order for redoing the work by hand in small increments, each with its size, its tests and what it needs first.</p>
+      <p class="blurb">Five days of making a livelit’s slider in Hazel fast: on the Witch slide a step now shows 20 to 30 ms after the click (4.2 to 6.5 s on 11-08), and a drag runs at 55 to 58 fps. The ten changes ranked, and an order for redoing them.</p>
       </div>
     </li>
     <li>
@@ -275,7 +275,7 @@
       <div>
       <div class="num"><a href="051/"><code class="ref"><b>^report(</b>51<b>)</b></code></a> · 2026-11-09 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="051/">Hazel-JIT Status Report</a></div>
-      <p class="blurb">What does hazel-jit, Hazel compiled to JavaScript, give and cost today? The same Hazel code runs 13 to 1,140 times faster than on Hazel's interpreter; on the Witch slide, build 12 shows a slider's click in the picture 19 to 24 ms later (4.2 to 6.5 s before hazel-jit ran the slide), and a drag runs at about 60 frames a second. Compiling a livelit's definition takes about a millisecond, a whole slide's program 87 to 299 ms, once. How to use it in your own PR today (the branch, the API, the command line, the tests and the Firefox check), what has been added since its first version, its limits, and the next steps under way. For colleagues and their agents.</p>
+      <p class="blurb">What hazel-jit gives and costs today: Hazel code runs 13 to 1,140 times faster than interpreted, and on the Witch slide a slider’s click shows 19 to 24 ms later (4.2 to 6.5 s before). How to use it in your own PR, its limits, and next steps.</p>
       </div>
     </li>
     <li>
@@ -283,7 +283,7 @@
       <div>
       <div class="num"><a href="050/"><code class="ref"><b>^report(</b>50<b>)</b></code></a> · 2026-11-08 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="050/">Toward 60 fps: hazel-jit So Far</a></div>
-      <p class="blurb">Can a livelit's slider in Hazel move at 60 frames a second? On the Witch slide, a drag now runs at 48.4 fps with views and the slide's whole run compiled to JavaScript by hazel-jit, the picture following at every frame and the median frame one display frame (17.1 ms); a step shows in 176 to 290 ms, down from 4.2 to 6.5 s. Eight numbered builds of one branch, each measured the same way in Firefox, show how it got there; compiled code runs 29 to 1,140 times faster than the interpreter, and the page's own view is most of what is left. Reports 045 to 049 together, for the meeting with Cyrus, with screenshots and a frame-rate overlay to try it yourself.</p>
+      <p class="blurb">Can a livelit’s slider move at 60 fps? On the Witch slide a drag runs at 48.4 fps with the slide’s whole run compiled by hazel-jit, and a step shows in 176 to 290 ms, from 4.2 to 6.5 s. Eight builds show how: reports 45 to 49, for Cyrus.</p>
       </div>
     </li>
     <li>
@@ -291,7 +291,7 @@
       <div>
       <div class="num"><a href="049/"><code class="ref"><b>^report(</b>49<b>)</b></code></a> · 2026-11-08 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="049/">The Witch’s Run, Compiled, in the Page</a></div>
-      <p class="blurb">The Witch slide's whole program, compiled to JavaScript by hazel-jit and run in the page at a slider's step instead of waiting for Hazel's worker. In Firefox it answers in 8 to 21 ms (2 to 3 ms for the next event of a drag), all 53 livelits' views included, with the same drawings on every polygon slide. On every step the picture changed at the page's first redraw, 286 to 386 ms after it, against 1.35 to 1.74 s with nothing compiled, once a step back to a slider's starting value stopped being taken for an undo. What is left is the page's own work around the run: statics, the whole slide's view drawn twice, and the program compiled again after each step. Try it yourself, with a frame-rate overlay. Also why the first numbers, in Node, measured a program the page never holds.</p>
+      <p class="blurb">The Witch slide’s whole program compiled by hazel-jit and run in the page at a slider’s step: it answers in 8 to 21 ms in Firefox, all 53 livelits’ views included. The picture changes 286 to 386 ms after a step, against 1.35 to 1.74 s uncompiled.</p>
       </div>
     </li>
     <li>
@@ -299,7 +299,7 @@
       <div>
       <div class="num"><a href="048/"><code class="ref"><b>^report(</b>48<b>)</b></code></a> · 2026-11-08 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="048/">Why Hazel Is Slow: A Thousand Cuts</a></div>
-      <p class="blurb">For Cyrus, who asked why Hazel is slow: Matthew says death by a thousand cuts, and this is the substance behind it. The 196 costs the series has measured, from 33 reports, side by side as a treemap and a ledger, each with its number, workload, report and status. They come from four design choices applied everywhere: values held as terms, whole-program work on every edit, values moved as terms across boundaries, and an interpreter that pays for the editor at every step. Most fixes are off dev; the Witch slide's small edit, cut by cut, from 4.2–6.5 s to 1.3–1.7 s, still about 80 times a 60 fps floor.</p>
+      <p class="blurb">Why Hazel is slow, for Cyrus: the series’ 196 measured costs, from 33 reports, as a treemap and a ledger, from four design choices applied everywhere. Most fixes are off dev; the Witch slide’s small edit went from 4.2–6.5 s to 1.3–1.7 s, still 80 frames at 60 fps.</p>
       </div>
     </li>
     <li>
@@ -307,7 +307,7 @@
       <div>
       <div class="num"><a href="047/"><code class="ref"><b>^report(</b>47<b>)</b></code></a> · 2026-11-08 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="047/">First-Order Data in a Form of Its Own</a></div>
-      <p class="blurb">A design note for dev (<a href="https://matthewhammer.org/hazel/dashboard/#ticket-718"><code class="ref"><b>^ticket(</b>718<b>)</b></code></a>) and its experiments: closed, first-order values as a value form of their own in the core language, with no source ids, holes, closures or sharing. Measured on the Witch slide: as data, its picture is 3 times smaller, 2.5 to 3.9 times quicker to send and 50 times quicker to print, but no quicker into JS; and building values as data would save the evaluator a couple of percent at most, so the run itself has to be compiled. On dev, about 30 places read a value's ids, and none maps a first-order value back to its source. Beside Fumola's Value; treemaps; then a plan for the group.</p>
+      <p class="blurb">A design note for dev (^ticket(718)): closed, first-order values as a value form of their own, with no ids, holes or closures. On the Witch slide, as data its picture is 3 times smaller and quicker to send, but no quicker into JS: the run itself must be compiled.</p>
       </div>
     </li>
     <li>
@@ -315,7 +315,7 @@
       <div>
       <div class="num"><a href="046/"><code class="ref"><b>^report(</b>46<b>)</b></code></a> · 2026-11-07 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="046/">BuckleScript, ReScript and Melange, beside hazel-jit</a></div>
-      <p class="blurb">Two programs compiled to JavaScript by ReScript, Melange, js_of_ocaml and hazel-jit. Report 043's Petri net rule: Melange 0.46 µs a call, ReScript 0.55, by hand 0.90, hazel-jit 1.59, the interpreter 358. The Witch slide's picture view: all within 15%, 0.17 to 0.19 ms (about 5,200 to 6,000 fps); a frame 3.4 ms compiled against 155 ms in the Hazel test, and in the app, in Firefox, 3.0 ms a render compiled against 87 ms on the interpreter. But a small edit there shows in the picture 5 to 9 s later, compiled or not, and 70% of that is the run's 5.4 MB answer going from the worker to the page: shared and encoded in the worker, decoded on the page; the evaluator is 18 to 20%. The answer was mostly one module, Drawing, written out whole in a probe sample's environment, 3.8 MB; two cuts and the sharing dropped bring a small edit to 1.3 to 1.7 s, the evaluator now most of it. And a speculation on compiling the run itself. The code side by side, a page per compiled view, the drawings, and what holds across both.</p>
+      <p class="blurb">Two programs compiled to JavaScript by ReScript, Melange, js_of_ocaml and hazel-jit: a Petri net rule takes 0.46 µs a call in Melange, 1.59 in hazel-jit, 358 interpreted; the Witch slide’s view, all within 15%. But a small edit takes 5 to 9 s, mostly the worker’s answer crossing over.</p>
       </div>
     </li>
     <li>
@@ -323,7 +323,7 @@
       <div>
       <div class="num"><a href="045/"><code class="ref"><b>^report(</b>45<b>)</b></code></a> · 2026-11-06 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="045/">hazel-jit: Livelit Views Compiled to JavaScript</a></div>
-      <p class="blurb">How much faster Hazel runs as JavaScript compiled from it by hazel-jit: a Polygons render, model to page, 14.1 ms on the interpreter and 0.38 ms compiled, drawn straight from its JS; an event's update 0.02 to 0.08 ms against 68 to 83; the same drawings in Firefox on six slides, each click shown sooner. And now a slide's whole run: the Witch slide's 2,222-line program, compiled, runs in 4.2 to 5.0 ms in Node against the interpreter's 502 to 529 ms, and a slider's step, compiled once with its model a parameter, in 2.3 to 2.5 ms against 684 ms, with the same values; not yet in the app. The way back as a diff, and lists as trees to come. For the meeting with Cyrus on 2026-11-11.</p>
+      <p class="blurb">How much faster Hazel runs compiled by hazel-jit: a Polygons render takes 14.1 ms interpreted, 0.38 ms compiled; an event’s update 0.02 to 0.08 ms against 68 to 83. The Witch slide’s whole 2,222-line program runs in 4.2 to 5.0 ms in Node, against 502 to 529. For Cyrus, 2026-11-11.</p>
       </div>
     </li>
     <li>
@@ -339,7 +339,7 @@
       <div>
       <div class="num"><a href="043/"><code class="ref"><b>^report(</b>43<b>)</b></code></a> · 2026-11-06 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="043/">Scripting a JavaScript App in Hazel</a></div>
-      <p class="blurb">How Messed Up Dress Up lets players script its rooms in Hazel through hazeljs, and how another JavaScript developer can do the same: the pattern, six steps, a worked Petri net example, live on the page: its rules in Hazel's own editor, run by hazeljs from npm (a rule call about 3.5 ms, a build a few hundred), and the limits today.</p>
+      <p class="blurb">How Messed Up Dress Up lets players script its rooms in Hazel through hazeljs, and how another JavaScript developer can do the same: the pattern in six steps, a live Petri net example run by hazeljs from npm (a rule call about 3.5 ms), and today’s limits.</p>
       </div>
     </li>
     <li>
@@ -347,7 +347,7 @@
       <div>
       <div class="num"><a href="042/"><code class="ref"><b>^report(</b>42<b>)</b></code></a> · 2026-11-06 · agenda · <span class="wip">work in progress</span></div>
       <div class="title"><a href="042/">Agenda: Matthew and Cyrus, Friday 2026-11-13, 10:00 Mountain</a></div>
-      <p class="blurb">The topics for Friday's meeting (2026-11-13, 10:00 Mountain, moved from Wednesday 11-11), carrying over the work that continues from 2026-11-05: undo in O(log n), in space and in time, and why not yet; hazel-jit, livelit views compiled to JS, with BuckleScript and ReScript to compare; and hazeljs for other JavaScript developers (a README PR to dev, and a report on how Messed Up Dress Up scripts its rooms in Hazel).</p>
+      <p class="blurb">The topics for Friday’s meeting (2026-11-13, 10:00 Mountain), carrying on from 2026-11-05: undo in O(log n), and why not yet; hazel-jit, livelit views compiled to JS, compared with BuckleScript and ReScript; and hazeljs for other JavaScript developers.</p>
       </div>
     </li>
     <li>
@@ -371,7 +371,7 @@
       <div>
       <div class="num"><a href="039/"><code class="ref"><b>^report(</b>39<b>)</b></code></a> · 2026-11-03 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="039/">Hazlets, So Far</a></div>
-      <p class="blurb">A Hazlet is a JavaScript program whose event handlers are written in Hazel; Messed Up Dress Up is the first and only one so far. What has been built since 2026-10-20 (the library on #2711 and #2719, tiles in a frame, the game's Scripting tab, hazeljs 0.0.1 on npm), where each piece stands, and what comes next.</p>
+      <p class="blurb">A Hazlet is a JavaScript program whose event handlers are written in Hazel; Messed Up Dress Up is the first. What has been built since 2026-10-20 (the library on #2711 and #2719, tiles in a frame, the Scripting tab, hazeljs 0.0.1 on npm), where each stands, and what is next.</p>
       </div>
     </li>
     <li>
@@ -379,7 +379,7 @@
       <div>
       <div class="num"><a href="038/"><code class="ref"><b>^report(</b>38<b>)</b></code></a> · 2026-11-03 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="038/">Undo, in Time and Space</a></div>
-      <p class="blurb">What undo costs in Hazel's editor. Space: an uncapped history of whole editor states kept 1,048 MB after 12 edits on #2597, 159 with Andrew Blinn's compaction, and how that was found. Time: every step is linear in the program; an undo is a redo plus a rebuild of the modular editors' outline, and it rebuilt the syntax twice, which a one-line fix takes 40% off. With the sidebar shown, every edit pays for the outline. Where it stands and what is next.</p>
+      <p class="blurb">What undo costs in Hazel’s editor. Space: an uncapped history kept 1,048 MB after 12 edits on #2597, 159 with Andrew Blinn’s compaction. Time: every step is linear in the program, an undo is a redo plus an outline rebuild, and a one-line fix takes 40% off. What is next.</p>
       </div>
     </li>
     <li>
@@ -387,7 +387,7 @@
       <div>
       <div class="num"><a href="037/"><code class="ref"><b>^report(</b>37<b>)</b></code></a> · 2026-11-02 · agenda · <span class="wip">work in progress</span></div>
       <div class="title"><a href="037/">Agenda: Matthew and Cyrus, Thursday 2026-11-05, 10:00 Mountain</a></div>
-      <p class="blurb">The topics for Thursday's meeting (2026-11-05, 10:00 Mountain; moved from Wednesday), in four parts: performance and the cost of undo; Hazlets, Hazel embedded in a JS program's event handlers (Messed Up Dress Up's scripts, the library, a prototype npm package); DSL tile editors as a kind of livelit; and long types shown whole.</p>
+      <p class="blurb">The topics for Thursday’s meeting (2026-11-05, 10:00 Mountain), in four parts: performance and the cost of undo; Hazlets, Hazel in a JS program’s event handlers; DSL tile editors as a kind of livelit; and long types shown whole.</p>
       </div>
     </li>
     <li>
@@ -395,7 +395,7 @@
       <div>
       <div class="num"><a href="036/"><code class="ref"><b>^report(</b>36<b>)</b></code></a> · 2026-11-02 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="036/">What an Undo Costs</a></div>
-      <p class="blurb">An edit, an undo and a redo in Hazel's editor each grow in proportion to the program, from 400 to 6,400 definitions. The incremental caches work; the passes around them don't scale. Two fixes on #2635, why an undo costs about three edits, and what O(log n) would take: the top level as a balanced tree.</p>
+      <p class="blurb">An edit, an undo and a redo in Hazel’s editor each grow with the program, from 400 to 6,400 definitions: the incremental caches work, the passes around them don’t scale. Two fixes on #2635, why an undo costs about three edits, and what O(log n) would take.</p>
       </div>
     </li>
     <li>
@@ -411,7 +411,7 @@
       <div>
       <div class="num"><a href="034/"><code class="ref"><b>^report(</b>34<b>)</b></code></a> · 2026-10-26 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="034/">An Official Hazel JS Library?</a></div>
-      <p class="blurb">The pros and cons of making Hazel-as-a-JS-library (#2711, #2719, the embed frame) official: what Messed Up Dress Up's game scripting has shown (typed rules, holes that still run, a call boundary that costs too much), the uses beyond it, the costs of keeping an API, and a two-step way to get there.</p>
+      <p class="blurb">The pros and cons of making Hazel-as-a-JS-library official (#2711, #2719, the embed frame): what Messed Up Dress Up’s scripting has shown (typed rules, holes that still run, a costly call boundary), the uses beyond it, the costs of an API, and a two-step way there.</p>
       </div>
     </li>
     <li>
@@ -419,7 +419,7 @@
       <div>
       <div class="num"><a href="033/"><code class="ref"><b>^report(</b>33<b>)</b></code></a> · 2026-10-25 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="033/">Game Scripts in Hazel, a Case Study</a></div>
-      <p class="blurb">Writing Messed Up Dress Up's game rules in Hazel: what a rule sees today (Event, Cmd, and a Globals that is really each room's view), the game's eleven words for where, and a proposal: one readable address for every place, thing and person, with Globals, RuleState and Cmd built on it. Every address of the default world in an appendix.</p>
+      <p class="blurb">Writing Messed Up Dress Up’s rules in Hazel: what a rule sees today (Event, Cmd, and a Globals that is really each room’s view), the game’s eleven words for where, and a proposal: one readable address for every place, thing and person, with Globals, RuleState and Cmd built on it.</p>
       </div>
     </li>
     <li>
@@ -427,7 +427,7 @@
       <div>
       <div class="num"><a href="032/"><code class="ref"><b>^report(</b>32<b>)</b></code></a> · 2026-10-23 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="032/">Scripting, Three Ways, Timed</a></div>
-      <p class="blurb">Messed Up Dress Up&#x27;s 📜 Scripting tab, timed with JS, Fumola and Hazel as every room&#x27;s default: the tab opened, each engine ready, Hazel&#x27;s tiles ready box by box, then each script scrolled into view and visited at max size, with the game&#x27;s frame times throughout; three rounds each, on GitHub&#x27;s computers.</p>
+      <p class="blurb">Messed Up Dress Up’s 📜 Scripting tab timed with JS, Fumola and Hazel as every room’s default: the tab opened, each engine ready, Hazel’s tiles ready box by box, each script scrolled into view, with frame times throughout; three rounds each, on GitHub’s computers.</p>
       </div>
     </li>
     <li>
@@ -443,7 +443,7 @@
       <div>
       <div class="num"><a href="030/"><code class="ref"><b>^report(</b>30<b>)</b></code></a> · 2026-10-23 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="030/">Game Scripts in Hazel, Two Days In</a></div>
-      <p class="blurb">Since the 2026-10-21 meeting: Hazel as Messed Up Dress Up's script system. The rules run in Hazel and in Fumola beside the game's JS; a World move with the game's own map takes about a millisecond at every size, but only with library fixes the game's build does not have yet. Where the goal stands, and the plan.</p>
+      <p class="blurb">Since the 2026-10-21 meeting: Hazel as Messed Up Dress Up’s script system. The rules run in Hazel and in Fumola beside the game’s JS; a World move takes about a millisecond at every size, but only with library fixes the game’s build lacks. Where the goal stands, and the plan.</p>
       </div>
     </li>
     <li>
@@ -451,7 +451,7 @@
       <div>
       <div class="num"><a href="029/"><code class="ref"><b>^report(</b>29<b>)</b></code></a> · 2026-10-22 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="029/">Where the Gap Comes From</a></div>
-      <p class="blurb">Hazel and Fumola on the same eight small programs, timed, step-counted and profiled (<a href="https://matthewhammer.org/hazel/dashboard/#ticket-545"><code class="ref"><b>^ticket(</b>545<b>)</b></code></a>): wasm costs Fumola 1.2 to 1.5 times; Hazel takes half Fumola's steps but each costs about 15 times as much; a function Hazel's JS library returns re-evaluates what it holds at every call, and a list loop re-types its list, quadratic. First fixes for both, and Fumola taking JSON values, measured on trial branches.</p>
+      <p class="blurb">Hazel and Fumola on eight small programs, timed, step-counted and profiled: wasm costs Fumola 1.2 to 1.5 times; Hazel takes half Fumola’s steps but each costs about 15 times as much, and a list loop re-types its list, quadratic. First fixes for both, measured on trial branches.</p>
       </div>
     </li>
     <li>
@@ -467,7 +467,7 @@
       <div>
       <div class="num"><a href="027/"><code class="ref"><b>^report(</b>27<b>)</b></code></a> · 2026-10-22 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="027/">The World Rule in Hazel and in Fumola</a></div>
-      <p class="blurb">Dress Up's World rule in Hazel at its best (all 14 PRs, the depth-1 memo, the argument binding) and in Fumola (wasm), 3x3 to 64x64 (<a href="https://matthewhammer.org/hazel/dashboard/#ticket-542"><code class="ref"><b>^ticket(</b>542<b>)</b></code></a>): Fumola with the world held in a HashMap answers in about 0.5 ms and 450 steps at every size; passed or walked, both grow with the map, Fumola 2.4 to 10 times faster.</p>
+      <p class="blurb">Dress Up’s World rule in Hazel at its best and in Fumola (wasm), on 3x3 to 64x64 maps: Fumola with the world in a HashMap answers in about 0.5 ms and 450 steps at every size; passed or walked, both grow with the map, Fumola 2.4 to 10 times faster.</p>
       </div>
     </li>
     <li>
@@ -483,7 +483,7 @@
       <div>
       <div class="num"><a href="025/"><code class="ref"><b>^report(</b>25<b>)</b></code></a> · 2026-10-22 · <span class="wip">work in progress</span></div>
       <div class="title"><a href="025/">What a Call into Hazel Costs</a></div>
-      <p class="blurb">Why a call into Hazel is slow for Dress Up's 16x16 World map (<a href="https://matthewhammer.org/hazel/dashboard/#ticket-531"><code class="ref"><b>^ticket(</b>531<b>)</b></code></a>): one rule call taken apart, its cost quadratic in the map through an annotated helper, linear without it, and nearly flat when only the neighbouring squares are passed. Measured before and after the 14 open performance PRs: <a href="https://github.com/hazelgrove/hazel/pull/2681">#2681</a> alone makes the annotated rule linear (144 to 20.6 ms), and together they halve the compile.</p>
+      <p class="blurb">Why a call into Hazel is slow for Dress Up’s 16x16 World map: one rule call taken apart, quadratic through an annotated helper, linear without it, nearly flat given only the neighbours. #2681 alone makes the annotated rule linear (144 to 20.6 ms); the 14 open PRs halve the compile.</p>
       </div>
     </li>
     <li>
@@ -491,7 +491,7 @@
       <div>
       <div class="num"><a href="024/"><code class="ref"><b>^report(</b>24<b>)</b></code></a> · 2026-10-21</div>
       <div class="title"><a href="024/">Hazel's Architecture Around #2651</a></div>
-      <p class="blurb">For Matthew and Alexander's review of <a href="https://github.com/hazelgrove/hazel/pull/2651">#2651</a> (statics reads a module definition's elaboration back instead of analyzing the definition a second time): how Hazel is built around it, its subsystems, shared representations and protocols, the PR's change in those terms, what a reviewer checks, Alexander's answers to five questions, and the follow-up, <a href="https://github.com/hazelgrove/hazel/pull/2717">#2717</a>, a module binding as a non-recursive let.</p>
+      <p class="blurb">For the review of #2651 (statics reads a module definition’s elaboration back instead of analyzing it twice): how Hazel is built around it, the PR’s change in those terms, what a reviewer checks, Alexander’s answers to five questions, and the follow-up, #2717.</p>
       </div>
     </li>
     <li>
@@ -499,7 +499,7 @@
       <div>
       <div class="num"><a href="023/"><code class="ref"><b>^report(</b>23<b>)</b></code></a> · 2026-10-19</div>
       <div class="title"><a href="023/">#2635 is green: <code class="ref"><b>^report(</b>18<b>)</b></code>'s next steps, followed up</a></div>
-      <p class="blurb">What happened after <a href="018/"><code class="ref"><b>^report(</b>18<b>)</b></code></a>: <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a> (livelits × modular editors) passed CI twice on 2026-10-19, its first green runs since it was made, with all three causes fixed, one of them a real bug in incremental statics. Of <a href="018/"><code class="ref"><b>^report(</b>18<b>)</b></code></a>'s five next steps two are done, two partly, and one, the plan for merging into dev, is for the meeting with Cyrus (<a href="020/"><code class="ref"><b>^report(</b>20<b>)</b></code></a>).</p>
+      <p class="blurb">After report 18: #2635 (livelits × modular editors) passed CI twice on 2026-10-19, its first green runs, with all three causes fixed, one a real bug in incremental statics. Of report 18’s five next steps two are done, two partly, and merging into dev is for the meeting with Cyrus.</p>
       </div>
     </li>
     <li>
@@ -531,7 +531,7 @@
       <div>
       <div class="num"><a href="019/"><code class="ref"><b>^report(</b>19<b>)</b></code></a> · 2026-10-19</div>
       <div class="title"><a href="019/">The Hazel UI draws syntax as tiles on 22 of 39 surfaces, but only 6 take a caret</a></div>
-      <p class="blurb">Every place the Hazel UI shows a term, pattern, type or value, and how it draws it: tiles you edit, read-only tiles you can select, tiles you can only look at, or plain text. For Cyrus's asks about livelits' model views and the explainer's examples, what is missing is selection, not tiles.</p>
+      <p class="blurb">Every place the Hazel UI shows a term, pattern, type or value, and how it draws it: tiles to edit, read-only tiles to select, tiles only to look at, or plain text. For Cyrus’s asks about livelits’ model views and the explainer’s examples, what is missing is selection, not tiles.</p>
       </div>
     </li>
     <li>
@@ -539,7 +539,7 @@
       <div>
       <div class="num"><a href="018/"><code class="ref"><b>^report(</b>18<b>)</b></code></a> · 2026-10-19</div>
       <div class="title"><a href="018/">#2635 has failed CI on every run since the merge, for three known reasons</a></div>
-      <p class="blurb">Why CI fails on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, livelits × modular editors: in 97 runs since 2026-10-01 it has never passed, while both parents pass alone with the same tests. The same three gaps have been there from the first run: per-member module analysis meets Modules II (8 tests), dev's canonical completion meets a livelits table test (1), and one livelits document elaborates differently per item (1, cause not found). The fix for the 8 already exists, green, on Andrew's <a href="https://github.com/hazelgrove/hazel/pull/2687">#2687</a>.</p>
+      <p class="blurb">Why CI fails on #2635, livelits × modular editors: in 97 runs since 2026-10-01 it has never passed, though both parents pass alone. The same three gaps since the first run: module analysis meets Modules II (8 tests), canonical completion meets a livelits test (1), and one document unexplained (1).</p>
       </div>
     </li>
     <li>
@@ -547,7 +547,7 @@
       <div>
       <div class="num"><a href="017/"><code class="ref"><b>^report(</b>17<b>)</b></code></a> · 2026-10-15</div>
       <div class="title"><a href="017/">Fourteen performance PRs to dev, and a plan to merge them</a></div>
-      <p class="blurb">For whoever reviews them: the fourteen open performance PRs to <code>dev</code>, each with what it buys and where that was measured, the honest reasons to wait, and what to look at. All are green and merge cleanly one at a time; none is reviewed. On dev they make nested-function statics linear (5.3 s to 13 ms at eight levels), loading text 2.5× faster, and re-evaluation after an edit 2.7 s to 0.41 s in a 400-definition program; on the livelits branches more. Three pairs conflict and three PRs conflict with <a href="https://github.com/hazelgrove/hazel/pull/2469">#2469</a>. A merge plan in four waves, checked by merging them in order: nine go in clean, five need a hand resolution, and with those all fifteen (a fifteenth, <a href="https://github.com/hazelgrove/hazel/pull/2608">#2608</a>, was missing from the list) build and pass the full test suite, 4,756 tests.</p>
+      <p class="blurb">For whoever reviews them: the fourteen open performance PRs to dev, what each buys, all green, none reviewed. On dev they make nested-function statics linear (5.3 s to 13 ms) and re-evaluation after an edit 2.7 s to 0.41 s. A merge plan in four waves, checked: all fifteen pass.</p>
       </div>
     </li>
     <li>
@@ -555,7 +555,7 @@
       <div>
       <div class="num"><a href="016/"><code class="ref"><b>^report(</b>16<b>)</b></code></a> · 2026-10-15</div>
       <div class="title"><a href="016/">Two fixes for a drag, measured side by side</a></div>
-      <p class="blurb">Two fixes for a slow slider drag on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, measured with the builds side by side in one browser, drag by drag, and the head measured twice as a control. Keeping only the newest preview while one is on its way cuts the freeze in a long 1.5-second drag of Full Body's slider from 4.0 to 2.2 s, lower in all ten rounds where the head against itself differed by 0.1 s: it sends fewer repaints, each as slow as before. In UX mode the effect hides in the noise. Evaluating the livelit views in the worker shortens no drag, and in UX mode makes the final picture about a quarter of a second later. Measured a session at a time, neither fix could be told from the drift.</p>
+      <p class="blurb">Two fixes for a slow slider drag on #2635, measured side by side in one browser. Keeping only the newest preview cuts the freeze in a long drag of Full Body’s slider from 4.0 to 2.2 s, in all ten rounds. Evaluating the views in the worker shortens no drag.</p>
       </div>
     </li>
     <li>
@@ -563,7 +563,7 @@
       <div>
       <div class="num"><a href="015/"><code class="ref"><b>^report(</b>15<b>)</b></code></a> · 2026-10-15</div>
       <div class="title"><a href="015/">Dress Up and its livelits, side by side</a></div>
-      <p class="blurb">The same 1.5-second slider drag in Messed Up Dress Up (then a plain-JavaScript game), and in its livelits on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, in one browser. Dress Up never froze and its picture was final as the finger lifted, at about 1.4 ms of JavaScript per change. Kids' Choice froze 0.11 s and was final 0.13 s after; Full Body, the whole friend in Hazel, froze 2.9 s and was final 1.1 s after, at about a second per change. A week of fixes took these from 4.6 and 8.6 s. Then a guess, argued step by step, for September 2027: small livelits immediate, Full Body a short lag. <b>Updated later on 2026-10-15:</b> counting shapes shows the comparison is like for like only for the friend alone (46 shapes against Full Body's 49); Dress Up's places draw up to 30 times as much, and still never froze.</p>
+      <p class="blurb">The same 1.5-second slider drag in Messed Up Dress Up, then plain JavaScript, and in its livelits on #2635. Dress Up never froze, at about 1.4 ms a change; Full Body froze 2.9 s, about a second a change, from 8.6 s a week before. A guess for September 2027.</p>
       </div>
     </li>
     <li>
@@ -571,7 +571,7 @@
       <div>
       <div class="num"><a href="014/"><code class="ref"><b>^report(</b>14<b>)</b></code></a> · 2026-10-14</div>
       <div class="title"><a href="014/">What the page keeps from one edit to the next</a></div>
-      <p class="blurb">A tab on <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a> keeps about 92 MB more after every slider edit on Full Body, without levelling off. It is not the caches (each tried in a build of its own) and not any long-lived table (each counted after every edit): what stays is whole versions of the editor's state, made by every stage of an edit. Which reference holds them is still open, since a heap snapshot kills this tab; the lead is ValueHash's WeakMap of about two million entries. <b>Updated later on 2026-10-14:</b> a heap snapshot named it, the undo history, which kept a whole page model per edit, uncapped by default. Andrew Blinn's compaction, ported, with the newest undo entry kept whole so undo stays as fast as before, keeps the tab level: 208 MB after 12 edits, against 1,048. Both are on <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a> and <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>.</p>
+      <p class="blurb">A tab on #2597 kept about 92 MB more after every slider edit on Full Body. A heap snapshot named the undo history, a whole page model per edit. Andrew Blinn’s compaction, ported, keeps the tab level: 208 MB after 12 edits, against 1,048.</p>
       </div>
     </li>
     <li>
@@ -579,7 +579,7 @@
       <div>
       <div class="num"><a href="013/"><code class="ref"><b>^report(</b>13<b>)</b></code></a> · 2026-10-14</div>
       <div class="title"><a href="013/">Telling the request what changed</a></div>
-      <p class="blurb">A slider release's request to the evaluation worker on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>: building its projection of the statics now takes under a millisecond on every Livelit Playground slide, since the per-item statics say which keys they changed instead of the projection walking both maps. What is left grows with how far down the program the slider sits, since every item above it carries the program below. The three commits behind it, carried to <a href="https://github.com/hazelgrove/hazel/pull/2469">#2469</a> (one change each, its quick tests whole), and what dev and <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a> need first: per-item statics.</p>
+      <p class="blurb">A slider release’s request to the evaluation worker on #2635: its projection of the statics now takes under a millisecond on every Livelit Playground slide, since per-item statics say which keys changed. What is left grows with how far down the slider sits. The three commits, and what dev needs.</p>
       </div>
     </li>
     <li>
@@ -587,7 +587,7 @@
       <div>
       <div class="num"><a href="012/"><code class="ref"><b>^report(</b>12<b>)</b></code></a> · 2026-10-13</div>
       <div class="title"><a href="012/">Moving a group, not its points</a></div>
-      <p class="blurb">Full Body rebuilt as a picture of groups with transforms, flattened to today's picture exactly: every slider edit that changes the picture changes at most 14 nodes (it was up to 39 shapes). The computation follows only in part: the eye edits' trace distance falls about ten points; with the tree flattened at the end, the body edits' rises a little, the flattening's own steps; Hazel's update today does not change. Steps, not time.</p>
+      <p class="blurb">Full Body rebuilt as a picture of groups with transforms, flattened to today’s picture exactly: every slider edit now changes at most 14 nodes, not up to 39 shapes. The computation follows only in part: the eye edits’ trace distance falls ten points, the body edits’ rises a little.</p>
       </div>
     </li>
     <li>
@@ -595,7 +595,7 @@
       <div>
       <div class="num"><a href="011/"><code class="ref"><b>^report(</b>11<b>)</b></code></a> · 2026-10-13</div>
       <div class="title"><a href="011/">Naming what a slider leaves alone</a></div>
-      <p class="blurb">Every slider on three Livelit Playground slides, 63 edits: what Hazel's own reuse saves (on Full Body and Witch, little: the figure is one binding), what a memo keyed by names could save on top, and how that depends on the names. After Fumola's merge sort, four ways to name a call: by position, by caller, by operand and by content. They agree on edits that only change values; on edits that change which calls are made, naming a call for its operand comes closest to content. And the picture's own representation sets its diff: with groups and transforms instead of a flat list of shapes, every slider edit would change a handful of nodes. Preliminary: steps, with every check free.</p>
+      <p class="blurb">Every slider on three Livelit Playground slides, 63 edits: what Hazel’s reuse saves (little, on Full Body and Witch), and what a memo keyed by names could add. Of four ways to name a call, by its operand comes closest to content. Groups and transforms would shrink each change.</p>
       </div>
     </li>
     <li>
@@ -603,7 +603,7 @@
       <div>
       <div class="num"><a href="010/"><code class="ref"><b>^report(</b>10<b>)</b></code></a> · 2026-10-13</div>
       <div class="title"><a href="010/">What a slider change touches</a></div>
-      <p class="blurb">Which parts of the picture does a slider change, and can Hazel tell them from the rest? On three Livelit Playground slides, a slider edit changes 5 to 16% of the picture's shapes, yet Hazel evaluates the whole picture again (<a href="009/"><code class="ref"><b>^report(</b>9<b>)</b></code></a>). Naming each call by position, as Incremental Computation with Names names allocations in its interpreter, and comparing its inputs with the run before: 75 to 84% of the steps Hazel takes today are in calls whose inputs did not change. Preliminary: steps, with every check free, not times.</p>
+      <p class="blurb">Can Hazel tell which parts of the picture a slider changes? On three Livelit Playground slides an edit changes 5 to 16% of the shapes, yet Hazel evaluates the whole picture again. Naming each call by position, 75 to 84% of its steps are in calls with unchanged inputs.</p>
       </div>
     </li>
     <li>
@@ -611,7 +611,7 @@
       <div>
       <div class="num"><a href="009/"><code class="ref"><b>^report(</b>9<b>)</b></code></a> · 2026-10-13</div>
       <div class="title"><a href="009/">Names and reuse: what fresh ids cost Hazel</a></div>
-      <p class="blurb">How do fresh ids relate to lack of reuse? The question of Incremental Computation with Names (OOPSLA 2015), asked of Hazel. The editor names the program's syntax; statics and the evaluator mint gensyms for the rest. Analyzing a slide again renames hundreds of nodes, and naming two sites in statics cuts that by seven eighths. But the reuse check falls back to comparing structure, so the same parts are reused either way: in Hazel today, fresh ids cost time, in the check, in the 461,422 ids one woods evaluation mints, and in what crosses to the worker, not reuse.</p>
+      <p class="blurb">How do fresh ids relate to lack of reuse? Incremental Computation with Names’ question, asked of Hazel. Analyzing a slide again renames hundreds of nodes; naming two sites in statics cuts that by seven eighths. But reuse falls back on comparing structure, so fresh ids cost time, not reuse.</p>
       </div>
     </li>
     <li>
@@ -619,7 +619,7 @@
       <div>
       <div class="num"><a href="008/"><code class="ref"><b>^report(</b>8<b>)</b></code></a> · 2026-10-12</div>
       <div class="title"><a href="008/">One slider, three ways: what modular editing saves</a></div>
-      <p class="blurb">One slider change on the Livelit Playground's Full Body slide, three ways. On <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a>, without modular editing, it takes 8.6 s, mostly statics on the whole program. On <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, with it, 1.2 s. Showing only the slider and the picture should be faster still, but it took 3.5 s: opening them as cells gives the picture new ids on every change, and the worker's reuse check then compared lexemes in a walk that was quadratic over the program's <code>let</code>s. Comparing them in the same memoized walk as structure, now on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, brings it to 1.26 s, as fast as the whole program. <b>Updated later on 2026-10-14:</b> measured again with the same fixes in both, showing only the GUI was slower again, by the autosave, whose print of a slide with probes had become quadratic in its top-level items; with that fixed (about 1 s to 80 ms a change), the two take the same time, as <a href="015/"><code class="ref"><b>^report(</b>15<b>)</b></code></a> found again on a newer head on 2026-10-15.</p>
+      <p class="blurb">One slider change on the Full Body slide three ways: 8.6 s on #2597, mostly statics; 1.2 s on #2635, with modular editing; 3.5 s showing only the slider and picture, from a quadratic reuse check. With that and a quadratic autosave fixed, the last two take the same time.</p>
       </div>
     </li>
     <li>
@@ -627,7 +627,7 @@
       <div>
       <div class="num"><a href="007/"><code class="ref"><b>^report(</b>7<b>)</b></code></a> · 2026-10-12</div>
       <div class="title"><a href="007/">Five minutes to the first picture</a></div>
-      <p class="blurb">On <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a>, the full livelits branch, the Livelit Playground's Scenes slide took about five minutes to draw its first picture. It really does, 287.5 s against 12.5 s on <a href="https://github.com/hazelgrove/hazel/pull/2635">#2635</a>, and the reason is that the page redraws everything for every message from the worker. <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a>'s worker sends one after every slice of its evaluation: 2,520 while the slide loads, each costing the page about 140 ms, mostly rebuilding the code editor's view of the whole program. The worker sits idle while the page catches up. One commit from <a href="https://github.com/hazelgrove/hazel/pull/2469">#2469</a>, which sends at most one message every 100 ms, brings the first picture to about 17 s on a copy of <a href="https://github.com/hazelgrove/hazel/pull/2597">#2597</a>.</p>
+      <p class="blurb">On #2597, the Scenes slide took 287.5 s to draw its first picture, against 12.5 s on #2635: the page redraws everything for each of the worker’s 2,520 messages, about 140 ms each. One commit from #2469, at most one message every 100 ms, brings it to about 17 s.</p>
       </div>
     </li>
     <li>
@@ -635,7 +635,7 @@
       <div>
       <div class="num"><a href="006/"><code class="ref"><b>^report(</b>6<b>)</b></code></a> · 2026-10-12</div>
       <div class="title"><a href="006/">Catching performance regressions in CI</a></div>
-      <p class="blurb"><a href="001/"><code class="ref"><b>^report(</b>1<b>)</b></code></a>–<a href="005/"><code class="ref"><b>^report(</b>5<b>)</b></code></a> found and fixed performance problems by hand. Nothing in Hazel's CI stops them coming back: no check is required to merge, and the two benchmark workflows never worked on <code>dev</code>. A time can't fail a build on GitHub's runners, where the same tests vary by about 10% from run to run; a count of the work done can. The first such check counts the evaluator's steps and holds them to budgets, and it fails when reuse breaks. Also: building on an earlier benchmarking PR, or starting fresh, compared in a table.</p>
+      <p class="blurb">Nothing in Hazel’s CI stops performance problems coming back: no check is required, and the benchmark workflows never worked on dev. A time cannot fail a build on GitHub’s noisy runners; a count of work done can. The first such check holds the evaluator’s steps to budgets.</p>
       </div>
     </li>
     <li>
@@ -643,7 +643,7 @@
       <div>
       <div class="num"><a href="005/"><code class="ref"><b>^report(</b>5<b>)</b></code></a> · 2026-10-12</div>
       <div class="title"><a href="005/">Two threads, one picture: the worker, the page, and diffing the view</a></div>
-      <p class="blurb">Hazel evaluates a program in a web worker and draws it on the page's main thread. Each fix so far, sorted by thread, and compared with a more principled idea: the worker diffs each view and sends the page only patches. A worker cannot build real DOM, only data, and Hazel's Html value is already that data. What crosses between the threads already carries only what changed. What is still done whole on every change is the page's: evaluating each changed view, converting it to virtual DOM, and diffing it. <b>Updated the same day:</b> measured in the woods, evaluating the view is about 69% of the page's time, and converting and diffing about 2%. So the next step is a cheaper view.</p>
+      <p class="blurb">Hazel evaluates in a web worker and draws on the main thread. Each fix so far, by thread, against a principled idea: the worker diffs each view and sends only patches. But what crosses already carries only changes; in the woods, evaluating the view is 69% of the page’s time.</p>
       </div>
     </li>
     <li>
@@ -651,7 +651,7 @@
       <div>
       <div class="num"><a href="004/"><code class="ref"><b>^report(</b>4<b>)</b></code></a> · 2026-10-11</div>
       <div class="title"><a href="004/">The witch and her woods, ported to Hazel</a></div>
-      <p class="blurb">M's witch is now a Livelit Playground slide, with her colors, her nose, her cat and her broom, and her woods and three more of the game's backgrounds are a Scenes slide. A witch redraw takes 5–7.5 s. One in the woods took 10–21 s, even when only the figure moved, against 1–3 ms in the game. Three causes were found and fixed. The eval worker sat idle more than half the time; a recursive helper's name leaking out of its <code>let</code> stopped anything from being reused; and the view's call memo cost more than it saved. A woods redraw now takes 2.6–6.4 s. <b>Updated 2026-10-12:</b> the picture's view made cheaper, a figure move in the woods redraws in a median of 1.41 s.</p>
+      <p class="blurb">M’s witch, with her colours, nose, cat and broom, is now a Livelit Playground slide, and her woods a Scenes slide. A woods redraw took 10–21 s, against 1–3 ms in the game. Three causes found and fixed; a figure move in the woods now redraws in 1.41 s.</p>
       </div>
     </li>
     <li>
@@ -659,7 +659,7 @@
       <div>
       <div class="num"><a href="003/"><code class="ref"><b>^report(</b>3<b>)</b></code></a> · 2026-10-11</div>
       <div class="title"><a href="003/">A day of requests from M and N</a></div>
-      <p class="blurb">My daughter and son asked for features all afternoon, and each went live in the game as soon as it was ready: claws and star points to 100, longer arms, backgrounds, Daniel Tiger's stripes, a witch, a wolf and a deer. The hands and the mouth have already reached the Hazel slides, where one alien hand with 99 fingers takes 32 s to redraw, against 5 ms in the game.</p>
+      <p class="blurb">M and N asked for features all afternoon, each live in the game once ready: claws, longer arms, backgrounds, Daniel Tiger’s stripes, a witch, a wolf, a deer. Some reached the Hazel slides, where an alien hand with 99 fingers takes 32 s to redraw, 5 ms in the game.</p>
       </div>
     </li>
     <li>
@@ -667,7 +667,7 @@
       <div>
       <div class="num"><a href="002/"><code class="ref"><b>^report(</b>2<b>)</b></code></a> · 2026-10-11</div>
       <div class="title"><a href="002/">From a game to a slide deck: Messed Up Dress Up in Hazel</a></div>
-      <p class="blurb">With slider releases down to about 0.13 s, the playground slides could carry more. Each feature was tried first in a one-file HTML/JS game, by its players, then formulated in Hazel: hair on the head, a neck, arms with a shirt that is a system of polygons, hands, eyes and a mouth, and two outline modes for building and for playing. What each cost, and why the heaviest slide now spends its time printing points.</p>
+      <p class="blurb">With faster slider releases, the playground slides could carry more. Each feature was tried first in a one-file JavaScript game by its players, then written in Hazel: hair, a neck, arms with a shirt, hands, eyes, a mouth. What each cost.</p>
       </div>
     </li>
     <li>
