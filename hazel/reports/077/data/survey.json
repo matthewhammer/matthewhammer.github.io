@@ -1,25 +1,25 @@
 {
- "total": 849291,
- "functions": 524,
+ "total": 902753,
+ "functions": 583,
  "groups": [
   {
    "key": "page",
    "what": "the page: HUD, map, menus and the \u2699\ufe0f panel, input, the tour, sound, loading",
-   "chars": 127661,
-   "share": 15.0,
-   "count": 69,
+   "chars": 134085,
+   "share": 14.9,
+   "count": 73,
    "top": [
     [
      "drawMode",
-     15568
+     19735
     ],
     [
      "hud",
      10767
     ],
     [
-     "typing",
-     8823
+     "keysInstall",
+     8784
     ],
     [
      "minimap",
@@ -42,12 +42,12 @@
      3795
     ],
     [
-     "rideNear",
-     3433
+     "tourOn",
+     3598
     ],
     [
-     "tourOn",
-     3205
+     "rideNear",
+     3433
     ],
     [
      "touchBuild",
@@ -70,10 +70,22 @@
   {
    "key": "twins",
    "what": "the rules\u2019 JavaScript twins (the \u26a1 choice, and the checks that hold them equal)",
-   "chars": 69404,
-   "share": 8.2,
-   "count": 39,
+   "chars": 125997,
+   "share": 14.0,
+   "count": 54,
    "top": [
+    [
+     "gnomeJS",
+     21040
+    ],
+    [
+     "gnomeProfileJS",
+     12716
+    ],
+    [
+     "jellyLayerJS",
+     8071
+    ],
     [
      "surfaceLayerJS",
      5256
@@ -81,6 +93,10 @@
     [
      "folkSame",
      4882
+    ],
+    [
+     "carpetLayerJS",
+     4349
     ],
     [
      "worksLayerJS",
@@ -113,30 +129,14 @@
     [
      "skyLayerJS",
      2490
-    ],
-    [
-     "tunnelsLayerJS",
-     2041
-    ],
-    [
-     "jellyJS",
-     1960
-    ],
-    [
-     "flyJS",
-     1884
-    ],
-    [
-     "darkLayerJS",
-     1867
     ]
    ]
   },
   {
    "key": "checks",
    "what": "saving, restoring, bug reports, the test bot and timing",
-   "chars": 69281,
-   "share": 8.2,
+   "chars": 69303,
+   "share": 7.7,
    "count": 39,
    "top": [
     [
@@ -149,7 +149,7 @@
     ],
     [
      "restore",
-     7247
+     7269
     ],
     [
      "botStep",
@@ -198,76 +198,141 @@
    ]
   },
   {
-   "key": "ported",
-   "what": "drawing ported to Hazel: the JavaScript baseline kept as the other choice, and the glue",
-   "chars": 87070,
-   "share": 10.3,
-   "count": 84,
+   "key": "glue",
+   "what": "the page\u2019s side of calling Hazel: building each module, calling it, replaying its buffer, choosing the way",
+   "chars": 90603,
+   "share": 10.0,
+   "count": 104,
    "top": [
     [
      "replayCalls",
-     7402
-    ],
-    [
-     "drawRiverUnder",
-     4789
-    ],
-    [
-     "drawFlowers",
-     4176
+     11116
     ],
     [
      "drawPortsBuild",
-     4064
+     7327
     ],
     [
-     "drawTreeLadders",
-     3725
-    ],
-    [
-     "lotus",
-     3372
-    ],
-    [
-     "drawRainbows",
-     3201
-    ],
-    [
-     "drawRiverOver",
-     1747
-    ],
-    [
-     "taper",
-     1587
+     "skyBirdsLayer",
+     1396
     ],
     [
      "groundBuild",
      1389
     ],
     [
-     "drawCoins",
-     1383
-    ],
-    [
-     "skyPaintBuf",
-     1365
-    ],
-    [
      "plantsBuild",
      1308
     ],
     [
-     "darkImg",
-     1302
+     "cavesBuild",
+     1292
+    ],
+    [
+     "surfaceBuild",
+     1289
+    ],
+    [
+     "birdsBuild",
+     1285
+    ],
+    [
+     "skyBuild",
+     1268
+    ],
+    [
+     "flowersLayer",
+     1177
+    ],
+    [
+     "crittersBuild",
+     1162
+    ],
+    [
+     "tunnelsBuild",
+     1146
+    ],
+    [
+     "fixturesBuild",
+     1144
+    ],
+    [
+     "weatherBuild",
+     1139
+    ]
+   ]
+  },
+  {
+   "key": "ported",
+   "what": "drawing ported to Hazel: the JavaScript baseline kept as the other choice, and the glue",
+   "chars": 107404,
+   "share": 11.9,
+   "count": 44,
+   "top": [
+    [
+     "drawVillager",
+     10190
+    ],
+    [
+     "drawRabbit",
+     8734
+    ],
+    [
+     "birdBody",
+     7438
+    ],
+    [
+     "drawBug",
+     5019
+    ],
+    [
+     "drawRiverUnder",
+     4789
+    ],
+    [
+     "squirrelBody",
+     4204
+    ],
+    [
+     "drawFlowers",
+     4176
+    ],
+    [
+     "drawVillagerProfile",
+     4017
+    ],
+    [
+     "drawBird",
+     3848
+    ],
+    [
+     "drawFrog",
+     3837
+    ],
+    [
+     "drawBusy",
+     3837
+    ],
+    [
+     "drawTreeLadders",
+     3725
+    ],
+    [
+     "drawBeaver",
+     3431
+    ],
+    [
+     "lotus",
+     3372
     ]
    ]
   },
   {
    "key": "drawing",
    "what": "drawing still in JavaScript: creatures, kept pictures (trees, houses, sprites), items, the frame",
-   "chars": 328702,
-   "share": 38.7,
-   "count": 104,
+   "chars": 201762,
+   "share": 22.3,
+   "count": 73,
    "top": [
     [
      "paintHouse",
@@ -275,35 +340,11 @@
     ],
     [
      "draw",
-     30437
-    ],
-    [
-     "gnome",
-     21038
-    ],
-    [
-     "gnomeProfile",
-     12714
+     30247
     ],
     [
      "drawThing",
      12099
-    ],
-    [
-     "drawVillager",
-     10190
-    ],
-    [
-     "drawRabbit",
-     8406
-    ],
-    [
-     "drawJelly",
-     8123
-    ],
-    [
-     "birdBody",
-     7438
     ],
     [
      "pineTree",
@@ -314,16 +355,40 @@
      5560
     ],
     [
-     "drawBug",
-     5019
-    ],
-    [
      "drawLimbs",
      4994
     ],
     [
-     "drawCarpet",
-     4600
+     "drawLodge",
+     4582
+    ],
+    [
+     "weepingWillow",
+     4456
+    ],
+    [
+     "greatSprite",
+     4266
+    ],
+    [
+     "lineCtx",
+     3957
+    ],
+    [
+     "rootChunk",
+     3754
+    ],
+    [
+     "tex",
+     3488
+    ],
+    [
+     "drawHouseFront",
+     3301
+    ],
+    [
+     "drawParty",
+     2982
     ]
    ]
   },
@@ -331,7 +396,7 @@
    "key": "making",
    "what": "making the world (once a world)",
    "chars": 58662,
-   "share": 6.9,
+   "share": 6.5,
    "count": 26,
    "top": [
     [
@@ -395,9 +460,9 @@
   {
    "key": "update",
    "what": "the game\u2019s update each step (the gnome, creatures, water, wind, digging): the JavaScript around the Hazel rules",
-   "chars": 65380,
-   "share": 7.7,
-   "count": 55,
+   "chars": 71191,
+   "share": 7.9,
+   "count": 62,
    "top": [
     [
      "hurt",
@@ -414,6 +479,10 @@
     [
      "travel",
      3053
+    ],
+    [
+     "cavesStep",
+     2763
     ],
     [
      "beaversStep",
@@ -436,6 +505,10 @@
      2414
     ],
     [
+     "gnomeStep",
+     2311
+    ],
+    [
      "stepFlight",
      2287
     ],
@@ -446,22 +519,14 @@
     [
      "fallenOf",
      1942
-    ],
-    [
-     "digSteps",
-     1806
-    ],
-    [
-     "pebblesStep",
-     1772
     ]
    ]
   },
   {
    "key": "other",
    "what": "everything else: small helpers, constants, the world\u2019s geometry",
-   "chars": 43131,
-   "share": 5.1,
+   "chars": 43746,
+   "share": 4.8,
    "count": 108,
    "top": [
     [
@@ -522,5 +587,7 @@
     ]
    ]
   }
- ]
+ ],
+ "counterpart": 25.9,
+ "game_left": 41.5
 }
