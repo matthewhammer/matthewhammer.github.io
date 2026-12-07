@@ -1,6 +1,6 @@
 {
  "title": "Livelits with Indexes: Database-Style Data beside the AST",
- "blurb": "Livelits own their edits, so they can keep database-style indexes beside the AST: sorted views, aggregates and spatial indexes maintained per action in O(log n), checked against the model’s hash, and offered to programs as queries, where a user’s sort rerun after a live edit costs a fraction of n.",
+ "blurb": "A livelit owns its edits, so it can keep state and indexes beside the AST and update them per action; the program reaches them by asking, at the granularity it chooses. Pinball, built: 58.9 fps with its state aside and compiled, each query a 2 to 7 ms compiled step.",
  "builds": {
   "none": "a design: nothing is built; the numbers quoted are ^report(85)'s, measured in Fumola (Adapton/fumola branch exp/990-balanced-split)"
  },

@@ -1,51 +1,47 @@
 [
 {
-"id": "55f50ef6-2566-423a-ba2a-0ffc078016fe",
-"t": "Matthew, 2026-12-07: “I’m thinking about a way to offer sequences in Hazel (and Hazel JIT) that work at large scale, support efficient random access of elements, and splits/merges, all in sublinear time."
+"id": "36ade807-69d5-4cc5-8f04-ac98e22201c0",
+"t": "Matthew, 2026-12-07: “a way to offer sequences in Hazel (and Hazel JIT) that work at large scale, support efficient random access of elements, and splits/merges, all in sublinear time”, and where Fumola got stuck (^ticket(990))."
 },
 {
-"id": "70c24d78-3333-4816-a0fd-0f204a8acbed",
-"t": "I’m also wondering where we got stuck in Fumola, and what those limitations (or temp challenges) mean for using level trees for Hazel.”"
+"id": "e040bf63-de04-49f1-87d0-16ab7c11b55c",
+"t": "Then sorting under edits (^ticket(992), ^ticket(996))."
 },
 {
-"id": "27be0918-46a6-46c1-8a3e-91824a9157b6",
-"t": "His questions, first answers, and the digging that would settle each (^ticket(990))."
+"id": "3530fedd-63b1-4310-a211-2ac811cd9f6b",
+"t": "The main idea."
 },
 {
-"id": "f938fdf9-9431-4547-8ec7-5d4773b5d347",
-"t": "Earlier work this builds on: Fumola’s collections/levelTree.fumola and its mergeSort naming study (fumola#92), and the Seq prototype of ^report(54) (^ticket(846))."
+"id": "7d8b4c99-cac7-4dde-bd6c-73e61fad54a0",
+"t": "A user’s sort in Hazel, run again after a live edit, is a different problem from maintaining a sorted structure."
 },
 {
-"id": "4f11af92-5d66-493b-8700-0169073a40ca",
-"t": "In short, on sorting (sections 0, 6¾ to 8): re-sorting through the DCG and maintaining a sorted structure are different problems."
+"id": "11b672e5-4759-4de7-b3c8-ee0562420d03",
+"t": "A re-sort pays for its trace changing; sticky ancestors keep that change small."
 },
 {
-"id": "220b8f54-f7ab-467b-9266-1983478c814c",
-"t": "Every re-sort we have, lazy or eager, balanced or not, however named, changes a fraction of n nodes when the edit moves the top of its division, because its trace does; a treap maintained by insert and delete, its nodes named by their elements, deletes any element, the root included, with about 1.6 node writes at 1,000."
+"id": "36f517bd-92b4-484b-a622-3a16aef5f483",
+"t": "Re-sorts."
 },
 {
-"id": "2b7e9d68-6c1f-404f-8896-442ef40f5f0c",
-"t": "A deterministic O(log n) worst case needs a shape that depends on history, which only a maintained structure may have."
+"id": "bc6e0020-94a0-4dd1-8adb-90ffe0a5a6e8",
+"t": "Every one we tried changes a fraction of n nodes when an edit moves the top of its division (sections 6¾, 8)."
 },
 {
-"id": "ef84e171-4b36-4c43-854a-6f02b43c1f3f",
-"t": "Matthew’s sticky ancestors put a little history into the input itself, high gaps that stay when their element goes, and with them the root’s removal falls to 24 to 159 changed nodes at 1,000 across the seven sorts, inside the DCG (section 9)."
+"id": "754279d3-9bc5-4168-8bc9-acb824281a64",
+"t": "Sticky ancestors, high gaps that stay when their element goes, cut the root’s removal to 24 changed nodes at 1,000, and the worst repair stops growing with n (sections 9, 10)."
 },
 {
-"id": "71fe5900-86a1-4b8b-a7c8-32d8ac49e397",
-"t": "For livelits, which own their edits, ^report(86) takes up the other route: indexes beside the AST."
+"id": "542807aa-2204-4f9a-811c-f0043ccfe4ad",
+"t": "Maintained structures pay only for their update, a treap about 1.6 writes a delete, but need the edit itself: a livelit can, a user’s sort cannot (section 8, ^report(86))."
 },
 {
-"id": "ddb5a5a0-4083-448e-8be0-b01c535cea82",
-"t": "In short, on sequences: level trees fit Hazel’s sequences if we keep what made them work in Fumola, a shape fixed by the contents, and change three things: arrays at the leaves below a level threshold, levels hashed from the elements themselves with a little context, and, for mergeSort, a split at the highest gap in the middle third rather than at the tree’s root or the middle index."
+"id": "ef705287-6d69-48d8-a489-e2a318b4be89",
+"t": "Chunks cut by the elements’ symbols make the graph coarse without making it unstable: 100,000 elements sort into 3,427 nodes at K = 9, and a removal costs about 40 evaluations, as at 10,000 (section 10½)."
 },
 {
-"id": "6157f70a-5fc8-476b-935f-54628e6e63d6",
-"t": "Fumola got stuck on two things that are one thing: a level tree’s root split is as uneven as the draw makes it, and its lazy mergeSort follows the tree, so the merges near the root are both the largest and the most disturbed by an edit there."
-},
-{
-"id": "d574999c-e100-4542-90e1-021446db3db6",
-"t": "The balanced split Matthew proposes fixes the first by construction; whether it fixes the second depends on how the split chooses its cut, and a cut chosen by index would make things worse."
+"id": "7e70c4d7-ffe9-4df8-a5a8-927dba978c81",
+"t": "For Hazel’s sequences: level trees, with arrays at the leaves, levels hashed from the elements, and mergeSort split at the highest gap in the middle third (sections 1 to 7)."
 },
 {
 "id": "9a67d850-e0c6-4216-bed1-e6ae23bade17",
@@ -146,6 +142,14 @@
 {
 "id": "2beaea93-7548-4f17-b192-3785250715b9",
 "t": "Repairs, measured: every removal, inside a scratch: the repair’s own work, at every position, with and without sticky ancestors."
+},
+{
+"id": "d242bb6b-42a6-4abe-95ef-cc69bb3694f7",
+"t": "10½."
+},
+{
+"id": "d8a9e402-9564-437d-aee8-955a0790092b",
+"t": "Granularity control: chunks: at the leaves, then the input and the streams in chunks, at 10,000 and 100,000 elements, and the two papers this follows."
 },
 {
 "id": "b3087115-a597-4779-bd3e-337332f9b475",
@@ -3354,6 +3358,1530 @@
 {
 "id": "9116f628-bc21-4d4a-bd93-fdd407530e91",
 "t": "Results in 085/data/repair-992.txt."
+},
+{
+"id": "53777de3-b4f9-4c54-ade1-532164636e16",
+"t": "Cut by the elements’ symbols, chunks make the graph’s size a matter of the number of chunks, not of elements, and keep a removal’s repair to a few dozen evaluations."
+},
+{
+"id": "4ed68c7f-8ee4-492e-bda7-c198ea6288cb",
+"t": "With the input and the sorted stream both in chunks, 100,000 elements at K = 9 sort into a graph of 3,427 nodes, about 14 a chunk, and a removal costs 40 evaluations on average and 52 at most, at 10,000 elements and 100,000 alike."
+},
+{
+"id": "97d8cf21-5696-4ab7-a21f-594c78e49194",
+"t": "The price is in the work each evaluation does: a chunk’s worth of merging, so a removal re-merges 22,963 elements at K = 9, more than one chunk per level of the tree, an open question."
+},
+{
+"id": "93d1e7cc-ec96-4926-ac36-53a1931b5683",
+"t": "Matthew named the problem: “the challenge for this approach is getting coarse grained DCGs to be stable for small changes (let’s call it granularity control …)”, and “the chunks represent decisions about coarse vs fine-grained DCGs”."
+},
+{
+"id": "1dd479df-7114-412f-9fb2-e429aa5056eb",
+"t": "First chunks at the leaves only (Figure 9, Table 10), then the input and the merges’ streams in chunks too (Figure 10, Table 11)."
+},
+{
+"id": "636bc056-034a-4b6b-8ad2-49caa1fa0169",
+"t": "What a chunk is.reduceChunked_ walks the level tree as reduce_ does, but a subtree whose highest gap is below level K (the level’s first geometric sample, as sticky ancestors count it) is not walked: its elements are collected and sorted by arraySort, and become a lazy list."
+},
+{
+"id": "db34bc5c-36b7-41fd-8089-aee0436bc825",
+"t": "The chunk is named by its highest gap, so removing any other element of it keeps the name."
+},
+{
+"id": "7f308d7a-3e23-44f5-8e7f-a867147f7d41",
+"t": "Above level K, the merges are the inductive or cartesian ones of the earlier sections, unchanged (chunkedMergeSort_, Fumola exp/990-balanced-split)."
+},
+{
+"id": "6c961e2f-ee3c-46c6-8450-92b96fbcb01f",
+"t": "Prior work: blocks chosen by type."
+},
+{
+"id": "f2e8eec0-58d1-46b5-a775-fe8246b637aa",
+"t": "Chen, Dunfield and Acar (“Type-Directed Automatic Incrementalization”, PLDI 2012) set the granularity of an incremental program by where a type marks data changeable: a matrix of changeable elements, ((int $C) vector) vector, or of changeable rows, ((int) vector $C) vector; and a blocked matrix, each m × m block one modifiable."
+},
+{
+"id": "c012fcc2-0020-4cf1-955b-6a0e3c1bb5cf",
+"t": "Bigger blocks, less memory, slower updates: for a 1,000 × 1,000 product, a 1,200× speedup over a rerun with 20 × 20 blocks and 280× with 50 × 50, which still took about 300 MB."
+},
+{
+"id": "46ffbec3-7e80-409f-a70f-76d66116ddad",
+"t": "Their blocks are positional, as a matrix’s edits never shift positions; a sequence’s do."
+},
+{
+"id": "f17de21a-f347-4cac-8463-62eafb138372",
+"t": "Prior work: blocks chosen by identity."
+},
+{
+"id": "ba1f3e2f-5ce7-45d1-b38c-16a5bae9b957",
+"t": "Chen, Acar and Tangwongsan (“Functional Programming for Dynamic and Large Data with Self-Adjusting Computation”, ICFP 2014) chunk lists by probabilistic chunking: an item ends a block when the hash of its location or identifier is divisible by B, so an insertion changes only its own block (or splits it), and the boundaries depend neither on the values nor on positions."
+},
+{
+"id": "c5c5ba2f-b2fa-448d-8025-a7608af6bcc2",
+"t": "A symbol’s level reaching K is the same rule with B = 2K."
+},
+{
+"id": "ae13ea8b-3af1-4824-88fe-691b4cf4cfd5",
+"t": "Their merge sort over blocked lists, at 107 elements: 121 GB and 0.96 ms an update with B = 1, 10 GB and 3.0 ms with B = 100, 8 GB and 120 ms with B = 10,000; with fixed-size blocks, merge sort gained nothing noticeable."
+},
+{
+"id": "b534352f-b02e-4596-bae9-3845b80c5254",
+"t": "They do not say how a merge cuts its output into blocks."
+},
+{
+"id": "5818730f-1068-4272-88f0-4862394f9837",
+"t": "Why chunks at the leaves were not enough."
+},
+{
+"id": "8bdec136-cfb5-4ce9-9ed4-b384473b19e3",
+"t": "Above level K every element still passed through a merge cell at each level, a chunk’s sorted list was still one cell per element, and the input was one cell per element: about five nodes an element before the sort began."
+},
+{
+"id": "c96c223c-5f10-4209-bc93-c3f76b2b1fe9",
+"t": "Matthew: “it doesn’t make sense to measure graph nodes more until we do chunked lists/streams”."
+},
+{
+"id": "28eda377-4eeb-42fe-b6df-db9aa08f5246",
+"t": "So the second half chunks everything."
+},
+{
+"id": "9c2983a5-2449-44ca-9dfc-b37330a41717",
+"t": "Checked."
+},
+{
+"id": "b75181e9-d2f7-4a89-829c-4c5573413108",
+"t": "1,818 repairs, 0 with a wrong output."
+},
+{
+"id": "5b366b7e-b53a-4f62-9f33-4126518c22f8",
+"t": "Figure 9."
+},
+{
+"id": "14f99ec0-2784-4a7f-9827-67d838eb765b",
+"t": "Chunks at the leaves, 1,000 elements, one chart per sort, by chunk level K: the graph a run from scratch builds per element, and for one removal, repaired, the worst and the mean work, and the mean elements re-sorted (dashed)."
+},
+{
+"id": "93e303ef-e404-463d-9f1c-52e721518305",
+"t": "Sticky ancestors at level K + 3; past K = 5 there are none at this size."
+},
+{
+"id": "43a6ac34-bce0-4fd7-bd0b-bd2ba2110412",
+"t": "Table 10."
+},
+{
+"id": "8e78331a-2da9-484a-831e-8d0df058844f",
+"t": "Chunks at the leaves, 1,000 elements: the graph from scratch, the work one removal costs, and the elements it re-sorts, by chunk level K (sticky level K + 3)."
+},
+{
+"id": "c17f5d98-fc36-403f-8725-af0ed50079fb",
+"t": "sort"
+},
+{
+"id": "5170aebc-1f0f-4aa5-8c81-02682794d7c0",
+"t": "chunk level K"
+},
+{
+"id": "6ffec96e-e2f3-40df-82fd-4c4656d344a3",
+"t": "sticky level"
+},
+{
+"id": "a90f44a2-6491-4912-8261-8eede1562b01",
+"t": "nodes, from scratch"
+},
+{
+"id": "2e2ad99a-2d21-4cff-b84a-1a7dc2a50c63",
+"t": "per element"
+},
+{
+"id": "42c27b3f-4840-481c-9782-3851a758bf0f",
+"t": "work, root"
+},
+{
+"id": "5436b922-ca56-4cfc-9b03-660734b38d11",
+"t": "work, mean"
+},
+{
+"id": "4e132e70-c032-4e3f-b244-c2f9d012af4b",
+"t": "median"
+},
+{
+"id": "d08efbbb-d9a8-4941-86c9-25afb0c1bcd1",
+"t": "worst"
+},
+{
+"id": "ea2e1c7c-aa2d-43e1-a245-4f37a41d72d2",
+"t": "best"
+},
+{
+"id": "d4f46955-a7a3-497b-ac67-627a5d86b8a3",
+"t": "elements re-sorted, mean"
+},
+{
+"id": "ad944d0a-2ad1-4505-9f26-79a7ed75a825",
+"t": "most"
+},
+{
+"id": "7fbc8708-e06a-40cf-bf23-f0a058b478b2",
+"t": "inductive"
+},
+{
+"id": "0e671e1a-be29-4b04-80c6-2a7436e3adf6",
+"t": "0"
+},
+{
+"id": "edafcaec-a91e-46ba-8fd9-7697dbaef924",
+"t": "3"
+},
+{
+"id": "8df588c9-e8bd-4862-87fa-0281aac99771",
+"t": "19,345"
+},
+{
+"id": "4eaa48a2-a6fc-4b42-a7e9-df629d1739ed",
+"t": "19.3"
+},
+{
+"id": "4e984665-99f7-4ee2-b5fc-54be92056fce",
+"t": "23"
+},
+{
+"id": "bd9c5730-385d-4bfc-8ddd-bbd382eb3f70",
+"t": "43"
+},
+{
+"id": "08b2b607-aeb1-4cc4-8598-4ccfec00048d",
+"t": "38"
+},
+{
+"id": "d437f902-f17f-476c-b2c3-15c2d7e167b8",
+"t": "109"
+},
+{
+"id": "d9ccb000-1a01-4271-91af-d790f218f428",
+"t": "20"
+},
+{
+"id": "a0d54ec8-0e46-44bc-a292-030b2eb3d6ee",
+"t": "1"
+},
+{
+"id": "35f673a2-a52d-4e6a-bcb3-a6aa1a9862e6",
+"t": "5"
+},
+{
+"id": "8565222b-d0d2-47c5-9299-bfd068b9d8a4",
+"t": "inductive"
+},
+{
+"id": "4faa5e2a-e39a-473e-b6f5-dc4eddc6513d",
+"t": "1"
+},
+{
+"id": "378e115c-9d57-4dc2-be2b-3cdd432e3c6c",
+"t": "4"
+},
+{
+"id": "c229591b-488b-449d-97f0-da0ba4da2a1a",
+"t": "17,463"
+},
+{
+"id": "14797fc9-5b2d-485d-ab84-85abd8472c53",
+"t": "17.5"
+},
+{
+"id": "aa17eb8f-728a-44c9-b4e0-ec0242e17623",
+"t": "20"
+},
+{
+"id": "0cf4c22d-6603-4a65-89e6-86b69bfd6cb5",
+"t": "48"
+},
+{
+"id": "1ee31ea9-604b-47c5-91e5-9b81cc84116c",
+"t": "38"
+},
+{
+"id": "20401f21-decb-42e4-ba6f-c4a822ca287a",
+"t": "240"
+},
+{
+"id": "e8d5465a-5ea9-48e4-ae47-76a6a41809ea",
+"t": "19"
+},
+{
+"id": "622daf17-84c8-422d-a92c-6ad290614332",
+"t": "4"
+},
+{
+"id": "8298e761-dec8-4159-8f92-e2e78673e7f2",
+"t": "13"
+},
+{
+"id": "d80fa5da-1744-4b03-9fb7-c0c4c9d876db",
+"t": "inductive"
+},
+{
+"id": "608c3b23-ad75-47ae-805c-2afb313632e4",
+"t": "2"
+},
+{
+"id": "8e667a7f-6f29-4c2d-a1bf-9501406ea103",
+"t": "5"
+},
+{
+"id": "b6aa6fd2-d6f5-4633-a755-8d291002e2ef",
+"t": "16,097"
+},
+{
+"id": "be54f3b2-fe0f-4f77-9941-8a0b5b9cd5ab",
+"t": "16.1"
+},
+{
+"id": "e7e84573-5926-4490-970a-cae51a13b953",
+"t": "24"
+},
+{
+"id": "a14e13a3-5a60-46b4-b0e8-1572d56cd7cc",
+"t": "53"
+},
+{
+"id": "bc89bfbd-aa2d-4a8c-9e75-c66b0be10f66",
+"t": "38"
+},
+{
+"id": "0b4512f7-03d6-499d-8ab1-88018d28d70c",
+"t": "465"
+},
+{
+"id": "a6c0b83c-b5e4-4962-81b3-041c772b628b",
+"t": "20"
+},
+{
+"id": "79170909-a7ab-4ce4-a878-a5165ee91347",
+"t": "9"
+},
+{
+"id": "71f0fc9c-637f-4dc4-9206-d69c6a625e57",
+"t": "27"
+},
+{
+"id": "b66abf20-d99d-43e6-b374-15d12e0fb37d",
+"t": "inductive"
+},
+{
+"id": "db6b6353-91f8-4145-94bb-4204acb2b648",
+"t": "3"
+},
+{
+"id": "ec34bda8-4e55-4ca5-bf2c-ebe7201f0ea8",
+"t": "6"
+},
+{
+"id": "899ab7a3-690a-4918-a521-8844891810d4",
+"t": "15,024"
+},
+{
+"id": "1e3e4d03-5ebf-4ad2-b511-0257600d46a0",
+"t": "15.0"
+},
+{
+"id": "6342b903-5c4b-41f8-988f-e76cc67e0e6b",
+"t": "21"
+},
+{
+"id": "4a1a9dbe-bb17-4a5f-9694-4a91264a3c25",
+"t": "53"
+},
+{
+"id": "08157767-6ad3-4961-a974-744162348ff5",
+"t": "40"
+},
+{
+"id": "4f7f9560-abcc-4499-994a-6c1d7d614405",
+"t": "438"
+},
+{
+"id": "31dfccf6-1e6e-4753-994d-e636ee4097c1",
+"t": "20"
+},
+{
+"id": "25b92ec5-398e-4224-8ebb-73794238e6be",
+"t": "14"
+},
+{
+"id": "ce02173f-3c04-4492-9d02-e6266e7d7fb4",
+"t": "58"
+},
+{
+"id": "c43fdeed-140f-4bb1-b6d8-b3425c60e825",
+"t": "inductive"
+},
+{
+"id": "fe19cbda-5856-434b-94c9-dfebe8bdee66",
+"t": "4"
+},
+{
+"id": "d8ec5d92-0b71-4f78-af5c-b203bd790264",
+"t": "7"
+},
+{
+"id": "a88ac9c9-da2e-44d1-91c7-eb70250629d6",
+"t": "13,447"
+},
+{
+"id": "0f49515e-da51-4845-a70d-5a11d5de2980",
+"t": "13.4"
+},
+{
+"id": "085dc81a-234c-45cb-aa8b-dcbe4aea1e0a",
+"t": "21"
+},
+{
+"id": "ef2cd95a-36f7-434e-9bc5-8b52d9d6979f",
+"t": "62"
+},
+{
+"id": "a1bdfd17-98cd-47ff-86db-cb7407ea135f",
+"t": "50"
+},
+{
+"id": "a5a25175-2d79-4d68-9ace-125691bf6004",
+"t": "344"
+},
+{
+"id": "c9b159ce-5059-4b41-bb8b-d2c68c4c7629",
+"t": "20"
+},
+{
+"id": "20078a43-e7bc-41e0-a23d-3605bab33540",
+"t": "31"
+},
+{
+"id": "90615feb-8f49-4644-a464-30ad8ef39d2f",
+"t": "109"
+},
+{
+"id": "1554e16b-a960-4f44-883a-60599a149c3d",
+"t": "inductive"
+},
+{
+"id": "9907d59a-6e26-4deb-9f20-e3df835d1525",
+"t": "5"
+},
+{
+"id": "a979356f-bb9d-4ecc-a785-8139f648ccdd",
+"t": "8"
+},
+{
+"id": "5b9c0de8-8c23-4b88-a8fe-cac8b1dd9b61",
+"t": "12,552"
+},
+{
+"id": "37eeb4a6-cc1a-4245-8443-712be200909c",
+"t": "12.6"
+},
+{
+"id": "4170f794-1418-4f52-bfbf-c015dd3a4cb4",
+"t": "21"
+},
+{
+"id": "da71ef6b-16fc-4b4f-baca-438aac3911cf",
+"t": "86"
+},
+{
+"id": "ed346124-e560-4323-9f48-a33b39daf5a5",
+"t": "67"
+},
+{
+"id": "b81aad59-ba2d-47eb-a4e3-b0543412e4ac",
+"t": "917"
+},
+{
+"id": "e66ca93e-b998-4d98-850c-51e492cfeed3",
+"t": "20"
+},
+{
+"id": "f46b4872-e34b-401c-a336-13b548ef73d7",
+"t": "51"
+},
+{
+"id": "6adbc6f0-2fd4-4d4d-905b-3e52d04edf4c",
+"t": "142"
+},
+{
+"id": "7776e11c-c70f-4b12-a31b-7b290239e5b4",
+"t": "inductive"
+},
+{
+"id": "3ba07468-54f9-4e6d-a14e-a3f0dbdc44ab",
+"t": "6"
+},
+{
+"id": "baad4868-4acb-4332-b532-11f8750ccfa4",
+"t": "9"
+},
+{
+"id": "c3cec001-040e-4c9d-a8b9-5e44dac7deb9",
+"t": "11,196"
+},
+{
+"id": "cb37bfef-cbbb-4fdf-8a8d-f32d6bbd4185",
+"t": "11.2"
+},
+{
+"id": "faeb36fd-555b-449d-bfc0-c4ec42d3fa65",
+"t": "1,609"
+},
+{
+"id": "55a71637-0e9d-4ddb-aa39-c0710b412d9a",
+"t": "146"
+},
+{
+"id": "f37768bd-2a27-48bb-93be-e09d5f33ca78",
+"t": "106"
+},
+{
+"id": "2b189054-a5d2-41a9-9117-080fc3a97669",
+"t": "1,609"
+},
+{
+"id": "cf5e277b-0f17-4fe0-98ba-d36971950bb7",
+"t": "35"
+},
+{
+"id": "17dc5d36-ca77-46ee-b2df-5a18dc066679",
+"t": "109"
+},
+{
+"id": "517e0ebe-004f-46e2-b7a5-18ff4ea961c3",
+"t": "999"
+},
+{
+"id": "8a42179b-b9f8-4126-ac88-74e528e182c6",
+"t": "inductive"
+},
+{
+"id": "85a4c9b6-6ddc-4807-b7e6-c468988dbfc4",
+"t": "8"
+},
+{
+"id": "c51cd838-882d-4e51-b4d4-7a660f5962d6",
+"t": "11"
+},
+{
+"id": "0559a34d-9670-461e-8ff1-542974fec2dc",
+"t": "7,422"
+},
+{
+"id": "ba7516cf-7325-4f50-8db9-ea01cee0c9ad",
+"t": "7.4"
+},
+{
+"id": "6068fb23-bca5-411f-bf39-4ee6e2c08bd7",
+"t": "1,654"
+},
+{
+"id": "a5dae6a8-2785-48e9-b841-77f80a5affde",
+"t": "525"
+},
+{
+"id": "1717d4d1-63e4-467f-af04-7c058bea6083",
+"t": "591"
+},
+{
+"id": "3a703a1b-2b95-4bcd-a279-e14607eca354",
+"t": "1,654"
+},
+{
+"id": "6f5a0f06-2d1f-4d58-b9da-1c1d9cee9374",
+"t": "41"
+},
+{
+"id": "82cba268-d680-4d90-9ac4-11d7c7adf088",
+"t": "506"
+},
+{
+"id": "46bfc816-e3b3-47de-b319-2b5d90c89a1b",
+"t": "999"
+},
+{
+"id": "41af6178-8caf-406c-b83c-a124eaba2db3",
+"t": "inductive"
+},
+{
+"id": "7b5062f5-00e2-4a2a-a667-d357c994bc2f",
+"t": "10"
+},
+{
+"id": "9577d217-2b33-4a81-8d52-86799b0dcf3b",
+"t": "13"
+},
+{
+"id": "ffb00e5b-0b93-4c62-b605-a16297ba743e",
+"t": "6,006"
+},
+{
+"id": "416a2c39-49c0-4bce-9a49-18562ca01639",
+"t": "6.0"
+},
+{
+"id": "fef0c53c-2298-4717-8ee3-03f6fab01cb6",
+"t": "1,037"
+},
+{
+"id": "c0cc350c-ba8e-4ed9-8c8f-6a9a548d9c55",
+"t": "1,010"
+},
+{
+"id": "bd783b72-6969-4940-85f7-16d0a49a91ce",
+"t": "1,009"
+},
+{
+"id": "c64eaf57-cc97-4869-93a3-0d4297dba7c7",
+"t": "1,037"
+},
+{
+"id": "20e28a99-63c4-446f-aa80-869609ab226c",
+"t": "1,004"
+},
+{
+"id": "609d76a3-3b88-4595-8073-491dab33cfcb",
+"t": "999"
+},
+{
+"id": "c23b7c60-5997-45bf-b401-4d63fafeb28a",
+"t": "999"
+},
+{
+"id": "3254c36d-6cd1-4540-b434-b697982ea0bf",
+"t": "cartesian"
+},
+{
+"id": "b83df580-6297-49c4-90b3-b6d7d56d0efb",
+"t": "0"
+},
+{
+"id": "d3867b64-dfd8-4346-b7e3-676017f9cafa",
+"t": "3"
+},
+{
+"id": "641fcdb3-6c9e-4dc1-ba92-39798303543f",
+"t": "19,346"
+},
+{
+"id": "b12a2b5b-c2c9-49df-bc4f-7c085d750cfd",
+"t": "19.3"
+},
+{
+"id": "327a0906-5965-4d51-8f73-449ec6858dcb",
+"t": "78"
+},
+{
+"id": "858a8898-bd16-4216-8ff8-c8259112220d",
+"t": "61"
+},
+{
+"id": "9186abd6-e757-4e74-99c0-f08305ded869",
+"t": "55"
+},
+{
+"id": "38d98819-0ab9-4a3c-9682-c55e66f7bc12",
+"t": "194"
+},
+{
+"id": "d66ec24b-82d0-4103-973a-e971a43c3d00",
+"t": "22"
+},
+{
+"id": "a9abfddf-7e48-4773-8047-59ab9f78ea1c",
+"t": "1"
+},
+{
+"id": "4fe99d33-dc2a-426a-9dcb-0cce46c121a2",
+"t": "5"
+},
+{
+"id": "7c2e8500-acf4-416e-bfe5-7b7423449bda",
+"t": "cartesian"
+},
+{
+"id": "a2599068-bb3f-4220-bc48-68b2b315976a",
+"t": "1"
+},
+{
+"id": "74bfca95-769b-4167-8432-6a9e93f456f7",
+"t": "4"
+},
+{
+"id": "16a29b05-03ef-4a18-a36c-2e43145440dd",
+"t": "17,464"
+},
+{
+"id": "86283ff2-e134-4ede-bb5a-f5dbd35e8aa7",
+"t": "17.5"
+},
+{
+"id": "836a96c3-75dc-45f0-ab83-87d9ac28b752",
+"t": "75"
+},
+{
+"id": "50b7c3bd-d6c4-4bfe-bcdb-6618f1b4dbca",
+"t": "65"
+},
+{
+"id": "cf1fe810-dc48-4683-a0b9-16a6d3142275",
+"t": "54"
+},
+{
+"id": "962400fa-c129-474a-a96c-da7a9c2cd26d",
+"t": "253"
+},
+{
+"id": "8a868937-6bdd-4c5a-9594-441b1b3f8e55",
+"t": "23"
+},
+{
+"id": "1b77c034-3147-4322-b738-0f1ff5644f43",
+"t": "4"
+},
+{
+"id": "81047d7a-c17f-46bc-85fa-fdd05ba05adc",
+"t": "13"
+},
+{
+"id": "f17c3467-1efe-4686-9849-4d5d3476ec70",
+"t": "cartesian"
+},
+{
+"id": "b5a77e69-fb33-40f7-af3a-6bf5a8816942",
+"t": "2"
+},
+{
+"id": "d7c86a31-349b-4818-a344-c923d36a3d8a",
+"t": "5"
+},
+{
+"id": "e83d20bd-3cda-4a8b-b14c-480350e3507e",
+"t": "16,098"
+},
+{
+"id": "7ea038da-056a-422b-bfc4-6abb0b9e94b6",
+"t": "16.1"
+},
+{
+"id": "50f57632-d23e-413b-9807-4dc2889295cc",
+"t": "79"
+},
+{
+"id": "00cf37b2-6225-448f-891d-a09819e54337",
+"t": "70"
+},
+{
+"id": "4cff47a6-6750-455f-99f3-6b6e237c7c31",
+"t": "56"
+},
+{
+"id": "7fd4323e-9628-4b24-ab25-5da854d22899",
+"t": "404"
+},
+{
+"id": "b49184c9-abd3-464b-aa1e-de05c78c6512",
+"t": "22"
+},
+{
+"id": "770ee6c3-6622-4985-b1eb-c29adaccd8ed",
+"t": "9"
+},
+{
+"id": "1c137cbc-38a7-4c53-b5db-130652c51a63",
+"t": "27"
+},
+{
+"id": "8d9added-358d-4bfb-a28c-a7f711bed294",
+"t": "cartesian"
+},
+{
+"id": "293d6630-8e05-41f6-a249-40ef3e63e4ee",
+"t": "3"
+},
+{
+"id": "bcfff410-3be2-4a95-9aab-ee8376d09b1f",
+"t": "6"
+},
+{
+"id": "c8276172-874d-4da5-bad4-11e81dc475f0",
+"t": "15,025"
+},
+{
+"id": "b4eb262d-7bcb-4632-aae0-50ba9e072132",
+"t": "15.0"
+},
+{
+"id": "9146383f-16b8-46a0-98fd-1aa71965efc9",
+"t": "76"
+},
+{
+"id": "274ec768-1a2f-4c50-8248-0bdd08314be1",
+"t": "68"
+},
+{
+"id": "2eb2e5c7-5128-4a31-9ce8-2e64000d8817",
+"t": "56"
+},
+{
+"id": "dafaef8a-d491-49cf-bf31-b48bec7a583f",
+"t": "371"
+},
+{
+"id": "cdf741d9-5f1c-4078-895f-44b2e08c38b1",
+"t": "22"
+},
+{
+"id": "800101c8-f180-493f-b475-0b1096660e72",
+"t": "15"
+},
+{
+"id": "556c4835-0d67-4e20-ac89-d86800591536",
+"t": "58"
+},
+{
+"id": "d6c6fced-85ab-4ca7-bb7e-66f3c7d05480",
+"t": "cartesian"
+},
+{
+"id": "5504b07a-b14c-48bb-b4c4-438b173d928f",
+"t": "4"
+},
+{
+"id": "a5046377-2d46-4f91-a452-5a774e159065",
+"t": "7"
+},
+{
+"id": "4fe3fa89-171f-4633-8a25-4844634605b3",
+"t": "13,448"
+},
+{
+"id": "da7b3a73-aeb0-4f93-92bb-de2adda058b5",
+"t": "13.4"
+},
+{
+"id": "e0827ef5-4c04-4976-89ec-43f098ca2a90",
+"t": "76"
+},
+{
+"id": "c9b1ebd2-3aa2-46f5-91cb-4b8c51c1a4b3",
+"t": "75"
+},
+{
+"id": "88ff0487-c48c-4175-839c-b2fcac134289",
+"t": "66"
+},
+{
+"id": "c0605205-9a99-4324-b00f-696cefd94d9e",
+"t": "318"
+},
+{
+"id": "40cd4388-caa6-4d16-9332-b3a13f03dbac",
+"t": "22"
+},
+{
+"id": "541fc652-c55c-46de-957e-71e627806fa6",
+"t": "32"
+},
+{
+"id": "1dcd88fc-2a90-4268-9639-5d84f2ce43ed",
+"t": "109"
+},
+{
+"id": "82e45b21-71e6-4bf4-8c7e-65d596dbf0b8",
+"t": "cartesian"
+},
+{
+"id": "35de4f95-02fe-4ec9-a9ce-c5647ed8b3da",
+"t": "5"
+},
+{
+"id": "22907274-59ab-450e-8de2-c96836f7da2b",
+"t": "8"
+},
+{
+"id": "17bb56de-da95-4b0e-acfb-52660fe92b8e",
+"t": "12,553"
+},
+{
+"id": "bb3385e5-36a7-4742-8b54-0f6b6621e354",
+"t": "12.6"
+},
+{
+"id": "2a4098ef-d6cf-40fc-ab75-fd7634b44306",
+"t": "76"
+},
+{
+"id": "dd679292-42ff-46c0-9980-8879854b0270",
+"t": "90"
+},
+{
+"id": "518a9c97-e43b-4e90-92cf-19348252ec0b",
+"t": "78"
+},
+{
+"id": "2974ba66-7d8d-4084-95fa-798f0a393be4",
+"t": "329"
+},
+{
+"id": "9e59813f-560b-4d3d-8cea-7d7789732b5e",
+"t": "22"
+},
+{
+"id": "d5e16d69-f6b9-4255-a57e-4e294a8b069f",
+"t": "51"
+},
+{
+"id": "9072ab76-dbdc-4aa6-84fc-17b728babe42",
+"t": "142"
+},
+{
+"id": "72dc3654-1909-4cd5-a768-225a6c2d8df1",
+"t": "cartesian"
+},
+{
+"id": "5607d14b-ace6-4686-8270-1a6ca1922722",
+"t": "6"
+},
+{
+"id": "05d06d4d-a6c8-4efc-95bc-167f78002c78",
+"t": "9"
+},
+{
+"id": "0ae0db75-afd4-404d-8e10-db2919671b75",
+"t": "11,197"
+},
+{
+"id": "99cc53a3-6c52-4975-ad06-58ff590ea2c8",
+"t": "11.2"
+},
+{
+"id": "eb7fd2b8-1ea5-45f0-afdd-42e45425c26f",
+"t": "1,804"
+},
+{
+"id": "f4612700-fb1b-45c9-a05f-458abe37c7de",
+"t": "148"
+},
+{
+"id": "bf9a50bf-8197-4ccc-bbd9-ae223f780924",
+"t": "113"
+},
+{
+"id": "88c719eb-3a82-458b-acc6-772c6f1fa508",
+"t": "1,804"
+},
+{
+"id": "fa5da70e-f074-410b-8692-de6e2aa0a7dd",
+"t": "41"
+},
+{
+"id": "eccf1b81-cebe-461b-88a9-54464db98323",
+"t": "109"
+},
+{
+"id": "133a1666-64a6-460a-a996-86c88743a9bc",
+"t": "999"
+},
+{
+"id": "adb83569-31b4-4a2e-8458-b2831ad5ed76",
+"t": "cartesian"
+},
+{
+"id": "efc7987e-b620-4769-84a8-489ede451010",
+"t": "8"
+},
+{
+"id": "bf5e6fbf-f24d-47ea-a4fd-879e9e759b70",
+"t": "11"
+},
+{
+"id": "40b045dd-ab71-4235-9a85-6a37ac8a50df",
+"t": "7,423"
+},
+{
+"id": "f7873d3b-2467-4cb9-b77c-9b559f45d8bd",
+"t": "7.4"
+},
+{
+"id": "2a886ca4-8530-4744-a807-e4bcf815c547",
+"t": "1,651"
+},
+{
+"id": "ad386dcf-9773-4d80-9075-c9a728afe297",
+"t": "526"
+},
+{
+"id": "3b925086-3b5a-4a82-a737-e63dbbb9cf35",
+"t": "591"
+},
+{
+"id": "c40213b1-11c1-4229-8796-a8aa5da85cb7",
+"t": "1,651"
+},
+{
+"id": "0e760bfa-e4dd-45b4-be34-a27a2ff20232",
+"t": "41"
+},
+{
+"id": "d8a634e8-503c-4946-97c0-de15da03f227",
+"t": "506"
+},
+{
+"id": "34f9d84e-a225-4c90-aa9a-86112951c75c",
+"t": "999"
+},
+{
+"id": "6807c3f1-484a-481e-a2b4-c81282dc9203",
+"t": "cartesian"
+},
+{
+"id": "e96e2c33-af94-4893-b102-b1d23557918f",
+"t": "10"
+},
+{
+"id": "9fc1236c-c011-4a8b-aed7-ee74b1bb808d",
+"t": "13"
+},
+{
+"id": "2e2acb60-9310-4d95-82e1-f08d2d5170b0",
+"t": "6,007"
+},
+{
+"id": "b986c17f-5672-4365-94cf-96472c274e0f",
+"t": "6.0"
+},
+{
+"id": "15e466a5-e531-4b45-a09b-bf2914de492e",
+"t": "1,037"
+},
+{
+"id": "4870d506-3921-4e28-9e09-b0332a4a5b6b",
+"t": "1,010"
+},
+{
+"id": "27f5fd8c-74cf-4fe5-b0ee-bbdded63949c",
+"t": "1,009"
+},
+{
+"id": "f1e693b9-a47c-4163-a9da-dbd5c916c301",
+"t": "1,037"
+},
+{
+"id": "6456776d-8b4a-457b-9d27-5b256a1eb712",
+"t": "1,004"
+},
+{
+"id": "a837dd9f-3c29-4f58-a2fd-ee3fb941f3b1",
+"t": "999"
+},
+{
+"id": "dc9e4315-c160-4b6f-a1db-dffe48faa751",
+"t": "999"
+},
+{
+"id": "c302d281-aa02-4629-b6c6-1d610b4231bc",
+"t": "Fumola branch exp/990-balanced-split, CHUNK=K STICKY=K+3 tools/repair-sweep.py chunked-inductive|chunked-cartesian 1000 100: the root and 100 positions drawn at random (a fixed seed), each removal repaired inside A.scratch as in section 10; work is fresh evaluations plus re-evaluations; elements re-sorted is the count of elements chunks sorted during the repair."
+},
+{
+"id": "d02b675a-6ce8-49ef-981d-bc163190b3d8",
+"t": "Results in 085/data/chunk-996.txt."
+},
+{
+"id": "72f565f6-e790-4eee-8284-ad63b9a237a0",
+"t": "Everything in chunks: the input a list of chunks, the tree built over them, and each merge’s output a stream whose cells each hold a sorted run."
+},
+{
+"id": "4c9f8638-83ec-4933-8af4-fd50f27cb682",
+"t": "At 10,000 and 100,000 elements the graph is about 15 nodes a chunk, and a removal’s repair stays between 40 and 53 evaluations on average, flat across sizes."
+},
+{
+"id": "d9c5b0bd-c4ce-4cf6-aa26-417cb3854539",
+"t": "The streams."
+},
+{
+"id": "93da6deb-bbe5-485f-8391-8d8fa0e80eed",
+"t": "A cell of a sorted stream holds an array of (element, symbol) and one continuation."
+},
+{
+"id": "382df3b6-aec5-4aa9-af7a-789a954e6aa6",
+"t": "A merge takes two such streams and gives a chunk at a time, cutting its output before any element whose symbol starts a chunk at level K: the input’s rule, so a cut is where it is whatever else the merge holds (chunkMerge)."
+},
+{
+"id": "03d5ceac-ef80-4ec1-b37e-a8d799fd68d2",
+"t": "The input is cut the same way (chunkInput), a level tree is built over its chunks, and a removal edits one chunk (chunkRemove); a sticky element’s placeholder is a chunk of its own, with no elements."
+},
+{
+"id": "c395e0e8-5efd-4f14-9d3f-2e1433e766f3",
+"t": "Representative sizes only."
+},
+{
+"id": "974b5421-fa55-4987-83d3-ee2116404df7",
+"t": "Each size and K gives hundreds of chunks, a real tree for the graph to reuse, as Matthew asked (“for each param set we choose, there should be a real tree that’s tree shaped”); a million elements would take about 10 GB in Fumola, more than the laptop has."
+},
+{
+"id": "4c6ec59a-22c7-47dc-8077-c6345987b0d5",
+"t": "The last row of Table 11 is the degenerate case, seven chunks, kept apart: there 16 of its 60 repairs gave a wrong output, a bug in the chunk code not yet found; every representative repair, 792 of them, was right."
+},
+{
+"id": "04d93b28-0d07-4cce-a204-ef0a474365a2",
+"t": "Naming no longer matters."
+},
+{
+"id": "0bc41c73-5b87-4e14-9281-b14e2e95d465",
+"t": "The inductive and cartesian namings give the same counts to within 1%: each merge step is named inside its tree node’s space, and at a chunk’s granularity the cuts, not the names, decide what is reused."
+},
+{
+"id": "cb04fc63-c809-4419-ba79-550ba8496fc9",
+"t": "The open question: re-merging."
+},
+{
+"id": "08852c07-37b7-4bbb-8e71-aea377d7b870",
+"t": "A removal re-merges a few chunks at each level of the tree, not one: 8,923 elements at 100,000 and K = 7, where one chunk of about 110 at each of about ten levels would be about 1,100."
+},
+{
+"id": "09531ba7-7215-47be-83cc-cf72924f74ba",
+"t": "A merge’s continuation holds the input cell it is reading; after the edited chunk passes, the states should be equal again and the old continuations reused, and the counts say that takes a few chunks."
+},
+{
+"id": "c2b6d7f1-3d6a-4dde-8bc6-589022ab6308",
+"t": "Why is the next thing to find."
+},
+{
+"id": "e84e7a2a-b7cc-4b8c-9e5e-6d214b6e7c24",
+"t": "Against probabilistic chunking."
+},
+{
+"id": "c9f9e099-d75a-4257-9f9a-c801347eeed2",
+"t": "Chen, Acar and Tangwongsan’s merge sort over blocked lists, at 107 elements, used 121 GB at B = 1 and 8 GB at B = 10,000, its update 0.96 ms to 120 ms."
+},
+{
+"id": "68560e24-21fd-4823-8c9c-7ac96ac8a245",
+"t": "Here the graph falls the same way, by the chunk size, and the repair, counted in evaluations, does not grow; each evaluation does a chunk’s work, as their update time grows with B."
+},
+{
+"id": "69afb0eb-c1e5-40ef-94ab-bb59fcc3a738",
+"t": "Fumola’s counters cost."
+},
+{
+"id": "e782ee79-b181-4eee-af91-aac6beaf93ee",
+"t": "Counting merged elements one at a time made a 2,000-element sort take 63 s; each count is a write the graph records."
+},
+{
+"id": "c45a16ff-3983-4802-94aa-41ba2e1e8e5c",
+"t": "Counted once a chunk, 2.8 s."
+},
+{
+"id": "e154ae9f-1673-4915-816c-5f9ed499d353",
+"t": "Figure 10."
+},
+{
+"id": "6bec5ace-06bd-40e3-a19b-ae42ad414db4",
+"t": "Chunked input and chunk streams, at 10,000 and 100,000 elements, by chunk level K: the graph a run from scratch builds, and for one removal, repaired, the worst and the mean work and the mean elements re-sorted or re-merged (dashed)."
+},
+{
+"id": "6c1ccf39-20f1-467e-906c-e82577b3bcfe",
+"t": "Sticky ancestors at level K + 3; inductive naming (cartesian the same)."
+},
+{
+"id": "a4cccb81-4174-4efd-8349-6f3fbab01d88",
+"t": "Table 11."
+},
+{
+"id": "5d2d4cbe-96c8-44aa-88cb-5b39545bb852",
+"t": "Chunked input and chunk streams, at 10,000 and 100,000 elements: the graph from scratch, and for one removal the work and the elements it re-sorts or re-merges (sticky level K + 3; inductive naming, cartesian the same; the last row a degenerate edge case)."
+},
+{
+"id": "9a7a6361-23db-4257-b77f-897aa0735679",
+"t": "elements"
+},
+{
+"id": "20d47581-cf01-4cad-ac82-2df50df7d0f4",
+"t": "chunk level K"
+},
+{
+"id": "d8e3de91-fa34-4568-be4d-d3a805627ace",
+"t": "chunks"
+},
+{
+"id": "ed4d9c37-7d59-4d7b-abda-63f7eff056ab",
+"t": "graph nodes"
+},
+{
+"id": "a22b6787-e6ea-4123-ac52-e59fa03d4abb",
+"t": "nodes a chunk"
+},
+{
+"id": "448df4d8-999d-491b-97fa-7e1cc2514b1d",
+"t": "work, root"
+},
+{
+"id": "efe78388-3fd5-4f8b-90c9-be12f31e468d",
+"t": "work, mean"
+},
+{
+"id": "65e60d77-c3fb-49b7-b3a0-c01b2b113fc6",
+"t": "worst"
+},
+{
+"id": "78097e78-910f-495d-9be3-88e35cbd211e",
+"t": "elements touched, mean"
+},
+{
+"id": "1ff2318f-bfdc-426d-b603-6fdbc80328b5",
+"t": "most"
+},
+{
+"id": "253afa1e-b185-48e8-b426-0cb043e84935",
+"t": "removals"
+},
+{
+"id": "429ef87d-a8e2-4de2-bc70-1e14bf2aba64",
+"t": "10,000"
+},
+{
+"id": "5839d7ed-abdb-4443-a83b-ce13a09e3051",
+"t": "4"
+},
+{
+"id": "a1dc65e7-7b36-41a9-8355-e4b98928b30c",
+"t": "692"
+},
+{
+"id": "df567a51-de4b-4746-a078-26be6f88498b",
+"t": "11,519"
+},
+{
+"id": "ce40620e-94df-4925-a7bd-701c78a58e24",
+"t": "16.6"
+},
+{
+"id": "c6225f0e-e8c8-45e3-9540-8eb247df5d05",
+"t": "57"
+},
+{
+"id": "e65b6c61-5c24-45c7-be10-be804584f557",
+"t": "53"
+},
+{
+"id": "822cca45-b28f-49a9-ad6d-f1dffdeb9e58",
+"t": "76"
+},
+{
+"id": "47075781-02d8-44d9-a1f0-f12f7a1f333a",
+"t": "946"
+},
+{
+"id": "e688eecc-a995-491a-ab89-81df2eeaefa9",
+"t": "1,827"
+},
+{
+"id": "5b746310-ac36-41d7-bc13-b198da0c4b7b",
+"t": "100"
+},
+{
+"id": "773cf828-23ac-4d5e-8ab4-35d0a67c061e",
+"t": "cartesian the same"
+},
+{
+"id": "19d2d634-fa65-4564-9f59-a95215fbbbaf",
+"t": "10,000"
+},
+{
+"id": "a1f75dc4-9c43-4ba3-bbc5-f95b5b0f75cd",
+"t": "5"
+},
+{
+"id": "97dd7e6b-e2da-4432-9e7f-84c7532aa547",
+"t": "343"
+},
+{
+"id": "a76c547f-0672-45a5-a1ed-e2a7fa938f7f",
+"t": "5,358"
+},
+{
+"id": "cd09fef5-6447-458b-b805-c1aad06a2d9b",
+"t": "15.6"
+},
+{
+"id": "64eb9558-4565-4fe2-b123-47df267e15e0",
+"t": "42"
+},
+{
+"id": "12394d31-427e-4c9c-a90f-f29b86131e46",
+"t": "46"
+},
+{
+"id": "0e8335f6-b2c1-4955-aac4-5437f91c5fc7",
+"t": "87"
+},
+{
+"id": "ad84b6fc-7855-40d3-9670-4d93146fc54a",
+"t": "1,650"
+},
+{
+"id": "c958dadf-fc7a-4fc9-bd54-5ecc2a7eef3c",
+"t": "3,077"
+},
+{
+"id": "af87b2d8-2820-45e3-b8db-90eea7aab483",
+"t": "100"
+},
+{
+"id": "de01adde-0471-4361-8fdd-bc0a3b0c9e3f",
+"t": "cartesian the same"
+},
+{
+"id": "945d9def-070b-452d-b896-796ae8b4e2f7",
+"t": "10,000"
+},
+{
+"id": "e0fb0bd9-a613-4f37-aff3-bce106ebd085",
+"t": "6"
+},
+{
+"id": "05bb2fac-9f00-4c9f-81e7-ba329f7e8944",
+"t": "151"
+},
+{
+"id": "46071fd1-7581-4d75-b29a-a8bf499b9c5d",
+"t": "2,136"
+},
+{
+"id": "9b94b3be-4e18-4166-ab00-0007404df0bc",
+"t": "14.1"
+},
+{
+"id": "9c6a53ba-6f7a-4631-8971-7947ed1401d2",
+"t": "36"
+},
+{
+"id": "5e7f0154-ee3e-4ab6-8e33-125d13165ff5",
+"t": "38"
+},
+{
+"id": "80476237-b0ee-4dc6-92e6-f912499c32dd",
+"t": "49"
+},
+{
+"id": "1354fd4a-0eb1-4987-a519-86fdb961ad40",
+"t": "2,989"
+},
+{
+"id": "5b4aafc5-5906-4d33-94dd-ff3b4429d2dc",
+"t": "5,769"
+},
+{
+"id": "1f18ccc5-4d49-4aa5-99d3-090702b100b0",
+"t": "100"
+},
+{
+"id": "fb7562ca-2894-45b0-babb-6a3eba76a636",
+"t": "cartesian the same"
+},
+{
+"id": "35cf4cc3-c50a-4727-b5ac-f40039f83a69",
+"t": "100,000"
+},
+{
+"id": "faa49381-8ae1-4725-a841-01cc0499d03d",
+"t": "7"
+},
+{
+"id": "93b77a19-9ad5-42f6-bbfa-49d2fa8ca5c0",
+"t": "899"
+},
+{
+"id": "90d6824e-7f78-41be-a5cd-1f9aa12e4a59",
+"t": "14,548"
+},
+{
+"id": "bff71afa-4e8f-4222-8667-5ae13fbc9738",
+"t": "16.2"
+},
+{
+"id": "9c78a201-1e7c-4275-ae71-97f8a72d4ae1",
+"t": "143"
+},
+{
+"id": "aab70643-3d07-46e8-a9ae-470a0212423d",
+"t": "53"
+},
+{
+"id": "c0dcaf5c-26a2-45b0-b5bb-4205b6db3491",
+"t": "69"
+},
+{
+"id": "a16e4b71-cffa-4b28-80d0-279a2caad5c7",
+"t": "8,923"
+},
+{
+"id": "7a0b0776-9f0e-4e06-9f26-3c57c1a7d9e4",
+"t": "14,351"
+},
+{
+"id": "ca4c1ec5-3ca9-4291-9bed-1ddc38832d80",
+"t": "30"
+},
+{
+"id": "0f9eeae5-8714-453c-b0d7-0fe43c5d39c7",
+"t": "cartesian the same"
+},
+{
+"id": "13eabfc8-f581-4823-b4e7-f6281300b3b4",
+"t": "100,000"
+},
+{
+"id": "46f427a1-ecef-441b-9702-d2781d3bb4de",
+"t": "8"
+},
+{
+"id": "aea98bbe-1f36-4abb-9612-2d4195d05b11",
+"t": "449"
+},
+{
+"id": "6f179304-a127-4ce8-b424-0fe2dad0677b",
+"t": "6,846"
+},
+{
+"id": "db26cdd3-4d30-453c-b02f-8dc9736772e7",
+"t": "15.2"
+},
+{
+"id": "e6de7df5-a723-467a-aca8-d388f0dde00b",
+"t": "90"
+},
+{
+"id": "f266544d-44ef-43ef-ae84-6a8113bef83b",
+"t": "47"
+},
+{
+"id": "84e5deaf-eb4d-4445-a078-d4a7b59fa928",
+"t": "64"
+},
+{
+"id": "505c49d6-2000-43bd-95a8-8f0e77b12474",
+"t": "15,056"
+},
+{
+"id": "89077105-ab81-4e55-8cde-195728e9b0c9",
+"t": "26,958"
+},
+{
+"id": "bee121e5-d62a-4945-8c38-c90326f4d1c3",
+"t": "30"
+},
+{
+"id": "2422bccb-d615-4f0d-a519-d98419c1b7d8",
+"t": "cartesian the same"
+},
+{
+"id": "a0fc7856-5828-4e90-bceb-e91905507be6",
+"t": "100,000"
+},
+{
+"id": "fb6487cf-6b95-4225-874f-261190b51853",
+"t": "9"
+},
+{
+"id": "a4cd8a3f-8c9d-47aa-89a5-9be8190e1714",
+"t": "246"
+},
+{
+"id": "6be08faa-800f-46d3-87af-6b3665251e9a",
+"t": "3,427"
+},
+{
+"id": "e5fc3819-8322-4b65-a612-e21ae4dc149d",
+"t": "13.9"
+},
+{
+"id": "a3b3209a-0ef9-46ae-a1f3-26710e6a1ede",
+"t": "58"
+},
+{
+"id": "8f3cf273-6933-4f32-a716-c00892282551",
+"t": "40"
+},
+{
+"id": "17a021aa-043b-4875-974b-8890c5f318be",
+"t": "52"
+},
+{
+"id": "b3c1105b-d220-4e11-b313-6728ac20a11d",
+"t": "22,963"
+},
+{
+"id": "4aa9e6c0-76dc-4127-934c-0314a422ec75",
+"t": "37,800"
+},
+{
+"id": "6381eb3d-eed9-4de8-8898-d61d0c646fae",
+"t": "30"
+},
+{
+"id": "f0859c49-3e03-44c9-ae5d-2be9d92e2758",
+"t": "cartesian the same"
+},
+{
+"id": "76324324-cc11-425b-8300-cefd6830cc49",
+"t": "10,000"
+},
+{
+"id": "ffcee4d9-bba2-4483-85ed-88f8d4f88422",
+"t": "10"
+},
+{
+"id": "0217016a-cf31-484c-9514-73b1493d852b",
+"t": "7"
+},
+{
+"id": "126b1c9d-d737-44e4-a8f3-43fcab0a8012",
+"t": "66"
+},
+{
+"id": "32b8d3ff-c180-4f53-9c8c-7c7caa994f6c",
+"t": "9.4"
+},
+{
+"id": "4a466ece-f277-40a1-9f57-49bfa0388a85",
+"t": "15"
+},
+{
+"id": "c04ebec8-05c6-4e54-ad04-891edb71c4fb",
+"t": "9"
+},
+{
+"id": "0ad51f14-6088-4656-88fe-ea3076e3b7c0",
+"t": "15"
+},
+{
+"id": "fd8a06c3-719e-4d82-b145-0d1b45d7df03",
+"t": "13,138"
+},
+{
+"id": "a392a931-3f72-454a-81ab-10dcb8f3a65d",
+"t": "26,241"
+},
+{
+"id": "9cecfa10-4a67-4444-a0f0-cc44a1e44795",
+"t": "30 (8 wrong)"
+},
+{
+"id": "cdefd935-0932-49f5-ab38-06449af6e0fb",
+"t": "degenerate: seven chunks"
+},
+{
+"id": "eda9b703-44aa-439e-aa3a-d91e61ef7c7c",
+"t": "Fumola branch exp/990-balanced-split at 4da3caf, STICKY=K+3 tools/chunk-stream-sweep.py inductive|cartesian <size> K <count>: the root and 100 positions at 10,000, 30 at 100,000, drawn at random (a fixed seed), each removal repaired inside A.scratch and checked; work is fresh evaluations plus re-evaluations; elements touched are those chunks sorted plus those merges merged during the repair."
+},
+{
+"id": "ddf6ae35-5043-4fbf-bb46-6998a4da628b",
+"t": "Results in 085/data/stream-996.txt."
 },
 {
 "id": "e12742ca-1fe1-4183-b882-65807b6f4bea",

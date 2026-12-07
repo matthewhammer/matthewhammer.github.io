@@ -1,27 +1,67 @@
 [
 {
-"id": "f79a04fe-6ba0-44bd-8069-5c7650013d6e",
-"t": "Matthew, 2026-12-07, reading ^report(85): “In particular, your observation that re-sorting is what would happen if we run a user-level sort code in Hazel, after doing a live edit to its input … so all of these ideas are relevant, and the limitations of re-sorting via trace-edit vs re-sorting via specialized maintenance structure is relevant."
+"id": "9b62b053-6cc7-4df5-90c4-ffaf83535db7",
+"t": "Matthew, 2026-12-07, reading ^report(85): how livelits “could also take advantage of database-style aux data that isn’t in the AST, or the Hazel’s evaluation, per se” (^ticket(993)); then pinball, built that way (^ticket(994))."
 },
 {
-"id": "15b92ffc-4ce5-4f63-9085-6463b81fb47e",
-"t": "I want to talk about how livelits, for instance, could also take advantage of database-style aux data that isn’t in the AST, or the Hazel’s evaluation, per se.”"
+"id": "52708ce3-2bb6-4f3a-9f0b-ebe9a7b3d587",
+"t": "The main idea."
 },
 {
-"id": "c934f953-6da9-4d0e-b4df-14a5b46bfa70",
-"t": "Then: “Let’s create ^report(86) with this livelits focus, and interlink 85 and 86 in the places that make sense” (^ticket(993))."
+"id": "c2559bfa-5007-4783-8615-d9810a47d217",
+"t": "A livelit owns its edits, so it can keep its state and its indexes beside the AST and update them per action."
 },
 {
-"id": "88809382-c729-4952-b2ae-ff3ee4d5c61f",
-"t": "In short: a livelit can keep what a database keeps beside its tables, indexes and maintained aggregates, because it owns its edits: each action says what changed (“delete row 17”), which is the operation an index wants, where the evaluator sees only that the AST changed and runs the user’s code again."
+"id": "cae8d997-2c59-413a-901e-a51715c1ce92",
+"t": "The program reaches them by asking: a query, at the granularity it asks for, answered by a step of the compiled run, never by rewriting the text."
 },
 {
-"id": "b6ffdd5d-b930-4de1-94ed-eb31f7100d6f",
-"t": "Kept outside the AST and outside evaluation, checked against the model’s hash, and reached by programs as queries, such an index makes a livelit’s sorted view cost O(log n) per action: in Fumola, a maintained treap deletes any one of 1,000 elements with about 13.8 reads and 1.64 writes, where every re-sort we measured changes 2,171 to 4,743 nodes when the edit reaches the top of its division (^report(85), section 8)."
+"id": "c0575a30-b6d6-4b0c-a434-4b1aadd17ae1",
+"t": "Indexes, by design."
 },
 {
-"id": "376ad4a2-b360-42e7-a0a5-2275ba947604",
-"t": "Nothing here is built yet: it is a design, with the experiments that would test it."
+"id": "5c95860c-1b44-4e2c-ae6f-fe5aaa54b8d8",
+"t": "An action is an operation an index takes: a treap deletes any of 1,000 elements in about 1.64 writes, where a re-sort changes 2,171 to 4,743 nodes (sections 1 to 8, ^report(85))."
+},
+{
+"id": "7cfd1813-b066-4bce-a713-7ba4853ffcd9",
+"t": "Pinball, built."
+},
+{
+"id": "8bb1c2ea-47b2-4725-93e2-99ee99b5ef74",
+"t": "State aside and compiled: 58.9 fps, no frame over 21 ms; every tick committed to the text: 42.1 fps (section 9.5)."
+},
+{
+"id": "c0f4c1ab-edbe-4993-9cc8-8faafd2f6a54",
+"t": "Queries are cheap."
+},
+{
+"id": "da902ea9-2ab5-4fd7-b0e7-e6d2827508a0",
+"t": "A checkpoint as a compiled step costs 2 to 7 ms; as a text edit it cost 210 to 290 ms (section 9.2)."
+},
+{
+"id": "cd1c514b-4d74-47f9-a59b-9349d1f753ce",
+"t": "Compiled, both halves."
+},
+{
+"id": "8959094a-50a9-4ff0-9e3c-18f82822f5f8",
+"t": "An interpreted view or update drops the game to 1 to 3 fps (Table 1)."
+},
+{
+"id": "df173c36-973e-42b6-8a1a-9352f687dd9b",
+"t": "A bigger state presses harder."
+},
+{
+"id": "2d8edea9-c645-418b-9e49-3583706e4fc9",
+"t": "Gnome Dig aside: 55.7 fps; every tick committed to the text: 1.8 fps (section 9.6)."
+},
+{
+"id": "09bec391-d49e-4f48-9e7f-8f47ca859750",
+"t": "Still open."
+},
+{
+"id": "4b152ebc-9a7e-492b-bf76-786b5eabc533",
+"t": "A zone click recompiles the slide, about 1 s; comments with a quote across a line hang the statics (hazelgrove/hazel#3017) (section 9.4)."
 },
 {
 "id": "9c7a035b-3392-48f2-9c9a-06da0fc89292",
@@ -92,12 +132,28 @@
 "t": "9."
 },
 {
-"id": "7b685c3c-409c-4400-8a56-e2e877d7d420",
-"t": "What next: the experiments, in order."
+"id": "01a065cc-9fcc-45d5-a9ea-31b9996802f1",
+"t": "Pinball and Gnome Dig, built: livelits whose state lives aside, a dataset and a table that queries it, three costs fixed, and the comparisons."
 },
 {
 "id": "65391f0f-e507-4c8a-ada3-0ee6910accd0",
 "t": "10."
+},
+{
+"id": "7b685c3c-409c-4400-8a56-e2e877d7d420",
+"t": "What next: the experiments, in order."
+},
+{
+"id": "0b290be8-07c5-49be-a65e-e1d857d1c332",
+"t": "11."
+},
+{
+"id": "df7281d1-ff79-4a26-987e-de957ce82224",
+"t": "Conclusion: livelits as the place for state and indexes beside the program."
+},
+{
+"id": "65fa22ba-9901-43ec-be31-f09fa32e4049",
+"t": "12."
 },
 {
 "id": "a2e9f8c1-76db-4334-abfb-da934d37df32",
@@ -456,6 +512,910 @@
 "t": "Measured on the Fumola side in ^report(85): the re-sorts in sections 6¾ and 10, the maintained treap in section 8."
 },
 {
+"id": "04bdb102-395e-435c-886b-a8fefd04858d",
+"t": "The first livelit built on these lines is a game: pinball, from hazeljs-examples, as a user-defined livelit on PR #3010 (^ticket(994))."
+},
+{
+"id": "a375da64-3837-4f82-b550-0c66efe1398c",
+"t": "Its state can live in the program text or aside, in a store beside the AST under a key the text names."
+},
+{
+"id": "f793ca8b-a8b7-4a1a-9753-2e6a0bd96bf0",
+"t": "Aside and compiled, it plays at the frame clock’s ceiling, 58.9 fps with no frame over 21 ms, against 42.1 fps when every tick is committed to the text."
+},
+{
+"id": "3b6945e1-625d-41b2-ac9c-30f2450369bd",
+"t": "Its expansion is a query, the current game and every finished game, and a second livelit, a table with a time-zone switch, reads that dataset."
+},
+{
+"id": "b4f4055d-acb5-4c4b-9c00-84672f7b49b1",
+"t": "Measuring it found three costs, each now fixed, and showed that both halves must be compiled: either one interpreted drops the game to 1 to 3 fps."
+},
+{
+"id": "c78b5026-d536-4222-89cf-db99dd6280ef",
+"t": "Figure 3."
+},
+{
+"id": "e784b9eb-9d92-42ea-a8d4-d8b2229c33db",
+"t": "The slide Livelits / Pinball, State Aside in Matthew’s Firefox, build 1845c81, mid-game: a strike drawn beside the ball, the hold buttons under the table, and the page’s frame meter."
+},
+{
+"id": "6df9f1db-dfd6-4a1c-83de-5947b0418878",
+"t": "Its tall red bars, at regular intervals, are the checkpoints of that build, each written into the text (section 9.4); this build had not yet fixed them."
+},
+{
+"id": "00715d68-951a-4697-91bf-2749784007f5",
+"t": "The rules and the glue, both Hazel."
+},
+{
+"id": "92b1849b-f8cd-4c3f-9237-ed002d99d64e",
+"t": "The slide holds pinball’s rules from hazeljs-examples (ten boards as data, one 1/60 s step of the game) as members of a user-defined livelit ^pinball, and what the page’s JavaScript did around them, written in Hazel too: the table drawn as SVG, a tick each animation frame, the flipper and plunger keys."
+},
+{
+"id": "072b23b2-d6a8-41c3-a1f4-b4aa818ce5f0",
+"t": "A subs member (Model -> Sub.T, as model–view–update apps have) subscribes the livelit to animation frames, through a new Sub.animation_frame_clock that gives the wall-clock time (for the dataset’s dates), and to window resizes."
+},
+{
+"id": "a1b92918-7b64-4770-9b72-ff01aaffb635",
+"t": "A subscription ends when its use has been off the page for 3 s; two earlier rules stopped the ticks after one or two frames."
+},
+{
+"id": "4bf0c3e0-c504-4f8b-b0bc-3bdc05a6f160",
+"t": "Controls."
+},
+{
+"id": "4f91bd0f-979b-434f-9f53-eff3a6d8cb72",
+"t": "Hold buttons under the table (flip, launch, flip), and keys on the focused table: Left or Z, Right or /, Down held to pull the plunger."
+},
+{
+"id": "cb5a4d79-7b84-4b1e-a910-ab9787989848",
+"t": "Matthew: “pressing down doesn’t work well, because the page scrolls”."
+},
+{
+"id": "b6722f0e-6bdb-4cc7-8aa0-c49e5bd8cb00",
+"t": "A livelit’s key handler now stops the browser’s default for keys that scroll the page (arrows, space, page up and down, home, end), outside text fields, in the compiled and interpreted paths alike."
+},
+{
+"id": "85e2b7b3-e562-451d-956e-f4d8ed59b4fb",
+"t": "Drawn as played."
+},
+{
+"id": "4169cffe-282b-49df-adb8-23af7fcc10a7",
+"t": "The aside view is cached by a version, which a tick must bump, or the game showed only when something else redrew."
+},
+{
+"id": "0d7a6c76-eb94-46e4-b17b-ee3f5cdf9be5",
+"t": "Tunnels: the ball vanished along a link between two holes; the links and the ball along them are drawn now."
+},
+{
+"id": "d7cb5c43-5c97-4925-808c-e8e6f42a4a7c",
+"t": "Matthew asked for a visual effect for a collision, since Hazel has no sound yet: a strike, a fan of seven lines from the point of contact, fading over a third of a second (its opacity printed with string_of_float, cherry-picked into this branch’s hazel-jit)."
+},
+{
+"id": "4f092f31-a901-456f-849f-f834322fbec0",
+"t": "Fitting the window."
+},
+{
+"id": "2cedb31c-2f9d-4a13-84c9-d33b177eebba",
+"t": "The table is sized by CSS to the window’s height (400 to 1,000 px, aspect 3:5), in a block whose shape is the literal Block(80, 40): a shape computed from the model fell back to an inline one, a row high."
+},
+{
+"id": "78d927a4-8c1b-41e8-8a14-3c1805c00daf",
+"t": "Figure 4."
+},
+{
+"id": "c9e3b162-b05d-411b-bf5d-4b5915681599",
+"t": "Where a tick goes, and a checkpoint."
+},
+{
+"id": "f57060e8-4fd4-453c-9bbe-a26fb9a8a965",
+"t": "Committed to the text, every tick rewrites the use and the program is checked, run and drawn again."
+},
+{
+"id": "a0cc14fb-fe43-4cdb-bdad-2cd947e005b3",
+"t": "Aside, a tick updates the store and redraws its one use."
+},
+{
+"id": "60eb339b-3ed8-4eaf-a9db-a8d75e71e606",
+"t": "A checkpoint gives the store’s state to the slide’s compiled run, as a parameter, and every livelit’s view is answered again; the text is not touched."
+},
+{
+"id": "cb386008-1f7b-42b1-91e3-9818133888db",
+"t": "Two places for the state."
+},
+{
+"id": "8834c897-9807-4950-aad4-016df32aca64",
+"t": "In the AST, each tick commits the new model to the use’s text, as any livelit action does."
+},
+{
+"id": "d24d60b8-0f36-4707-ae63-5152bb723be9",
+"t": "Aside, the use’s text holds aside(key, snapshot), whose value is the snapshot: the store keeps the live model under the key, and a tick updates only the store and redraws the one use."
+},
+{
+"id": "e29c4469-118d-4498-87b6-6b911e0d2a29",
+"t": "A query sets how often the program sees the state."
+},
+{
+"id": "b69dce99-4dd3-46ad-8b08-63e326eebd6c",
+"t": "The expansion is Float -> (current = …, history = …), and its argument is the asker’s granularity in seconds: let q = score(2.) asks for a state no more than 2 seconds old."
+},
+{
+"id": "75f75efd-330f-4da7-91b8-7f640f3b9512",
+"t": "The editor finds the shortest period any use of the score asks for, and at that period makes a checkpoint."
+},
+{
+"id": "b44f7210-a20f-4b31-8ded-268f98ba7228",
+"t": "A checkpoint is a step of the compiled run.aside(key, literal) counts as a literal model to hazel-jit, so the aside use’s model is a parameter of the slide’s compiled run, and a checkpoint runs the slide once more with the store’s state given to it, in JavaScript as the store holds it: 2.1 to 3.4 ms on a local build, 3.6 to 6.5 ms on the deployed one."
+},
+{
+"id": "bc4ad149-8825-4381-8ed5-0ee85e0cad18",
+"t": "Only when that run cannot be used (compiled views off, a run that failed) is the snapshot written into the text."
+},
+{
+"id": "4205d8c2-40a0-4031-b692-43e1612b92cc",
+"t": "The dataset."
+},
+{
+"id": "31445923-3599-4219-956a-31d636fae6f7",
+"t": "The model keeps a log: each finished game’s start (wall-clock milliseconds, UTC), board, seconds played and score. q.history is that log, a plain list the rest of the program may sort or filter."
+},
+{
+"id": "bf3621ef-c429-4cbb-ae54-58762a545588",
+"t": "A second livelit reads it.^history takes the rows as a splice, (q.history), client code it reads with eval_splice: a use’s model is otherwise closed, so a parameter naming q was refused."
+},
+{
+"id": "808c445b-a7ec-499d-b6a7-00fb4238a2a0",
+"t": "Its own model is a zone, chosen by four buttons, one pressed at a time: Cambridge UK (Cyrus), Ann Arbor (the lab), Boulder (Matthew), California (Andrew)."
+},
+{
+"id": "1fb9119a-f68f-4efd-9498-ab2ddf62d023",
+"t": "The zone is view-level state: it changes how dates are printed, never the data, which stays UTC."
+},
+{
+"id": "80341b80-90ba-4ce6-afa7-5de4dd6c8fe6",
+"t": "Dates in Hazel."
+},
+{
+"id": "dcff9895-f8b6-490f-98d3-f2fd1820ee4a",
+"t": "The calendar is Howard Hinnant’s day-number arithmetic, in Int; summer time is computed from it (UK: the last Sundays of March and October at 01:00 UTC; US: the second Sunday of March to the first of November at 2:00 local)."
+},
+{
+"id": "6994c169-190d-4c30-8294-e76c1d721550",
+"t": "Checked against Python’s zone database at the minute before and after each 2026 change, in all four zones: 32 dates of 32 agree."
+},
+{
+"id": "60e2a308-05ee-4161-b056-3e361e7d2a98",
+"t": "Through the checkpoint."
+},
+{
+"id": "c6e2e3cb-4d38-49da-9baf-d47847cc487c",
+"t": "The compiled run answers both livelits’ views, so a checkpoint redraws the table from it (22 draws from the run in one check, none on the interpreter after the first run)."
+},
+{
+"id": "7c9393a7-1422-4a7a-b955-69d43e375e90",
+"t": "Checkpoints written as text: 210 to 290 ms every 2 s."
+},
+{
+"id": "8306c710-e497-4a4d-863c-118659ea6f18",
+"t": "Matthew: “those spikes seem like regular intervals, not just my flipper”."
+},
+{
+"id": "6675ef56-f395-4bea-ad89-3b5156d83edb",
+"t": "A press costs under 1 ms; the long frames were each checkpoint, which wrote aside(key, snapshot) into the text, so the 670-line slide was parsed, checked and run again."
+},
+{
+"id": "e5977a3d-060e-4a39-8cd5-df8f96a89b33",
+"t": "It cost far more than a committed tick in the AST slide (24 ms frames, Table 1), likely because aside(…) was not a literal model then, so the program was no longer “the same but for its models” and hazel-jit compiled the whole slide again."
+},
+{
+"id": "565f3313-df13-4757-9682-7e1c6d15d7a8",
+"t": "Now a step of the compiled run, 2 to 7 ms."
+},
+{
+"id": "0f15b23d-ba2a-454a-8db3-7b255e8c83ae",
+"t": "The shape, evaluated twice a second: 130 to 420 ms each."
+},
+{
+"id": "39712786-9976-4630-bfa0-92749c281345",
+"t": "The editor’s timeline put the aside slide’s remaining long frames (21 in 10 s) in one place, the projectors’ shapes: a hook evaluated the whole pinball definition, about 150,000 nodes, to read its shape member, at most every 500 ms."
+},
+{
+"id": "d7586967-3c89-4d16-b047-27ae582ca287",
+"t": "It is read once per definition now; the aside slide went from 48.5 fps, 21 frames over 50 ms, to 58.9 fps and none."
+},
+{
+"id": "15cb1341-6c92-4bc0-8802-6940354e4a50",
+"t": "Floats came back as Ints."
+},
+{
+"id": "f0419374-1b87-4ad0-8790-c5184d73e2b2",
+"t": "Matthew: “I got to game over, but the table never updated”."
+},
+{
+"id": "226310e6-7da3-4fe2-ac1e-990bae11ff8e",
+"t": "Carried back from JavaScript, each whole Float became an Int (board = 0, started = 1796675239265), as the compiled definition keeps no type members to read the numbers by, and the snapshot written into the text gave the program two type errors."
+},
+{
+"id": "01c4c511-0ff0-4436-9ce2-d7c273deaa85",
+"t": "A user livelit’s entry now carries its type members, and the state comes back with all 21 of its numbers Floats; the text fallback refuses to write a state whose types it cannot read."
+},
+{
+"id": "2d034cee-5833-45c4-8a00-b68222405de0",
+"t": "A zone click blanked the table, then froze the page."
+},
+{
+"id": "0bc5d077-1ae6-46cf-9334-1f40316853d5",
+"t": "Played to the end on the deployed build, the game’s row appeared in the table (in Boulder, 13:38 MST; in Ann Arbor, 15:38 EST), but each zone click emptied it for about 4 s: choosing a zone changes ^history’s model in the text, the program runs again, and that run takes the game from the text, its first state, until the next checkpoint."
+},
+{
+"id": "c88e26c5-8993-4018-96a1-249bf348aedf",
+"t": "A checkpoint now also comes at the first tick after the program changes: blank for under a second."
+},
+{
+"id": "e2e65600-094a-467c-a8c8-7005fca3898a",
+"t": "The freeze remains: ^history’s model holds a splice, so it is no model literal and not a parameter of the compiled run, and a new zone is a new program, compiled again, about 1 s to JavaScript on the laptop."
+},
+{
+"id": "a62fdb68-fb70-48de-a2db-1030542494b6",
+"t": "Either hazel-jit takes a model’s literal fields as parameters around its splices, or the zone, view-level state, is kept aside too."
+},
+{
+"id": "71a2f003-6280-4092-859f-60198ddb9ffb",
+"t": "Table 1."
+},
+{
+"id": "4c0a5aa5-a045-4cc8-8661-6c221dd64fa8",
+"t": "Pinball in the browser, nine ways: where the state lives, and whether the view and the update are compiled."
+},
+{
+"id": "d1a1c523-05a8-4af0-8e3b-0583d12c6760",
+"t": "Ten seconds of play each, frames driven by a 16 ms timer; update and view per tick from the aside store’s counters."
+},
+{
+"id": "b1193e97-de8b-48ad-80dd-164f6e84b1c3",
+"t": "state"
+},
+{
+"id": "16065861-14a8-44ed-9a07-79ffb2f8d987",
+"t": "view"
+},
+{
+"id": "bd37fe93-3d60-41b1-93d2-a1c7a3634617",
+"t": "update"
+},
+{
+"id": "d1fcde95-8973-4532-ba79-b3643f40de9c",
+"t": "fps"
+},
+{
+"id": "49f32321-b37f-49ee-9570-4a38d7c6b96a",
+"t": "frame, median ms"
+},
+{
+"id": "67274f9d-fd35-499b-8fac-2f4d98aee063",
+"t": "95th"
+},
+{
+"id": "a346bebe-468f-4ef9-964b-0ae83d91a6ce",
+"t": "longest"
+},
+{
+"id": "bf1fc481-3bf1-4efe-bb1a-9e6b0be802c8",
+"t": "frames over 50 ms"
+},
+{
+"id": "0ceff5e2-7f89-42e8-9d9e-1f9595497314",
+"t": "update, ms"
+},
+{
+"id": "314e6018-aec0-4464-bfb1-4619388d8207",
+"t": "view, ms"
+},
+{
+"id": "ab836368-9e65-49ff-9db9-434ed123ac15",
+"t": "aside"
+},
+{
+"id": "5def0a1e-27d5-4b90-8f5b-3e524d4d165c",
+"t": "compiled"
+},
+{
+"id": "92fab784-2a15-4876-8681-40f3cca8fc26",
+"t": "compiled"
+},
+{
+"id": "355e6f28-d983-4882-a093-d3c3bfe718ae",
+"t": "58.9"
+},
+{
+"id": "0a669190-2f49-4fc1-91f5-5d7488c51fcb",
+"t": "17.0"
+},
+{
+"id": "1e906799-ae54-4c7b-9428-77e1b74d5256",
+"t": "17.3"
+},
+{
+"id": "3b830973-8d2f-412f-bde2-44b4ee9eccb3",
+"t": "20.1"
+},
+{
+"id": "2e981a5d-e0ea-4d5a-80d0-e206c67af4bb",
+"t": "0"
+},
+{
+"id": "5f429f75-9174-4ee7-8357-a54c56d267e8",
+"t": "0.1"
+},
+{
+"id": "f1572c86-7486-4eab-856e-27125c63db17",
+"t": "0.7"
+},
+{
+"id": "03775efc-f832-4629-9a89-44e426e90d09",
+"t": "aside"
+},
+{
+"id": "dc377279-244e-4919-b564-0c9d2be4b8d9",
+"t": "compiled"
+},
+{
+"id": "78ebc99b-e115-49ed-9824-88fab2fb26df",
+"t": "interpreted"
+},
+{
+"id": "9c5cedb0-e827-45a4-a9e4-503f2642cfe4",
+"t": "1.8"
+},
+{
+"id": "6c80c37a-e312-4f3d-83c7-8b0915001ceb",
+"t": "549"
+},
+{
+"id": "8a071ed7-6883-46da-8d5c-b5159a9d0d42",
+"t": "860"
+},
+{
+"id": "d2989e0f-f95e-4eea-8766-319378ebfcd5",
+"t": "860"
+},
+{
+"id": "0c0cdbf3-67a4-4345-8cd1-f64185565f96",
+"t": "18"
+},
+{
+"id": "2b9321f6-321e-4594-bb49-0de229cba63e",
+"t": "201"
+},
+{
+"id": "9c58dfb3-76b7-4ba6-99f5-048ae9e143da",
+"t": "1.7"
+},
+{
+"id": "838315cb-c962-46b7-84eb-deaf883c7be9",
+"t": "aside"
+},
+{
+"id": "e6d90b8b-4494-47fb-8ffb-56eca1bd70b8",
+"t": "interpreted"
+},
+{
+"id": "815d6750-5efe-4b66-aa0a-c44d9a80e0d2",
+"t": "compiled"
+},
+{
+"id": "b0d9526d-df9c-4b9c-8015-9c766d686764",
+"t": "2.9"
+},
+{
+"id": "f46a8501-5418-48e2-af95-4b31af5cbd70",
+"t": "403"
+},
+{
+"id": "8323abcc-f11d-4547-b7dc-d4911519aad3",
+"t": "472"
+},
+{
+"id": "cc115996-69b3-4a16-a00b-6bbe4ccbd87d",
+"t": "484"
+},
+{
+"id": "b1e706ef-d9eb-4902-b849-1e26aa239c11",
+"t": "30"
+},
+{
+"id": "a0df4da3-07d3-4c2d-b71e-72f87ed455dd",
+"t": "0.3"
+},
+{
+"id": "82f7ecff-2059-4350-9ab6-5db4e81d967f",
+"t": "9.0"
+},
+{
+"id": "76f73497-2cf3-4ddc-98fd-aee952f52848",
+"t": "aside"
+},
+{
+"id": "26187118-0a9e-40f9-9671-9e273bd46517",
+"t": "interpreted"
+},
+{
+"id": "e89bafdf-4ace-481b-82eb-6b6faf940fca",
+"t": "interpreted"
+},
+{
+"id": "1304d4ab-97b8-4aff-85f1-1653b1c5ce7f",
+"t": "1.1"
+},
+{
+"id": "3bd9ad36-e97a-4bf5-a6c5-b44cd1450bc2",
+"t": "913"
+},
+{
+"id": "39261170-c65c-491c-8450-f9c657a53cfd",
+"t": "940"
+},
+{
+"id": "4dd38e7c-05da-4bce-9cc1-c4ce23704f11",
+"t": "940"
+},
+{
+"id": "ffa09240-96f6-471a-9ada-23c6c95009c8",
+"t": "11"
+},
+{
+"id": "3ddeaed6-8309-49ae-9c92-ddcac43e971c",
+"t": "142"
+},
+{
+"id": "3f6c76b0-2c50-41c9-9484-964be20efc55",
+"t": "84.2"
+},
+{
+"id": "5fae883a-7611-4899-b236-40a6b2263018",
+"t": "AST, each tick committed"
+},
+{
+"id": "4cc980aa-1293-4fa7-ada6-f94541492614",
+"t": "compiled"
+},
+{
+"id": "24e78d91-c6fd-4420-9622-1dcfdc0e745d",
+"t": "compiled"
+},
+{
+"id": "5d44e0ee-08bd-480d-9fa0-9ee3f0f31efa",
+"t": "42.1"
+},
+{
+"id": "fe349a7d-ce6f-45bf-9eb5-523457b03c71",
+"t": "24.1"
+},
+{
+"id": "ba94d816-602e-41b0-bf46-f4e3fe9f74bb",
+"t": "25.6"
+},
+{
+"id": "b2eecff6-0f2c-4bcb-9a8a-2de7fe95689d",
+"t": "26.6"
+},
+{
+"id": "0a6e8802-c63b-4375-8fa7-493be4166bd9",
+"t": "0"
+},
+{
+"id": "f2b11d98-7e86-46c5-a3e1-f9cb1803ee9f",
+"t": "AST, each tick committed"
+},
+{
+"id": "99bd802e-67fc-407d-849e-bc852b790735",
+"t": "compiled"
+},
+{
+"id": "93792a81-54a9-418f-b1af-b08f2f005c4d",
+"t": "interpreted"
+},
+{
+"id": "c4dff4e1-e28c-4a8b-8589-38f3f2875527",
+"t": "1.8"
+},
+{
+"id": "d5fbf669-bc45-42b1-8d22-d5746d9d3a37",
+"t": "541"
+},
+{
+"id": "3f450453-e5c5-451d-9074-447c16aae82c",
+"t": "762"
+},
+{
+"id": "a9524ec6-cfdc-4d2f-9db3-5d4ac3aa4f83",
+"t": "762"
+},
+{
+"id": "69e638ec-09ad-45a1-9c29-3bfeead8f5b2",
+"t": "17"
+},
+{
+"id": "7e9b4bf2-6e98-4009-a6a2-7447f8643fc5",
+"t": "AST, each tick committed"
+},
+{
+"id": "289b6017-d891-483d-b09d-8b1843e492af",
+"t": "interpreted"
+},
+{
+"id": "2f1677cf-c3d1-4354-adaa-a4f883124b34",
+"t": "compiled"
+},
+{
+"id": "d3baa7e4-d022-4111-86dc-e9628af94dd2",
+"t": "1.2"
+},
+{
+"id": "3e3e19a8-1f28-439b-bd0f-28d1a633d09d",
+"t": "894"
+},
+{
+"id": "9c340f51-c6cf-4daa-be05-0a0768de9c7e",
+"t": "1138"
+},
+{
+"id": "af5e894a-17ea-4a10-9ff5-a4c6647c7a66",
+"t": "1138"
+},
+{
+"id": "33341aee-f96c-4afb-b40a-d821b016117a",
+"t": "12"
+},
+{
+"id": "bd3b1359-3ca0-4bc7-a111-c958c7c4ec94",
+"t": "AST, each tick committed"
+},
+{
+"id": "d29feb7c-5dd2-4119-b06f-8482b450785a",
+"t": "interpreted"
+},
+{
+"id": "8f750a9b-e6aa-4662-9d37-5cd01fa91b46",
+"t": "interpreted"
+},
+{
+"id": "32a8a6ea-d2d8-4477-961f-92cad80faba9",
+"t": "1.1"
+},
+{
+"id": "344324b1-e715-4ed9-9f8f-2f430bcec694",
+"t": "1184"
+},
+{
+"id": "68e49693-ee05-44d6-820b-a6c7580a00f2",
+"t": "1274"
+},
+{
+"id": "b40c9f75-a712-4034-bb80-c92b976a4c7b",
+"t": "1274"
+},
+{
+"id": "1504515b-2553-4c67-a9c4-9b1ba6d8e0a0",
+"t": "10"
+},
+{
+"id": "88c18f3e-9fdc-4faa-9502-aa2dd5d551ab",
+"t": "AST, ticks transient"
+},
+{
+"id": "c9b07169-9b5c-44fd-867f-a704aabc5edd",
+"t": "compiled"
+},
+{
+"id": "8c698634-f98e-4766-8b51-dbe70aa5e352",
+"t": "compiled"
+},
+{
+"id": "07936393-dc04-4c6e-8152-5ff26b0b236c",
+"t": "37.3"
+},
+{
+"id": "b59b458b-b42c-44e2-8d31-e4f3687e1e07",
+"t": "20.7"
+},
+{
+"id": "3e01c0cf-2e39-4ebe-bd11-57330cb07866",
+"t": "36.6"
+},
+{
+"id": "6dbadfa7-297b-471b-b2a4-204890202fb7",
+"t": "189"
+},
+{
+"id": "bda381e9-4644-4934-9ab5-a92351495ecc",
+"t": "6"
+},
+{
+"id": "e594bbd4-af62-4607-877f-97800537bdad",
+"t": "Both halves compiled, or the game does not run."
+},
+{
+"id": "4f2b4719-95d8-4347-abcb-2cac06acd233",
+"t": "An interpreted update takes 140 to 235 ms a tick, and an interpreted view path 400 to 900 ms a frame: 1 to 3 fps either way, whatever holds the state."
+},
+{
+"id": "c6d78e79-eeb8-45e6-9cdc-692b85ae2bc5",
+"t": "Interpreted, the game’s own view is 9 ms (aside, update compiled), so most of that view path’s time is elsewhere in the page, not yet traced."
+},
+{
+"id": "1c524e58-b13a-4f5e-a570-1b9bea2862b1",
+"t": "Aside beats the text by a frame’s work."
+},
+{
+"id": "e84f5484-6a7f-473f-9a34-ea2530e172f5",
+"t": "Compiled, the aside slide runs at the timer’s ceiling, 58.9 fps, its frames 17 ms apart with 9 ms of callbacks; committing every tick to the text, frames are 24 ms apart (42.1 fps), none over 50 ms."
+},
+{
+"id": "e4a620b0-e1c1-42fa-bcdf-c62c7c3f0a49",
+"t": "Pinball’s model is small, so its write-back is cheap; a larger state, Gnome world’s, would pay for printing and rechecking it each tick."
+},
+{
+"id": "40100c50-a136-4e7c-a715-837aa13b5bfe",
+"t": "Ticks kept transient (the AST slide’s default: each tick drawn, not committed) ran at 37.3 fps with 6 frames over 50 ms, slower than committing; not yet explained."
+},
+{
+"id": "5eb5583c-c85f-4ef1-b97e-774a47da450b",
+"t": "The whole slide’s run, in the CLI (Table 2): 3.0 to 3.9 ms compiled for either slide, against about 200 ms interpreted; the two slides’ difference there is noise, as that run is the program once, with each game’s first state."
+},
+{
+"id": "15a16251-5965-43d5-a729-f1a6cb8aaa11",
+"t": "Table 2."
+},
+{
+"id": "fec87d69-a7ce-4b76-8760-c68a0f7b77ad",
+"t": "Pinball’s two slides, the whole run with both livelits’ views, compiled by hazel-jit and interpreted: the range over four runs each (CLI)."
+},
+{
+"id": "0ba72d8b-2e76-46db-95a7-292022ec6fd9",
+"t": "slide"
+},
+{
+"id": "49cd379d-1885-42a3-b076-1ba9a6f38ece",
+"t": "compiled run, ms"
+},
+{
+"id": "7b68d571-807b-471c-b6fd-2d46aebbc795",
+"t": "interpreted run, ms"
+},
+{
+"id": "e44ac2f2-deaa-4e4b-a3e8-525f48866b35",
+"t": "ratio"
+},
+{
+"id": "59e2344f-2d33-405d-ac4f-05f737faa680",
+"t": "Pinball (state in the AST)"
+},
+{
+"id": "6aed5eab-f4fc-4a81-8e6d-0711e0984e60",
+"t": "3.1–3.4"
+},
+{
+"id": "0b574f73-cce4-47e3-98bf-957a110698cb",
+"t": "184–207"
+},
+{
+"id": "f6f6e59e-f0a6-4028-8a41-3c2f7ec95211",
+"t": "59–65×"
+},
+{
+"id": "ec987fa1-e471-4621-80b7-dbfa677db13c",
+"t": "Pinball, State Aside"
+},
+{
+"id": "0d42aa45-a9ea-477e-afa1-eb1c6157544b",
+"t": "3.0–3.9"
+},
+{
+"id": "1e224d1a-9655-4592-9e2c-0259dec4931f",
+"t": "183–190"
+},
+{
+"id": "65336123-8e46-4d72-874a-edb8882e247f",
+"t": "47–64×"
+},
+{
+"id": "e35703a9-8662-4039-82b7-63c6a8a12d3f",
+"t": "Gnome Dig, a one-screen game with a state of 224 cells and its boulders, ghosts and animals, shows what pinball’s small state hid: committing every tick to the text drops it to 1.8 fps, each frame 545 ms of work, where its state aside plays at 55.7 fps with 7.1 ms."
+},
+{
+"id": "17219a61-0ee3-4286-bd4d-6a06b9cf85c1",
+"t": "Matthew: Gnome Dig “will still start to press on the difference between aside and AST” (^ticket(998), the same PR, #3010)."
+},
+{
+"id": "1fac41ec-13ad-472c-9e66-629c302d7f0a",
+"t": "Table 3."
+},
+{
+"id": "91a6a233-cdb7-46cc-b3b0-6838746abb6c",
+"t": "Pinball against Gnome Dig, compiled: the state aside, or in the text, its ticks committed or not."
+},
+{
+"id": "39f5a838-c1f6-4561-aba1-08c858c82c3d",
+"t": "game"
+},
+{
+"id": "1d148ff5-335e-4b8c-8098-d0611c57b476",
+"t": "state"
+},
+{
+"id": "86ee4449-a116-4e58-8766-d66ec630bb3b",
+"t": "fps"
+},
+{
+"id": "dce0fc56-3581-4b6b-a556-d8692f2b308f",
+"t": "frame, median ms"
+},
+{
+"id": "1948cff4-809b-4fbf-b84a-83b360760b8c",
+"t": "work a frame, ms"
+},
+{
+"id": "380fe02b-dc41-4c92-b6c2-41a2a7156d01",
+"t": "pinball"
+},
+{
+"id": "67f35653-be49-41f6-b84b-34db6c55a49c",
+"t": "aside"
+},
+{
+"id": "985698d4-6083-4ec9-9bb1-7e23c464e157",
+"t": "58.9"
+},
+{
+"id": "a1e5737b-d215-4da3-8207-b37ec0ec9262",
+"t": "17.0"
+},
+{
+"id": "45525706-d286-4c3f-9791-ab22affdb611",
+"t": "9.1"
+},
+{
+"id": "d35bde9d-cdfe-4c40-aa2c-b4820eba6ec5",
+"t": "pinball"
+},
+{
+"id": "3a8321ff-7364-4542-98af-80a0c192f82e",
+"t": "AST, each tick committed"
+},
+{
+"id": "2def4884-357e-444b-adf7-b1631862c764",
+"t": "42.1"
+},
+{
+"id": "32a5e286-ebbf-4ca1-8a62-6261d6faddeb",
+"t": "24.1"
+},
+{
+"id": "e8aa2a09-7474-464c-ac65-079010844d27",
+"t": "8.1"
+},
+{
+"id": "b4d8ff25-c9d3-4cdc-8016-6b0f0943a3af",
+"t": "Gnome Dig"
+},
+{
+"id": "2ef60daa-5ac8-45d5-99ce-5204fd046e2b",
+"t": "aside"
+},
+{
+"id": "9edf4e1b-92a9-43f9-9c5e-60c6ea6ed486",
+"t": "55.7"
+},
+{
+"id": "1924a8e1-57d0-4c81-8624-cb6ca1a4bb98",
+"t": "17.1"
+},
+{
+"id": "b2bc4c5f-a0ab-4f06-a3e2-90e6d9d72bcc",
+"t": "7.1"
+},
+{
+"id": "ac7a4fc0-9788-495a-99ae-a062110dce3f",
+"t": "Gnome Dig"
+},
+{
+"id": "9316dc73-2434-46de-9e67-65e3f7e83f58",
+"t": "AST, ticks transient"
+},
+{
+"id": "cff6c5a3-ddcd-495d-b591-18b99e7c556b",
+"t": "31.7"
+},
+{
+"id": "bcc13ced-df92-4bd0-819b-c3733f00a955",
+"t": "30.9"
+},
+{
+"id": "9de149f4-4b84-477e-95b7-b8b420367a91",
+"t": "24.3"
+},
+{
+"id": "96f81cf9-6430-4f4b-820e-2e3f107b4682",
+"t": "Gnome Dig"
+},
+{
+"id": "35020712-7fb5-4a05-ba7d-ef66bf12f441",
+"t": "AST, each tick committed"
+},
+{
+"id": "24728415-a05b-4099-9bd7-95681e9b4d67",
+"t": "1.8"
+},
+{
+"id": "35cdd486-31b5-4dbe-afa5-6bd6ac9ade97",
+"t": "555.9"
+},
+{
+"id": "511887a1-18f1-4179-944f-041c30df9306",
+"t": "544.7"
+},
+{
+"id": "578d0ad3-59eb-47e3-8568-c32a702a54d0",
+"t": "Built the way pinball was."
+},
+{
+"id": "87231ee1-f579-4768-9544-42d31e9a524c",
+"t": "Dig’s Hazel rules are the livelit’s members, and its page’s part is Hazel too: a tick each frame, the keys, the drawing."
+},
+{
+"id": "a52c690a-9113-40f7-8150-2b9d07bac015",
+"t": "The drawing is a list of canvas calls on one <hazel-canvas>: the ground, gems, boulders and ghosts by the slide, and the gnome by Gnome world’s own Hazel drawing, made pure (each drawing function takes the numbers written so far and returns them with its own; #3010 has no actions to write a buffer with)."
+},
+{
+"id": "6d099c7b-8bb8-43e7-a9e7-e440eee4506d",
+"t": "The state’s size is the cost."
+},
+{
+"id": "722f0336-76a8-4d7c-ba38-bfe8d122ec7f",
+"t": "A committed tick writes the model into the use’s text and the editor reads it back: pinball’s model is a few dozen numbers, Dig’s a 224-cell list and more, and its frame goes from 24 ms to 556 ms."
+},
+{
+"id": "27073e9c-d1a8-4f9a-892f-095f6306830f",
+"t": "Aside, neither game’s size matters to the frame."
+},
+{
+"id": "75aed427-4aee-4460-8836-aae16a15e234",
+"t": "Measured locally, compiled, frames on a 16 ms timer, 10 s each after 15 s of loading (commit 291f0688b8); pinball’s rows from Table 1."
+},
+{
+"id": "1b014379-c01a-4230-81ee-c4e05dbabed2",
+"t": "State beside the AST works."
+},
+{
+"id": "373c0672-53a3-497f-b70f-404dd2c29dca",
+"t": "A livelit can keep its live state outside the text, update it per action at the speed of compiled code, and draw only itself, as sections 2 and 4 propose for an index."
+},
+{
+"id": "cd242c05-36d5-4501-93ce-9bbd4fd2c4a6",
+"t": "The program sees it by asking."
+},
+{
+"id": "1408ea22-dbaf-49dc-afe9-77b2400dcfb1",
+"t": "A query’s granularity decides how stale the program’s view of the state may be, and a checkpoint is cheap when it is a step of the compiled run with a new parameter, not an edit."
+},
+{
+"id": "a86ba8e2-6dc8-4a1c-bddf-67748617725c",
+"t": "That is section 6’s query, with time as its argument."
+},
+{
+"id": "ed769136-259b-4cba-a1f3-8c13b0e35854",
+"t": "The text stays the source of truth only at checkpoints."
+},
+{
+"id": "cdea9acb-455a-4c27-95eb-9bc7e7215bb1",
+"t": "Between them the store is ahead of the text."
+},
+{
+"id": "9450d437-5455-4a2e-b317-0e7beb7f1efa",
+"t": "Section 4’s hash check is what would keep the two honest when the text is edited by hand, and section 5’s persistent versions what an undo of a game would need; neither is built."
+},
+{
 "id": "85c791ee-02d8-40f5-9c46-699430a30bc5",
 "t": "A table livelit with an index, in JavaScript first."
 },
@@ -488,6 +1448,14 @@
 "t": "The content-named treap of ^report(85) as the index; undo and a history slider as root pointers; the extra writes against the saved replays."
 },
 {
+"id": "3b2d478f-b232-4ae8-9722-a44b0a982cf0",
+"t": "Pinball’s loose ends."
+},
+{
+"id": "9466c490-97b7-4fe0-a23f-efeba1477c3f",
+"t": "The interpreted view path’s 400 to 900 ms; the transient ticks’ long frames; the same nine runs in Firefox (?frames=timer, then hazelFrames.report()); a game’s undo by persistent versions."
+},
+{
 "id": "0484ec00-e4f2-48a7-98c2-915e81d997b5",
 "t": "In Hazel’s livelits."
 },
@@ -496,12 +1464,48 @@
 "t": "On the livelits branches (#2597, #2635), where a livelit’s model, actions and expansion already are: which of them can carry an index, and where the runtime would keep it."
 },
 {
-"id": "d3642419-77aa-4f19-98b2-31f422c3904b",
-"t": "A design, not a measurement."
+"id": "e7605993-c4c4-4457-afce-85348ee29e13",
+"t": "Livelits can be where Hazel keeps what a database keeps: state and indexes beside the program, updated per action at compiled speed, and offered to the program as queries whose answers it asks for at a granularity of its choosing."
 },
 {
-"id": "08e4f747-44f4-4b45-99e2-f063dbcdb466",
-"t": "Nothing here is built yet; the numbers are ^report(85)’s, measured in Fumola: the re-sorts’ changed nodes (085/data/sweep-990.txt) and the maintained treap’s reads and writes (085/data/treap-990.txt)."
+"id": "1b349767-e06f-4b5d-ad2e-6536491482a8",
+"t": "Pinball shows the first half working at the frame rate of the page: its state never round-trips through the text, and the program sees it through a 2 to 7 ms step of the compiled run."
+},
+{
+"id": "ff450602-58dd-4246-9f88-49e0fa1ad86e",
+"t": "What it does not yet show is the second half at scale: an index (a sorted view, an aggregate) maintained per action and reached by a query (sections 4 and 6), and a state large enough that writing it into the text would cost more than pinball’s does."
+},
+{
+"id": "10a0c5d9-e8da-43e5-b9d5-5a9af3914b9f",
+"t": "Gnome Dig, next in the same PR (^ticket(998)), has the larger state; a table livelit with a treap index, the experiment of section 10, has the index."
+},
+{
+"id": "06876453-ecf1-4f6b-927d-6772cc540460",
+"t": "^report(85) supplies the other half for code a livelit does not own: a user’s sort, run again, pays for its trace changing, and sticky ancestors and symbol-cut chunks keep that small."
+},
+{
+"id": "555c7a0b-7d54-434b-b47b-f66402946ccb",
+"t": "Sections 1 to 8: a design, not a measurement."
+},
+{
+"id": "714dd5d6-1806-4dae-a8ea-cd53a4446e12",
+"t": "Their numbers are ^report(85)’s, measured in Fumola: the re-sorts’ changed nodes (085/data/sweep-990.txt) and the maintained treap’s reads and writes (085/data/treap-990.txt)."
+},
+{
+"id": "ca557009-8d86-46f3-94b0-a9cee3256960",
+"t": "Pinball (section 9): PR #3010’s branch, trial/994-pinball-livelit."
+},
+{
+"id": "a3cdfc38-fb8a-45cc-946c-90914efaea3c",
+"t": "Table 1 is from a local build in the laptop’s browser pane, hidden, so frames were driven by a 16 ms timer (?frames=timer, index.html’s hazelFrames): for each configuration, 8 s of loading, a launch held 1.2 s, then 10 s measured; the aside rows on 0d21c1de81, the AST rows on 7a82a97c02 (the shape fix touches only aside uses)."
+},
+{
+"id": "1d8fab69-ade2-4a02-8e30-f955af24f95b",
+"t": "Update and view times per tick are the aside store’s counters (hazelLivelitAside); the long frames were traced with the editor’s timeline (hazelBenchMarks)."
+},
+{
+"id": "98019482-9e66-445e-9b8d-c2cdfdf59045",
+"t": "Data: 086/data/pinball-matrix.json."
 },
 {
 "id": "dab465b5-de5c-4615-9bf2-0669d5c15049",

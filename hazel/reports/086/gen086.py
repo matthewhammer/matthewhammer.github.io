@@ -75,6 +75,56 @@ def fig2():
             + "".join(o) + "</svg>")
 FIG2 = fig2()
 
+
+# ---- section 9, pinball (^ticket(994), PR #3010)
+PIN_RUNS = [  # compiled ms per run, four runs each of `cli jit --views` (CLI, Node, two cores), with its interpreter ratio, 2026-12-07, commit 1845c81fcd
+    ("Pinball (state in the AST)", [(3.40, 59), (3.12, 59), (3.18, 65), (3.24, 60)]),
+    ("Pinball, State Aside", [(3.89, 47), (2.97, 64), (3.06, 61), (3.48, 53)])]
+def _rng(xs): return f"{min(xs):.1f}–{max(xs):.1f}" if max(xs) - min(xs) >= 0.05 else f"{xs[0]:.1f}"
+PIN_TABLE = ('<div class="wrap"><table class="nums"><thead><tr><th class="l">slide</th><th>compiled run, ms</th><th>interpreted run, ms</th><th>ratio</th></tr></thead><tbody>'
+    + "".join(f'<tr><td class="l">{n}</td><td>{_rng([c for c, _ in rs])}</td><td>{min(c * r for c, r in rs):.0f}–{max(c * r for c, r in rs):.0f}</td><td>{min(r for _, r in rs)}–{max(r for _, r in rs)}×</td></tr>' for n, rs in PIN_RUNS) + '</tbody></table></div>')
+PIN_IMG = '<img src="img/pinball-aside.png" alt="The pinball slide in Firefox: the table mid-game, score 5530, two balls left, a strike drawn beside the ball, the hold buttons below, and the frame meter at 50 fps with tall red bars at regular intervals" style="max-width: 100%">' if os.path.exists(os.path.join(HERE, "img", "pinball-aside.png")) else '<p><i>(screenshot to come)</i></p>'
+PIN_BROWSER = '<li><b>In the browser</b>, the matrix of JIT on and off for view and update, against state in the AST and aside, is next: frames per second from the page’s meter, ^ticket(994).</li>'
+TABLE_LABELS = ["Pinball in the browser, nine ways: where the state lives, and whether the view and the update are compiled. Ten seconds of play each, frames driven by a 16 ms timer; update and view per tick from the aside store’s counters.",
+                "Pinball’s two slides, the whole run with both livelits’ views, compiled by hazel-jit and interpreted: the range over four runs each (CLI).",
+                "Pinball against Gnome Dig, compiled: the state aside, or in the text, its ticks committed or not."]
+
+PIN_MATRIX = json.load(open(os.path.join(HERE, "data", "pinball-matrix.json")))["rows"]
+def _ms(x): return "–" if x is None else (f"{x:.1f}" if x < 100 else f"{x:.0f}")
+PIN_MATRIX_TABLE = ('<div class="wrap"><table class="nums"><thead><tr><th class="l">state</th><th class="l">view</th><th class="l">update</th><th>fps</th><th>frame, median ms</th><th>95th</th><th>longest</th><th>frames over 50 ms</th><th>update, ms</th><th>view, ms</th></tr></thead><tbody>'
+    + "".join(f'<tr><td class="l">{st}</td><td class="l">{v}</td><td class="l">{u}</td><td>{fps:.1f}</td><td>{_ms(p50)}</td><td>{_ms(p95)}</td><td>{_ms(mx)}</td><td>{o50}</td><td>{_ms(um)}</td><td>{_ms(vm)}</td></tr>'
+              for st, v, u, fps, p50, p95, mx, o50, um, vm, _b in PIN_MATRIX) + '</tbody></table></div>')
+
+# ---- Figure 4: where a tick goes, and a checkpoint
+def fig4():
+    tint = lambda c: f"color-mix(in srgb, {c} 14%, var(--paper))"
+    o = []
+    o.append('<text class="small" x="10" y="20" font-weight="600">State in the AST: each tick committed</text>')
+    o.append(box(10, 30, 120, 44, "tick", "60 a second"))
+    o.append(arrow(130, 52, 170, 52))
+    o.append(box(170, 30, 130, 44, "update", "the new model"))
+    o.append(arrow(300, 52, 340, 52))
+    o.append(box(340, 30, 160, 44, "the use’s text", "rewritten", tint("var(--warn)")))
+    o.append(arrow(500, 52, 540, 52))
+    o.append(box(540, 30, 240, 44, "the program", "checked, run, drawn again", tint("var(--warn)")))
+    o.append('<text class="small" x="10" y="106" font-weight="600">State aside: a tick touches only the store and the one use</text>')
+    o.append(box(10, 116, 120, 44, "tick", "60 a second"))
+    o.append(arrow(130, 138, 170, 138))
+    o.append(box(170, 116, 130, 44, "update", "0.1 ms, compiled"))
+    o.append(arrow(300, 138, 340, 138))
+    o.append(box(340, 116, 160, 44, "the store", "under the key", tint("var(--good)")))
+    o.append(arrow(500, 138, 540, 138))
+    o.append(box(540, 116, 240, 44, "this use’s view", "0.7 ms, compiled", tint("var(--good)")))
+    o.append('<text class="small" x="10" y="192" font-weight="600">A checkpoint, as often as a query asks (score(2.): every 2 s)</text>')
+    o.append(box(10, 202, 120, 44, "the store", "the state now"))
+    o.append(arrow(130, 224, 340, 224, "given to its parameter", -8))
+    o.append(box(340, 202, 160, 44, "compiled run", "2–3 ms, text untouched", tint("var(--good)")))
+    o.append(arrow(500, 224, 540, 224))
+    o.append(box(540, 202, 240, 44, "every livelit’s view", "the history table’s too", tint("var(--good)")))
+    return ('<svg class="fig" viewBox="0 0 790 256" role="img" aria-label="Where a tick goes. In the AST, each tick rewrites the use’s text, and the program is checked, run and drawn again. Aside, a tick updates the store and redraws one use. A checkpoint gives the store’s state to the slide’s compiled run, which answers every livelit’s view without touching the text.">'
+            + "".join(o) + "</svg>")
+FIG4 = fig4()
+
 SKETCH = """// a table livelit, its index beside its model (a sketch, in hazel-jit's runtime, JavaScript)
 const table = {
   model: rows,                                    // in the AST: the livelit's model, the source of truth
@@ -100,9 +150,16 @@ const table = {
 body = f'''<body><main>
 <p class="series"><a href="../">Hazel reports</a> · report 086 · livelits · 2026-12-07, revised {updated} MST · <span class="wip">work in progress</span> · after <a href="{R85}">report 085</a></p>
 <h1>{TITLE}</h1>
-<p class="sub">Matthew, 2026-12-07, reading ^report(85): “In particular, your observation that re-sorting is what would happen if we run a user-level sort code in Hazel, after doing a live edit to its input … so all of these ideas are relevant, and the limitations of re-sorting via trace-edit vs re-sorting via specialized maintenance structure is relevant. I want to talk about how livelits, for instance, could also take advantage of database-style aux data that isn’t in the AST, or the Hazel’s evaluation, per se.” Then: “Let’s create report 86 with this livelits focus, and interlink 85 and 86 in the places that make sense” (^ticket(993)).</p>
-<p><b>In short: a livelit can keep what a database keeps beside its tables, indexes and maintained aggregates, because it owns its edits: each action says what changed (“delete row 17”), which is the operation an index wants, where the evaluator sees only that the AST changed and runs the user’s code again. Kept outside the AST and outside evaluation, checked against the model’s hash, and reached by programs as queries, such an index makes a livelit’s sorted view cost O(log n) per action: in Fumola, a maintained treap deletes any one of 1,000 elements with about {TREAP_DEL_1K[0]} reads and {TREAP_DEL_1K[1]} writes, where every re-sort we measured changes {RESORT_ROOT_1K} nodes when the edit reaches the top of its division (<a href="{R85}#two">^report(85), section 8</a>).</b> Nothing here is built yet: it is a design, with the experiments that would test it.</p>
-
+<p class="sub">Matthew, 2026-12-07, reading ^report(85): how livelits “could also take advantage of database-style aux data that isn’t in the AST, or the Hazel’s evaluation, per se” (^ticket(993)); then pinball, built that way (^ticket(994)).</p>
+<p class="main-idea"><b>The main idea.</b> A livelit owns its edits, so it can keep its state and its indexes beside the AST and update them per action. <b>The program reaches them by asking: a query, at the granularity it asks for, answered by a step of the compiled run, never by rewriting the text.</b></p>
+<ul class="findings">
+<li><b>Indexes, by design.</b> An action is an operation an index takes: a treap deletes any of 1,000 elements in about {TREAP_DEL_1K[1]} writes, where a re-sort changes {RESORT_ROOT_1K} nodes (sections 1 to 8, ^report(85)).</li>
+<li><b>Pinball, built.</b> State aside and compiled: 58.9 fps, no frame over 21 ms; every tick committed to the text: 42.1 fps (section 9.5).</li>
+<li><b>Queries are cheap.</b> A checkpoint as a compiled step costs 2 to 7 ms; as a text edit it cost 210 to 290 ms (section 9.2).</li>
+<li><b>Compiled, both halves.</b> An interpreted view or update drops the game to 1 to 3 fps (Table 1).</li>
+<li><b>A bigger state presses harder.</b> Gnome Dig aside: 55.7 fps; every tick committed to the text: 1.8 fps (section 9.6).</li>
+<li><b>Still open.</b> A zone click recompiles the slide, about 1 s; comments with a quote across a line hang the statics (hazelgrove/hazel#3017) (section 9.4).</li>
+</ul>
 <h2 id="outline">Outline</h2>
 <ol class="outline">
 <li><a href="#problem">A user’s sort after a live edit</a>: it is the re-sorting problem, and what that costs.</li>
@@ -113,7 +170,9 @@ body = f'''<body><main>
 <li><a href="#queries">How a program reaches the index</a>: a Seq whose queries the index answers.</li>
 <li><a href="#history">History is allowed here</a>: an index may depend on its history, as a re-sort’s state may not.</li>
 <li><a href="#routes">Two routes, with ^report(85)</a>: sticky ancestors inside the DCG, indexes outside evaluation.</li>
+<li><a href="#pinball">Pinball and Gnome Dig, built</a>: livelits whose state lives aside, a dataset and a table that queries it, three costs fixed, and the comparisons.</li>
 <li><a href="#next">What next</a>: the experiments, in order.</li>
+<li><a href="#conclusion">Conclusion</a>: livelits as the place for state and indexes beside the program.</li>
 <li><a href="#method">How this was made</a>.</li>
 </ol>
 
@@ -185,27 +244,111 @@ body = f'''<body><main>
 <li><b>Measured</b> on the Fumola side in ^report(85): the re-sorts in sections <a href="{R85}#fumola">6¾</a> and <a href="{R85}#repair">10</a>, the maintained treap in <a href="{R85}#two">section 8</a>.</li>
 </ul>
 
-<h2 id="next">9. What next</h2>
+<h2 id="pinball">9. Pinball, built</h2>
+<p><b>The first livelit built on these lines is a game: pinball, from hazeljs-examples, as a user-defined livelit on PR #3010 (^ticket(994)). Its state can live in the program text or aside, in a store beside the AST under a key the text names. Aside and compiled, it plays at the frame clock’s ceiling, 58.9 fps with no frame over 21 ms, against 42.1 fps when every tick is committed to the text. Its expansion is a query, the current game and every finished game, and a second livelit, a table with a time-zone switch, reads that dataset. Measuring it found three costs, each now fixed, and showed that both halves must be compiled: either one interpreted drops the game to 1 to 3 fps.</b></p>
+<figure>{PIN_IMG}
+<figcaption>Figure 3. The slide <i>Livelits / Pinball, State Aside</i> in Matthew’s Firefox, build 1845c81, mid-game: a strike drawn beside the ball, the hold buttons under the table, and the page’s frame meter. Its tall red bars, at regular intervals, are the checkpoints of that build, each written into the text (section 9.4); this build had not yet fixed them.</figcaption></figure>
+
+<h3 id="pin-play">9.1 Making it playable</h3>
+<ul>
+<li><b>The rules and the glue, both Hazel.</b> The slide holds pinball’s rules from hazeljs-examples (ten boards as data, one 1/60 s step of the game) as members of a user-defined livelit <code>^pinball</code>, and what the page’s JavaScript did around them, written in Hazel too: the table drawn as SVG, a tick each animation frame, the flipper and plunger keys.</li>
+<li><b>A <code>subs</code> member</b> (<code>Model -> Sub.T</code>, as model–view–update apps have) subscribes the livelit to animation frames, through a new <code>Sub.animation_frame_clock</code> that gives the wall-clock time (for the dataset’s dates), and to window resizes. A subscription ends when its use has been off the page for 3 s; two earlier rules stopped the ticks after one or two frames.</li>
+<li><b>Controls.</b> Hold buttons under the table (flip, launch, flip), and keys on the focused table: Left or Z, Right or /, Down held to pull the plunger. Matthew: “pressing down doesn’t work well, because the page scrolls”. A livelit’s key handler now stops the browser’s default for keys that scroll the page (arrows, space, page up and down, home, end), outside text fields, in the compiled and interpreted paths alike.</li>
+<li><b>Drawn as played.</b> The aside view is cached by a version, which a tick must bump, or the game showed only when something else redrew. Tunnels: the ball vanished along a link between two holes; the links and the ball along them are drawn now. Matthew asked for a visual effect for a collision, since Hazel has no sound yet: a strike, a fan of seven lines from the point of contact, fading over a third of a second (its opacity printed with <code>string_of_float</code>, cherry-picked into this branch’s hazel-jit).</li>
+<li><b>Fitting the window.</b> The table is sized by CSS to the window’s height (400 to 1,000 px, aspect 3:5), in a block whose shape is the literal <code>Block(80, 40)</code>: a shape computed from the model fell back to an inline one, a row high.</li>
+</ul>
+
+<h3 id="pin-aside">9.2 The state, aside</h3>
+<figure>{FIG4}
+<figcaption>Figure 4. Where a tick goes, and a checkpoint. Committed to the text, every tick rewrites the use and the program is checked, run and drawn again. Aside, a tick updates the store and redraws its one use. A checkpoint gives the store’s state to the slide’s compiled run, as a parameter, and every livelit’s view is answered again; the text is not touched.</figcaption></figure>
+<ul>
+<li><b>Two places for the state.</b> In the AST, each tick commits the new model to the use’s text, as any livelit action does. Aside, the use’s text holds <code>aside(key, snapshot)</code>, whose value is the snapshot: the store keeps the live model under the key, and a tick updates only the store and redraws the one use.</li>
+<li><b>A query sets how often the program sees the state.</b> The expansion is <code>Float -> (current = …, history = …)</code>, and its argument is the asker’s granularity in seconds: <code>let q = score(2.)</code> asks for a state no more than 2 seconds old. The editor finds the shortest period any use of the score asks for, and at that period makes a checkpoint.</li>
+<li><b>A checkpoint is a step of the compiled run.</b> <code>aside(key, literal)</code> counts as a literal model to hazel-jit, so the aside use’s model is a parameter of the slide’s compiled run, and a checkpoint runs the slide once more with the store’s state given to it, in JavaScript as the store holds it: 2.1 to 3.4 ms on a local build, 3.6 to 6.5 ms on the deployed one. Only when that run cannot be used (compiled views off, a run that failed) is the snapshot written into the text.</li>
+</ul>
+
+<h3 id="pin-data">9.3 The dataset, and a table that reads it</h3>
+<ul>
+<li><b>The dataset.</b> The model keeps a log: each finished game’s start (wall-clock milliseconds, UTC), board, seconds played and score. <code>q.history</code> is that log, a plain list the rest of the program may sort or filter.</li>
+<li><b>A second livelit reads it.</b> <code>^history</code> takes the rows as a splice, <code>(q.history)</code>, client code it reads with <code>eval_splice</code>: a use’s model is otherwise closed, so a parameter naming <code>q</code> was refused. Its own model is a zone, chosen by four buttons, one pressed at a time: Cambridge UK (Cyrus), Ann Arbor (the lab), Boulder (Matthew), California (Andrew). The zone is view-level state: it changes how dates are printed, never the data, which stays UTC.</li>
+<li><b>Dates in Hazel.</b> The calendar is Howard Hinnant’s day-number arithmetic, in Int; summer time is computed from it (UK: the last Sundays of March and October at 01:00 UTC; US: the second Sunday of March to the first of November at 2:00 local). Checked against Python’s zone database at the minute before and after each 2026 change, in all four zones: 32 dates of 32 agree.</li>
+<li><b>Through the checkpoint.</b> The compiled run answers both livelits’ views, so a checkpoint redraws the table from it (22 draws from the run in one check, none on the interpreter after the first run).</li>
+</ul>
+
+<h3 id="pin-costs">9.4 Three costs that measuring found</h3>
+<ul>
+<li><b>Checkpoints written as text: 210 to 290 ms every 2 s.</b> Matthew: “those spikes seem like regular intervals, not just my flipper”. A press costs under 1 ms; the long frames were each checkpoint, which wrote <code>aside(key, snapshot)</code> into the text, so the 670-line slide was parsed, checked and run again. It cost far more than a committed tick in the AST slide (24 ms frames, Table 1), likely because <code>aside(…)</code> was not a literal model then, so the program was no longer “the same but for its models” and hazel-jit compiled the whole slide again. Now a step of the compiled run, 2 to 7 ms.</li>
+<li><b>The shape, evaluated twice a second: 130 to 420 ms each.</b> The editor’s timeline put the aside slide’s remaining long frames (21 in 10 s) in one place, the projectors’ shapes: a hook evaluated the whole pinball definition, about 150,000 nodes, to read its <code>shape</code> member, at most every 500 ms. It is read once per definition now; the aside slide went from 48.5 fps, 21 frames over 50 ms, to 58.9 fps and none.</li>
+<li><b>Floats came back as Ints.</b> Matthew: “I got to game over, but the table never updated”. Carried back from JavaScript, each whole Float became an Int (<code>board = 0</code>, <code>started = 1796675239265</code>), as the compiled definition keeps no type members to read the numbers by, and the snapshot written into the text gave the program two type errors. A user livelit’s entry now carries its type members, and the state comes back with all 21 of its numbers Floats; the text fallback refuses to write a state whose types it cannot read.</li>
+<li><b>A zone click blanked the table, then froze the page.</b> Played to the end on the deployed build, the game’s row appeared in the table (in Boulder, 13:38 MST; in Ann Arbor, 15:38 EST), but each zone click emptied it for about 4 s: choosing a zone changes <code>^history</code>’s model in the text, the program runs again, and that run takes the game from the text, its first state, until the next checkpoint. A checkpoint now also comes at the first tick after the program changes: blank for under a second. The freeze remains: <code>^history</code>’s model holds a splice, so it is no model literal and not a parameter of the compiled run, and a new zone is a new program, compiled again, about 1 s to JavaScript on the laptop. Either hazel-jit takes a model’s literal fields as parameters around its splices, or the zone, view-level state, is kept aside too.</li>
+</ul>
+
+<h3 id="pin-matrix">9.5 The comparison</h3>
+{PIN_MATRIX_TABLE}
+<ul>
+<li><b>Both halves compiled, or the game does not run.</b> An interpreted update takes 140 to 235 ms a tick, and an interpreted view path 400 to 900 ms a frame: 1 to 3 fps either way, whatever holds the state. Interpreted, the game’s own view is 9 ms (aside, update compiled), so most of that view path’s time is elsewhere in the page, not yet traced.</li>
+<li><b>Aside beats the text by a frame’s work.</b> Compiled, the aside slide runs at the timer’s ceiling, 58.9 fps, its frames 17 ms apart with 9 ms of callbacks; committing every tick to the text, frames are 24 ms apart (42.1 fps), none over 50 ms. Pinball’s model is small, so its write-back is cheap; a larger state, Gnome world’s, would pay for printing and rechecking it each tick.</li>
+<li><b>Ticks kept transient</b> (the AST slide’s default: each tick drawn, not committed) ran at 37.3 fps with 6 frames over 50 ms, slower than committing; not yet explained.</li>
+<li><b>The whole slide’s run, in the CLI</b> (Table 2): 3.0 to 3.9 ms compiled for either slide, against about 200 ms interpreted; the two slides’ difference there is noise, as that run is the program once, with each game’s first state.</li>
+</ul>
+{PIN_TABLE}
+
+<h3 id="dig">9.6 Gnome Dig: a bigger state</h3>
+<p><b>Gnome Dig, a one-screen game with a state of 224 cells and its boulders, ghosts and animals, shows what pinball’s small state hid: committing every tick to the text drops it to 1.8 fps, each frame 545 ms of work, where its state aside plays at 55.7 fps with 7.1 ms.</b> Matthew: Gnome Dig “will still start to press on the difference between aside and AST” (^ticket(998), the same PR, #3010).</p>
+<div class="wrap"><table class="nums"><thead><tr><th class="l">game</th><th class="l">state</th><th>fps</th><th>frame, median ms</th><th>work a frame, ms</th></tr></thead><tbody>
+<tr><td class="l">pinball</td><td class="l">aside</td><td>58.9</td><td>17.0</td><td>9.1</td></tr>
+<tr><td class="l">pinball</td><td class="l">AST, each tick committed</td><td>42.1</td><td>24.1</td><td>8.1</td></tr>
+<tr><td class="l">Gnome Dig</td><td class="l">aside</td><td>55.7</td><td>17.1</td><td>7.1</td></tr>
+<tr><td class="l">Gnome Dig</td><td class="l">AST, ticks transient</td><td>31.7</td><td>30.9</td><td>24.3</td></tr>
+<tr><td class="l">Gnome Dig</td><td class="l">AST, each tick committed</td><td>1.8</td><td>555.9</td><td>544.7</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Built the way pinball was.</b> Dig’s Hazel rules are the livelit’s members, and its page’s part is Hazel too: a tick each frame, the keys, the drawing. The drawing is a list of canvas calls on one <code>&lt;hazel-canvas&gt;</code>: the ground, gems, boulders and ghosts by the slide, and the gnome by Gnome world’s own Hazel drawing, made pure (each drawing function takes the numbers written so far and returns them with its own; #3010 has no actions to write a buffer with).</li>
+<li><b>The state’s size is the cost.</b> A committed tick writes the model into the use’s text and the editor reads it back: pinball’s model is a few dozen numbers, Dig’s a 224-cell list and more, and its frame goes from 24 ms to 556 ms. Aside, neither game’s size matters to the frame.</li>
+<li><b>Measured</b> locally, compiled, frames on a 16 ms timer, 10 s each after 15 s of loading (commit 291f0688b8); pinball’s rows from Table 1.</li>
+</ul>
+
+<h3 id="pin-means">9.7 What it says for livelits with indexes</h3>
+<ul>
+<li><b>State beside the AST works.</b> A livelit can keep its live state outside the text, update it per action at the speed of compiled code, and draw only itself, as sections 2 and 4 propose for an index.</li>
+<li><b>The program sees it by asking.</b> A query’s granularity decides how stale the program’s view of the state may be, and a checkpoint is cheap when it is a step of the compiled run with a new parameter, not an edit. That is section 6’s query, with time as its argument.</li>
+<li><b>The text stays the source of truth only at checkpoints.</b> Between them the store is ahead of the text. Section 4’s hash check is what would keep the two honest when the text is edited by hand, and section 5’s persistent versions what an undo of a game would need; neither is built.</li>
+</ul>
+
+<h2 id="next">10. What next</h2>
 <ol>
 <li><b>A table livelit with an index, in JavaScript first.</b> In hazeljs-examples, a table of 1,000 to 100,000 rows sorted by a column, with a treap index updated per action, against sorting again after each action: time per action and per redraw.</li>
 <li><b>The hash check.</b> Edit the model as text and by undo; measure how often the models’ diff is small enough to replay, and what a rebuild costs.</li>
 <li><b>A Seq backed by an index, in hazel-jit’s runtime.</b> A builtin Seq whose sort, range and sum read an index when the value has one; a program over a livelit’s rows, timed with and without.</li>
 <li><b>Undo by persistent roots.</b> The content-named treap of ^report(85) as the index; undo and a history slider as root pointers; the extra writes against the saved replays.</li>
+<li><b>Pinball’s loose ends.</b> The interpreted view path’s 400 to 900 ms; the transient ticks’ long frames; the same nine runs in Firefox (<code>?frames=timer</code>, then <code>hazelFrames.report()</code>); a game’s undo by persistent versions.</li>
 <li><b>In Hazel’s livelits.</b> On the livelits branches (#2597, #2635), where a livelit’s model, actions and expansion already are: which of them can carry an index, and where the runtime would keep it.</li>
 </ol>
 
-<h2 id="method">10. How this was made</h2>
+<h2 id="conclusion">11. Conclusion</h2>
+<p><b>Livelits can be where Hazel keeps what a database keeps: state and indexes beside the program, updated per action at compiled speed, and offered to the program as queries whose answers it asks for at a granularity of its choosing.</b> Pinball shows the first half working at the frame rate of the page: its state never round-trips through the text, and the program sees it through a 2 to 7 ms step of the compiled run. What it does not yet show is the second half at scale: an index (a sorted view, an aggregate) maintained per action and reached by a query (sections 4 and 6), and a state large enough that writing it into the text would cost more than pinball’s does. Gnome Dig, next in the same PR (^ticket(998)), has the larger state; a table livelit with a treap index, the experiment of section 10, has the index. ^report(85) supplies the other half for code a livelit does not own: a user’s sort, run again, pays for its trace changing, and sticky ancestors and symbol-cut chunks keep that small.</p>
+
+<h2 id="method">12. How this was made</h2>
 <ul>
-<li><b>A design, not a measurement.</b> Nothing here is built yet; the numbers are ^report(85)’s, measured in Fumola: the re-sorts’ changed nodes (085/data/sweep-990.txt) and the maintained treap’s reads and writes (085/data/treap-990.txt).</li>
+<li><b>Sections 1 to 8: a design, not a measurement.</b> Their numbers are ^report(85)’s, measured in Fumola: the re-sorts’ changed nodes (085/data/sweep-990.txt) and the maintained treap’s reads and writes (085/data/treap-990.txt).</li>
+<li><b>Pinball</b> (section 9): PR #3010’s branch, <code>trial/994-pinball-livelit</code>. Table 1 is from a local build in the laptop’s browser pane, hidden, so frames were driven by a 16 ms timer (<code>?frames=timer</code>, index.html’s <code>hazelFrames</code>): for each configuration, 8 s of loading, a launch held 1.2 s, then 10 s measured; the aside rows on 0d21c1de81, the AST rows on 7a82a97c02 (the shape fix touches only aside uses). Update and view times per tick are the aside store’s counters (<code>hazelLivelitAside</code>); the long frames were traced with the editor’s timeline (<code>hazelBenchMarks</code>). Data: <code>086/data/pinball-matrix.json</code>.</li>
 <li><b>The figures</b> are diagrams drawn by <code>086/gen086.py</code>; the code listing is a sketch of an API, not code that runs.</li>
 </ul>
 </main></body>'''
 
 EXTRA = """
   pre.code { overflow-x: auto; font-size: 0.82em; }
+  .tcap { margin: 1.2em 0 0.3em; font-size: 0.92em; }
+  .main-idea { border-left: 4px solid var(--accent, #2563eb); padding: 0.4em 0 0.4em 0.9em; margin: 1.2em 0 0.6em; }
+  ul.findings { margin-top: 0.3em; } ul.findings li { margin: 0.25em 0; }
 """
 head = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         f"<title>{TITLE}</title>\n<meta name=\"description\" content=\"{E(BLURB)}\">\n<style>" + CSS + EXTRA + "</style>\n</head>\n")
+_tn = [0]
+def _caption(m):
+    i = _tn[0]; _tn[0] += 1
+    return f'<p class="tcap" id="table-{i + 1}"><b>Table {i + 1}.</b> {TABLE_LABELS[i] if i < len(TABLE_LABELS) else ""}</p>\n' + m.group(0)
+body = re.sub(r'<div class="wrap"><table', _caption, body)
 NUMS = dict(re.findall(r'<h2 id="(\w+)">([0-9]+)\.', body))
 o0 = body.index('<ol class="outline">'); o1 = body.index('</ol>', o0)
 outl = body[o0:o1].replace('<ol class="outline">', '<ol class="outline" style="list-style: none; padding-left: 0">')

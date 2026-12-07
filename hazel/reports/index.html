@@ -67,7 +67,7 @@
       <div>
       <div class="num"><a href="086/"><code class="ref"><b>^report(</b>86<b>)</b></code></a> · 2026-12-07 · design · <span class="wip">work in progress</span></div>
       <div class="title"><a href="086/">Livelits with Indexes: Database-Style Data beside the AST (work in progress)</a></div>
-      <p class="blurb">Livelits own their edits, so they can keep database-style indexes beside the AST: sorted views, aggregates and spatial indexes maintained per action in O(log n), checked against the model’s hash, and offered to programs as queries, where a user’s sort rerun after a live edit costs a fraction of n.</p>
+      <p class="blurb">A livelit owns its edits, so it can keep state and indexes beside the AST and update them per action; the program reaches them by asking, at the granularity it chooses. Pinball, built: 58.9 fps with its state aside and compiled, each query a 2 to 7 ms compiled step.</p>
       </div>
     </li>
     <li>
@@ -75,7 +75,7 @@
       <div>
       <div class="num"><a href="085/"><code class="ref"><b>^report(</b>85<b>)</b></code></a> · 2026-12-07 · design · <span class="wip">work in progress</span></div>
       <div class="title"><a href="085/">Sequences for Hazel, after Fumola’s Level Trees (work in progress)</a></div>
-      <p class="blurb">Sequences that scale in Hazel and hazel-jit, after Fumola’s level trees, and sorting under edits: every re-sort we tried pays a fraction of n when an edit moves the top of its division; a treap maintained by insert and delete pays about two writes anywhere. A re-sort reproduces a trace.</p>
+      <p class="blurb">Sorting under edits, for Hazel’s sequences: a user’s sort run again after a live edit is a different problem from maintaining a sorted structure. A re-sort pays for its trace changing; sticky ancestors keep that change small, and symbol-cut chunks make its graph coarse without making it unstable.</p>
       </div>
     </li>
     <li>
