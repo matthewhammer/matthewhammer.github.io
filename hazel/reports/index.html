@@ -67,7 +67,7 @@
       <div>
       <div class="num"><a href="086/"><code class="ref"><b>^report(</b>86<b>)</b></code></a> · 2026-12-07 · design · <span class="wip">work in progress</span></div>
       <div class="title"><a href="086/">Livelits with Indexes: Database-Style Data beside the AST (work in progress)</a></div>
-      <p class="blurb">A livelit owns its edits, so it can keep state and indexes beside the AST and update them per action; the program reaches them by asking, at the granularity it chooses. Pinball, built: 58.9 fps with its state aside and compiled, each query a 2 to 7 ms compiled step.</p>
+      <p class="blurb">A livelit can keep its state, and indexes over it, beside the program: updated per action at compiled speed, read by the program at checkpoints. Gnome Dig plays at 57.1 fps with its state aside and takes 17 s a frame with every tick committed to the text.</p>
       </div>
     </li>
     <li>
