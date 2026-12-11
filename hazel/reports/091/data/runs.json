@@ -1,0 +1,27 @@
+{
+ "builds": {
+  "B1": {"what": "release build, as deployed (no function names)", "commit": "e336598df3", "run": 48871300380},
+  "B2": {"what": "release build with --pretty --debuginfo (names and source lines; about 40% slower)", "commit": "3d3d2a9510", "run": 48876326302}
+ },
+ "B1": {"drawn": [
+  ["start page", "page", 1.04, 2.90],
+  ["Pinball", "plain", 0.76, 6.70],
+  ["Pinball, Foreign Model", "foreign", 0.72, 16.53],
+  ["Gnome Dig, Foreign Model", "foreign", 0.73, 14.96]
+ ]},
+ "B2": {"pinball_inclusive": [
+  ["type checking (Statics.re)", 2104],
+  ["  of which types (Typ.re)", 2103],
+  ["  of which constructor maps (ConstructorMap.re)", 1831],
+  ["code editor with statics (CodeWithStatics.re)", 1989],
+  ["editable code view (CodeEditable.re)", 1785],
+  ["garbage collector", 1319],
+  ["PerfMetrics.re", 1250],
+  ["livelit projector (LivelitProj.re)", 1243],
+  ["cached and definition statics (CachedStatics.re, DefStatics.re)", 1140],
+  ["projector views (ProjectorView.re)", 1026],
+  ["slide text to zipper (PersistentZipper.re)", 800],
+  ["evaluator, on the main thread (Evaluator.re)", 796],
+  ["parser (FastParse.re)", 674]
+ ]}
+}

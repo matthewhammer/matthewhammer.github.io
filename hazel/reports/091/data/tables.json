@@ -1,0 +1,88 @@
+[
+ {
+  "section": "2. Where the time goes#copy link",
+  "section_id": "where",
+  "columns": [
+   "build",
+   "what",
+   "commit",
+   "run"
+  ],
+  "rows": [
+   [
+    "B1",
+    "release build, as deployed (no function names)",
+    "e336598df3",
+    "48871300380"
+   ],
+   [
+    "B2",
+    "release build with --pretty --debuginfo (names and source lines; about 40% slower)",
+    "3d3d2a9510",
+    "48876326302"
+   ]
+  ]
+ },
+ {
+  "section": "3. Inside Hazel, by part#copy link",
+  "section_id": "named",
+  "columns": [
+   "where (inclusive, overlapping)",
+   "ms"
+  ],
+  "rows": [
+   [
+    "type checking (Statics.re)",
+    "2,104"
+   ],
+   [
+    "of which types (Typ.re)",
+    "2,103"
+   ],
+   [
+    "of which constructor maps (ConstructorMap.re)",
+    "1,831"
+   ],
+   [
+    "code editor with statics (CodeWithStatics.re)",
+    "1,989"
+   ],
+   [
+    "editable code view (CodeEditable.re)",
+    "1,785"
+   ],
+   [
+    "garbage collector",
+    "1,319"
+   ],
+   [
+    "PerfMetrics.re",
+    "1,250"
+   ],
+   [
+    "livelit projector (LivelitProj.re)",
+    "1,243"
+   ],
+   [
+    "cached and definition statics (CachedStatics.re, DefStatics.re)",
+    "1,140"
+   ],
+   [
+    "projector views (ProjectorView.re)",
+    "1,026"
+   ],
+   [
+    "slide text to zipper (PersistentZipper.re)",
+    "800"
+   ],
+   [
+    "evaluator, on the main thread (Evaluator.re)",
+    "796"
+   ],
+   [
+    "parser (FastParse.re)",
+    "674"
+   ]
+  ]
+ }
+]
