@@ -74,11 +74,14 @@ if PH:
     phase_rows = [[E(p)] + [f"{PH['phases'][s].get(p, 0):,}" for s in PH["slides"]] for p in PH["order"]]
     phases = table(["phase (innermost)"] + PH["slides"], phase_rows, PH["label"], 3)
     P4 = RUNS["B4"]
+    P5 = RUNS["B5"]
+    phases5 = table(["phase (innermost)"] + P5["slides"], [[E(p)] + [f"{P5['phases'][x].get(p, 0):,}" for x in P5["slides"]] for p in P5["order"]]
+                    + [["<b>drawn at (s)</b>"] + [f"<b>{x:.1f}</b>" for x in P5["drawn"]]], P5["label"], 5)
     phases4 = table(["phase (innermost)"] + P4["slides"], [[E(p)] + [f"{P4['phases'][s].get(p, 0):,}" for s in P4["slides"]] for p in P4["order"]]
                     + [["<b>drawn at (s)</b>"] + [f"<b>{x:.1f}</b>" for x in P4["drawn"]]], P4["label"], 4)
     foreign = PH["text"]
 else:
-    phases = phases4 = ""
+    phases = phases4 = phases5 = ""
     foreign = ("<p><b>Being measured now.</b> The foreign slides’ profiles were lost in the first runs: once the game draws, its frames keep "
                "the main thread so busy that the profiler cannot stop. The next run stops the game’s frames the moment it draws, profiles "
                "plain and foreign side by side twice each, and splits every sample by the innermost phase on its stack (parse, type check, "
@@ -88,14 +91,14 @@ body = f'''<body><main>
 <p class="series"><a href="../">Hazel reports</a> · report 091 · performance · 2026-12-11, revised {updated} MST · <span class="wip">work in progress</span> · ^ticket(1006), after <a href="../090/">report 090</a></p>
 <h1>{TITLE}</h1>
 <p class="sub">Pinball and Gnome Dig as livelits on <a href="{PR}">#3010</a>: while a game slide loads, Hazel’s nut turns for a long time, from about 7 s to about 40 s. Where does that time go, and what would shorten it?</p>
-<p class="main-idea"><b>Main idea. A game slide’s load is almost all Hazel’s own work on the page’s main thread: parsing, type checking, evaluating and setting up the livelits, with garbage collection throughout, while the worker built to take that work mostly waits. “Sometimes” is mostly which slide: a game whose model is foreign takes 2.3 times as long as the same game with its model in the text, because some step only foreign slides take evaluates Hazel by substitution on the main thread.</b></p>
+<p class="main-idea"><b>Main idea. A game slide’s load is almost all Hazel’s own work on the page’s main thread: parsing, type checking, evaluating and setting up the livelits, with garbage collection throughout, while the worker built to take that work mostly waits. “Sometimes” is mostly which slide: a game whose model is foreign takes 2.3 times as long as the same game with its model in the text, because one step only foreign slides took interpreted the livelit’s whole definition on the main thread; that step now uses the compiled definition, and the gap is gone.</b></p>
 <ul class="findings">
-<li><b>Network is not it:</b> the page is fetched and parsed in 1 to 1.7 s of a 7 to 17 s load (figure 1).</li>
+<li><b>Not the network:</b> 1 to 1.7 s of a 7 to 17 s load (figure 1).</li>
 <li><b>The worker idles</b> about 90% of the load; the main thread does the work (section 2).</li>
 <li><b>Foreign costs 2.3×:</b> pinball draws in 6.7 s with its model in the text and in 16.5 s with it foreign (figure 1).</li>
-<li><b>The foreign cost is substitution:</b> 5.4 s of interpreting and 3.3 s of garbage collection on the main thread, against 0.4 s and 0.8 s plain (table 4).</li>
+<li><b>Fixed:</b> one step interpreted the whole livelit definition; from the compiled definition, foreign pinball draws in 8.9 s instead of 17.5 to 19.3 s (table 5).</li>
 <li><b>Type checking</b> is the largest single phase of plain pinball’s load, about 1.9 s (table 3).</li>
-<li><b>Seven ideas,</b> two of them about 3 s each (section 5).</li>
+<li><b>Six more ideas</b> for what every slide pays (section 5).</li>
 </ul>
 <h2 id="outline">Outline</h2>
 <ol class="outline" style="list-style: none; padding-left: 0">
@@ -135,15 +138,25 @@ body = f'''<body><main>
 </ul>
 
 <h2 id="foreign">4. The foreign cost</h2>
-<p><b>Foreign pinball takes about 9 s more than plain pinball to draw, and most of it is the interpreter evaluating Hazel by substitution on the main thread, plus the garbage that leaves.</b></p>
+<p><b>Foreign pinball took about 9 s more than plain pinball to draw: one step interpreted the livelit’s whole definition on the main thread. Taking that step from the compiled definition removed the gap.</b></p>
 {foreign}
 {phases4}
+<h3 id="fix">The step, and the change</h3>
+<p><b>A foreign store filled its first state by interpreting the livelit’s whole definition, on the main thread. It now takes the first state from the compiled definition, and the foreign slides load as fast as the plain ones.</b></p>
+<p>V8’s log, with the caller in the editor recorded for every evaluation sample, named one step: <code>LivelitProj.aside_get</code>, the first time a foreign use is drawn, called <code>UpdateCmdRunner.init_model</code>. That evaluates the definition (every member, each closing over the helpers before it) and then <code>init</code>, by substitution. For Gnome Dig, whose <code>init</code> is a plain record, nearly all of it is the definition. The update and the view of the same livelit already ran compiled by hazel-jit; the compiled definition has <code>init</code> too.</p>
+<p>The change (<a href="{PR}">#3010</a>, 705ef413ee): take <code>init</code> from the compiled definition when it is <code>Pure(model)</code> and the model holds no splice; otherwise, as for the history table’s <code>init</code>, which makes a splice, use the interpreter as before. In the browser pane, after the change, foreign pinball loaded, played, and 📜 make history filled 18 rows with no livelit errors.</p>
+{phases5}
+<ul>
+<li><b>Foreign pinball:</b> 17.5 to 19.3 s before, 8.9 s after; evaluation 5.4 s → 0.43 s, garbage collection 3.3 s → 0.69 s.</li>
+<li><b>Foreign Gnome Dig:</b> 17.9 s before, 8.3 s after.</li>
+<li><b>What is left</b> is what every game slide pays: type checking, parsing, the view (section 5’s ideas 2 to 6).</li>
+</ul>
 {phases}
 
 <h2 id="ideas">5. Ideas</h2>
 <p><b>The largest gains would come from the foreign slides’ extra 10 s and from not repeating the same type check at every load.</b></p>
 <ol>
-<li><b>Remove the foreign cost</b> (section 4): find the foreign-only step that evaluates by substitution, and have it use the compiled definition, or evaluate once and keep the result. About 9 s on pinball, 8 s on Gnome Dig.</li>
+<li><b>Done: the foreign cost</b> (section 4). The foreign store’s first state comes from the compiled definition: about 9 s off pinball, 9 s off Gnome Dig.</li>
 <li><b>Keep each shipped slide’s parse and type check</b> by a hash of its text: the slides are fixed, so this work is the same every time. About 3 s on a game slide.</li>
 <li><b>Type check and evaluate in the worker</b>, so the main thread stays free and the nut keeps turning.</li>
 <li><b>Draw the code first and the livelits after</b>, so the slide appears before every livelit is ready.</li>
@@ -164,7 +177,7 @@ body = f'''<body><main>
 
 <h2 id="open">7. Open</h2>
 <ol>
-<li><b>The foreign cost:</b> which step asks for the substitution (section 4).</li>
+<li><b>Gnome Dig in the browser pane:</b> both Dig slides stop with “Stack overflow” during the first calculation there, with this change and without it (<code>&amp;jit_update=off</code>); being checked against Chrome’s own stack on GitHub.</li>
 <li><b>The laptop’s 40 s:</b> how much is the machine, and how much a busy or hidden pane.</li>
 <li><b>Warm loads:</b> every load here is cold; what does a second load in the same browser cost?</li>
 <li><b>The stuck profiler:</b> why DevTools could not stop profiling a foreign slide.</li>

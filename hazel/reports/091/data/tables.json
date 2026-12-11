@@ -32,6 +32,12 @@
     "as B2, profiled by V8's own sampling log (--prof), 1 ms ticks",
     "cb1006f0c5",
     "48886574729"
+   ],
+   [
+    "B5",
+    "as B4, with the foreign store started from the compiled init (705ef413ee on #3010)",
+    "34975755e0",
+    "48891238671"
    ]
   ]
  },
@@ -176,8 +182,98 @@
   ]
  },
  {
-  "section": "4. The foreign cost#copy link",
-  "section_id": "foreign",
+  "section": "The step, and the change#copy link",
+  "section_id": "fix",
+  "columns": [
+   "phase (innermost)",
+   "Pinball",
+   "Pinball, Foreign Model",
+   "Gnome Dig",
+   "Gnome Dig, Foreign Model"
+  ],
+  "rows": [
+   [
+    "evaluation",
+    "391",
+    "434",
+    "87",
+    "100"
+   ],
+   [
+    "gc",
+    "746",
+    "685",
+    "357",
+    "402"
+   ],
+   [
+    "statics",
+    "1,977",
+    "1,629",
+    "824",
+    "829"
+   ],
+   [
+    "parse",
+    "909",
+    "824",
+    "1,052",
+    "1,070"
+   ],
+   [
+    "view",
+    "529",
+    "704",
+    "1,076",
+    "1,070"
+   ],
+   [
+    "hazel-jit compile",
+    "180",
+    "288",
+    "118",
+    "98"
+   ],
+   [
+    "hazel-jit run",
+    "115",
+    "103",
+    "68",
+    "75"
+   ],
+   [
+    "livelit",
+    "12",
+    "207",
+    "10",
+    "88"
+   ],
+   [
+    "persistence",
+    "252",
+    "277",
+    "468",
+    "490"
+   ],
+   [
+    "other",
+    "405",
+    "435",
+    "570",
+    "573"
+   ],
+   [
+    "drawn at (s)",
+    "10.1",
+    "8.9",
+    "8.0",
+    "8.3"
+   ]
+  ]
+ },
+ {
+  "section": "The step, and the change#copy link",
+  "section_id": "fix",
   "columns": [
    "phase (innermost)",
    "Pinball, 1st",

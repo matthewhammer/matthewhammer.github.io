@@ -19,6 +19,11 @@
    "what": "as B2, profiled by V8's own sampling log (--prof), 1 ms ticks",
    "commit": "cb1006f0c5",
    "run": 48886574729
+  },
+  "B5": {
+   "what": "as B4, with the foreign store started from the compiled init (705ef413ee on #3010)",
+   "commit": "34975755e0",
+   "run": 48891238671
   }
  },
  "B1": {
@@ -246,5 +251,82 @@
    }
   },
   "label": "The main thread until the slide draws, by phase, on build B4 (V8’s log, milliseconds = 1 ms ticks). Each tick goes to the innermost phase on its stack; “other” includes V8’s own parsing and compiling of JavaScript."
+ },
+ "B5": {
+  "slides": [
+   "Pinball",
+   "Pinball, Foreign Model",
+   "Gnome Dig",
+   "Gnome Dig, Foreign Model"
+  ],
+  "order": [
+   "evaluation",
+   "gc",
+   "statics",
+   "parse",
+   "view",
+   "hazel-jit compile",
+   "hazel-jit run",
+   "livelit",
+   "persistence",
+   "other"
+  ],
+  "drawn": [
+   10.1,
+   8.9,
+   8.0,
+   8.3
+  ],
+  "phases": {
+   "Pinball": {
+    "statics": 1977,
+    "parse": 909,
+    "gc": 746,
+    "view": 529,
+    "evaluation": 391,
+    "other": 405,
+    "persistence": 252,
+    "hazel-jit compile": 180,
+    "hazel-jit run": 115,
+    "livelit": 12
+   },
+   "Pinball, Foreign Model": {
+    "statics": 1629,
+    "parse": 824,
+    "view": 704,
+    "gc": 685,
+    "evaluation": 434,
+    "other": 435,
+    "hazel-jit compile": 288,
+    "persistence": 277,
+    "livelit": 207,
+    "hazel-jit run": 103
+   },
+   "Gnome Dig": {
+    "view": 1076,
+    "parse": 1052,
+    "statics": 824,
+    "persistence": 468,
+    "other": 570,
+    "gc": 357,
+    "hazel-jit compile": 118,
+    "evaluation": 87,
+    "hazel-jit run": 68,
+    "livelit": 10
+   },
+   "Gnome Dig, Foreign Model": {
+    "view": 1070,
+    "parse": 1070,
+    "statics": 829,
+    "persistence": 490,
+    "other": 573,
+    "gc": 402,
+    "evaluation": 100,
+    "hazel-jit compile": 98,
+    "livelit": 88,
+    "hazel-jit run": 75
+   }
+  },
+  "label": "After the change, build B5: the main thread until the slide draws, by phase (V8’s log, 1 ms ticks). The foreign slides now load as fast as the plain ones."
  }
 }
