@@ -177,7 +177,7 @@ body = f'''<body><main>
 
 <h2 id="open">7. Open</h2>
 <ol>
-<li><b>Gnome Dig in the browser pane:</b> both Dig slides stop with “Stack overflow” during the first calculation there, with this change and without it (<code>&amp;jit_update=off</code>); being checked against Chrome’s own stack on GitHub.</li>
+<li><b>Gnome Dig in the browser pane:</b> both Dig slides stop with “Stack overflow” during the first calculation there, with this change and without it (<code>&amp;jit_update=off</code>); in Chrome with its own stack, on GitHub, both draw (11.9 and 11.5 s, run 48894569249), so the pane’s stack is smaller than Chrome’s; Dig’s first calculation recurses deep enough to matter.</li>
 <li><b>The laptop’s 40 s:</b> how much is the machine, and how much a busy or hidden pane.</li>
 <li><b>Warm loads:</b> every load here is cold; what does a second load in the same browser cost?</li>
 <li><b>The stuck profiler:</b> why DevTools could not stop profiling a foreign slide.</li>

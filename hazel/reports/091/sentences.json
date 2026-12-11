@@ -1244,8 +1244,8 @@
 "t": "Nothing here ran on the laptop."
 },
 {
-"id": "4718e43f-aed0-4770-8b6d-b9e8132d7fe1",
-"t": "Gnome Dig in the browser pane: both Dig slides stop with “Stack overflow” during the first calculation there, with this change and without it (&jit_update=off); being checked against Chrome’s own stack on GitHub."
+"id": "3b33e0ce-f46e-40c9-9f3e-c590c29d8399",
+"t": "Gnome Dig in the browser pane: both Dig slides stop with “Stack overflow” during the first calculation there, with this change and without it (&jit_update=off); in Chrome with its own stack, on GitHub, both draw (11.9 and 11.5 s, run 48894569249), so the pane’s stack is smaller than Chrome’s; Dig’s first calculation recurses deep enough to matter."
 },
 {
 "id": "914022d7-b3e8-4729-84c1-56bd1f717fd8",
