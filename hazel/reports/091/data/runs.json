@@ -14,6 +14,11 @@
    "what": "as B2, profiled plain and foreign games side by side, each sample split by phase",
    "commit": "96c5bd300f",
    "run": 48880586743
+  },
+  "B4": {
+   "what": "as B2, profiled by V8's own sampling log (--prof), 1 ms ticks",
+   "commit": "cb1006f0c5",
+   "run": 48886574729
   }
  },
  "B1": {
@@ -177,6 +182,69 @@
    ]
   },
   "label": "The plain game slides on build B3: milliseconds of the main thread in each phase until the slide draws, each sample given to the innermost phase on its stack. Pinball loaded twice, to show the noise.",
-  "text": "<p>Measured twice on build B3, the gap holds: plain pinball drew in 8.4 and 7.9 s, foreign pinball in 17.8 and 17.6 s; plain Gnome Dig in 7.4 s, foreign Gnome Dig in 15.8 s. About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign.</p>\n<p><b>The DevTools profiler could not be stopped on the foreign slides</b> (it waits for the page’s main thread), so their split by phase comes from V8’s own sampling log, written from V8’s own thread: being measured now.</p>\n<p><i>Corrected:</i> an earlier revision said a foreign slide keeps its main thread busy after it draws and a plain one does not. Both run their game after the draw: in the browser pane, foreign pinball at 60.7 fps with each frame busy 7.5 ms (median), plain pinball at 52 fps with each frame busy 10.2 ms. The stuck profiler is a separate question.</p>"
+  "text": "<p>Measured twice on build B3, the gap holds: plain pinball drew in 8.4 and 7.9 s, foreign pinball in 17.8 and 17.6 s; plain Gnome Dig in 7.4 s, foreign Gnome Dig in 15.8 s. About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign.</p>\n<p><b>V8’s own log (build B4) shows where: the interpreter on the main thread, and the garbage it leaves.</b> During foreign pinball’s load the main thread spends 5.4 s evaluating Hazel by substitution, against 0.4 s for plain pinball, and 3.3 s collecting garbage, against 0.8 s (table 4). Those two account for about 7.5 of the 9.3 s between them. Gnome Dig’s foreign slide shows the same: 3.8 s evaluating and 2.7 s collecting.</p>\n<p>The hottest code is substitution: <code>Substitution.in_exp</code> replaces each bound variable with a copy of its value, and <code>Exp.replace_all_ids</code> gives every node of every copy a fresh id. Closing a closure over a large environment (a livelit definition’s helpers) copies each helper once per use, and its helpers’ helpers inside it. Which foreign-only step asks for it is being measured now: the next run records the caller in the editor for every evaluation sample.</p>\n<p><i>Corrected:</i> an earlier revision said a foreign slide keeps its main thread busy after it draws and a plain one does not. Both run their game after the draw: in the browser pane, foreign pinball at 60.7 fps with each frame busy 7.5 ms (median), plain pinball at 52 fps with each frame busy 10.2 ms. The DevTools profiler could not be stopped on the foreign slides, which is why build B4 uses V8’s own log.</p>"
+ },
+ "B4": {
+  "slides": [
+   "Pinball",
+   "Pinball, Foreign Model",
+   "Gnome Dig, Foreign Model"
+  ],
+  "order": [
+   "evaluation",
+   "gc",
+   "statics",
+   "parse",
+   "view",
+   "hazel-jit compile",
+   "hazel-jit run",
+   "livelit",
+   "persistence",
+   "other"
+  ],
+  "drawn": [
+   10.0,
+   19.3,
+   17.9
+  ],
+  "phases": {
+   "Pinball": {
+    "statics": 1967,
+    "parse": 884,
+    "gc": 788,
+    "view": 754,
+    "evaluation": 411,
+    "other": 498,
+    "hazel-jit compile": 327,
+    "persistence": 302,
+    "hazel-jit run": 120,
+    "livelit": 21
+   },
+   "Pinball, Foreign Model": {
+    "evaluation": 5388,
+    "gc": 3273,
+    "statics": 1805,
+    "other": 1784,
+    "parse": 856,
+    "view": 741,
+    "hazel-jit compile": 289,
+    "persistence": 285,
+    "livelit": 231,
+    "hazel-jit run": 98
+   },
+   "Gnome Dig, Foreign Model": {
+    "evaluation": 3783,
+    "gc": 2689,
+    "other": 2236,
+    "view": 1241,
+    "parse": 1168,
+    "statics": 904,
+    "persistence": 548,
+    "hazel-jit compile": 113,
+    "livelit": 112,
+    "hazel-jit run": 81
+   }
+  },
+  "label": "The main thread until the slide draws, by phase, on build B4 (V8’s log, milliseconds = 1 ms ticks). Each tick goes to the innermost phase on its stack; “other” includes V8’s own parsing and compiling of JavaScript."
  }
 }

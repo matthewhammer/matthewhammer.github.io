@@ -16,8 +16,8 @@
 "t": "A game slide’s load is almost all Hazel’s own work on the page’s main thread: parsing, type checking, evaluating and setting up the livelits, with garbage collection throughout, while the worker built to take that work mostly waits."
 },
 {
-"id": "27ce6fec-455c-4eba-bd15-050a40abe6d7",
-"t": "“Sometimes” is mostly which slide: a game whose model is foreign takes 2.3 times as long as the same game with its model in the text, and why is the open question."
+"id": "b733b1df-4e8d-4aa7-af6d-5f58427c8fa7",
+"t": "“Sometimes” is mostly which slide: a game whose model is foreign takes 2.3 times as long as the same game with its model in the text, because some step only foreign slides take evaluates Hazel by substitution on the main thread."
 },
 {
 "id": "bcdfd9fa-dda7-4bb7-a807-2a9a9b9eec96",
@@ -30,6 +30,10 @@
 {
 "id": "69a4f475-6855-46b7-9923-6fabaaea4bff",
 "t": "Foreign costs 2.3×: pinball draws in 6.7 s with its model in the text and in 16.5 s with it foreign (figure 1)."
+},
+{
+"id": "b1fd3dd9-327d-497f-b402-4c3ff7212312",
+"t": "The foreign cost is substitution: 5.4 s of interpreting and 3.3 s of garbage collection on the main thread, against 0.4 s and 0.8 s plain (table 4)."
 },
 {
 "id": "f1e7e9d8-06b2-4f1f-9fbb-09e2eadf3ff9",
@@ -232,6 +236,22 @@
 "t": "48880586743"
 },
 {
+"id": "f61f9e1b-5342-4615-ac3e-686bf6d41007",
+"t": "B4"
+},
+{
+"id": "d1b6a4ae-4122-48ce-b9f3-aa04d481267a",
+"t": "as B2, profiled by V8's own sampling log (--prof), 1 ms ticks"
+},
+{
+"id": "28224577-b188-4b2d-a5cc-386f4e83772e",
+"t": "cb1006f0c5"
+},
+{
+"id": "b1c22739-3207-4074-a9f2-035696750649",
+"t": "48886574729"
+},
+{
 "id": "09671ab0-7792-4939-8278-dfabc2d78614",
 "t": "Type checking is the largest part, about 2.1 s of plain pinball’s load; then setting up the livelits, evaluating on the main thread, parsing, and garbage collection."
 },
@@ -380,8 +400,8 @@
 "t": "Other decks’ slides are parsed at every load: the console shows the backpack and parser docs’ slides being parsed while a livelit slide loads."
 },
 {
-"id": "5b78279a-233a-4995-a1b4-115d4da6cdfa",
-"t": "Foreign pinball takes about 10 s more than plain pinball to draw; which phase takes the time is being measured."
+"id": "cd549b5b-9553-41c9-b6be-4cfb8fc9e381",
+"t": "Foreign pinball takes about 9 s more than plain pinball to draw, and most of it is the interpreter evaluating Hazel by substitution on the main thread, plus the garbage that leaves."
 },
 {
 "id": "c806a1d4-7d6c-4b2d-a59d-b46f845b3078",
@@ -392,8 +412,32 @@
 "t": "About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign."
 },
 {
-"id": "9ede2401-c95e-4d93-81d1-6a6c44587cad",
-"t": "The DevTools profiler could not be stopped on the foreign slides (it waits for the page’s main thread), so their split by phase comes from V8’s own sampling log, written from V8’s own thread: being measured now."
+"id": "6bf622a8-7edd-43b1-86ab-b36a496ce413",
+"t": "V8’s own log (build B4) shows where: the interpreter on the main thread, and the garbage it leaves."
+},
+{
+"id": "3ee6b432-850c-4c8c-96de-367de50485ca",
+"t": "During foreign pinball’s load the main thread spends 5.4 s evaluating Hazel by substitution, against 0.4 s for plain pinball, and 3.3 s collecting garbage, against 0.8 s (table 4)."
+},
+{
+"id": "2f4174db-fa44-4651-ac9e-0c23525c6b68",
+"t": "Those two account for about 7.5 of the 9.3 s between them."
+},
+{
+"id": "ec9c2aa6-da04-41e2-acd8-7390b6603583",
+"t": "Gnome Dig’s foreign slide shows the same: 3.8 s evaluating and 2.7 s collecting."
+},
+{
+"id": "14ad39b3-7b21-4443-92f4-94cd2c66a545",
+"t": "The hottest code is substitution: Substitution.in_exp replaces each bound variable with a copy of its value, and Exp.replace_all_ids gives every node of every copy a fresh id."
+},
+{
+"id": "9c880e91-f2a6-4b38-ab94-c52f90eec490",
+"t": "Closing a closure over a large environment (a livelit definition’s helpers) copies each helper once per use, and its helpers’ helpers inside it."
+},
+{
+"id": "221200c6-14a6-4401-830a-46e2046cfe6e",
+"t": "Which foreign-only step asks for it is being measured now: the next run records the caller in the editor for every evaluation sample."
 },
 {
 "id": "25848964-166e-4b58-97ee-54c7b6a77e5d",
@@ -404,8 +448,212 @@
 "t": "Both run their game after the draw: in the browser pane, foreign pinball at 60.7 fps with each frame busy 7.5 ms (median), plain pinball at 52 fps with each frame busy 10.2 ms."
 },
 {
-"id": "3afff613-cd13-4bd2-a4b5-d951d71cb32f",
-"t": "The stuck profiler is a separate question."
+"id": "d7c6bdec-5d02-46e4-962e-746895671f01",
+"t": "The DevTools profiler could not be stopped on the foreign slides, which is why build B4 uses V8’s own log."
+},
+{
+"id": "125474c7-06c9-44aa-8040-8526197c0333",
+"t": "Table 4."
+},
+{
+"id": "5c75805a-04a7-4a4e-a512-4ccfbe26aad2",
+"t": "The main thread until the slide draws, by phase, on build B4 (V8’s log, milliseconds = 1 ms ticks)."
+},
+{
+"id": "e7d15b07-0fd5-4a20-abd2-85b2af1e961b",
+"t": "Each tick goes to the innermost phase on its stack; “other” includes V8’s own parsing and compiling of JavaScript."
+},
+{
+"id": "f3e4c554-8193-4824-aeb8-cbef633ce3c6",
+"t": "phase (innermost)"
+},
+{
+"id": "d4d95bd9-05fc-406e-ba68-7a8a06fbc9a1",
+"t": "Pinball"
+},
+{
+"id": "022e2454-efd0-488a-9d13-d9e18993844e",
+"t": "Pinball, Foreign Model"
+},
+{
+"id": "0baba0d8-0742-4986-99d1-5283690c310d",
+"t": "Gnome Dig, Foreign Model"
+},
+{
+"id": "67ef624b-1d0d-45b3-9af4-241a0f207b86",
+"t": "evaluation"
+},
+{
+"id": "24adc470-efde-4e28-88bd-10a738d1d14a",
+"t": "411"
+},
+{
+"id": "da224ecd-f383-4ce1-a4bc-e33c9223bd6e",
+"t": "5,388"
+},
+{
+"id": "36936111-b095-4ffb-a51a-b313224fb986",
+"t": "3,783"
+},
+{
+"id": "fd0a3445-31b8-47e7-a604-04623fa95014",
+"t": "gc"
+},
+{
+"id": "5176cd39-f943-4edc-b216-24dd2c738bdd",
+"t": "788"
+},
+{
+"id": "468b76b3-c253-4092-92cd-a8b6c6c24b45",
+"t": "3,273"
+},
+{
+"id": "5deccffc-907c-44a5-b481-dfaad3e7bdd9",
+"t": "2,689"
+},
+{
+"id": "2b2c6561-e870-415f-9968-8170d602905e",
+"t": "statics"
+},
+{
+"id": "585e7b2c-76c2-4f6f-ba9e-6f525d03dbeb",
+"t": "1,967"
+},
+{
+"id": "d3bce1c5-99b9-4b3f-a1a8-fa970a1dfdbc",
+"t": "1,805"
+},
+{
+"id": "802acc15-39f4-4cca-828f-9d40b7ac973e",
+"t": "904"
+},
+{
+"id": "f207bd6d-3d00-47ca-b36f-ac7a204d3566",
+"t": "parse"
+},
+{
+"id": "d942b805-62f2-4867-bfdc-1fc64f63c7da",
+"t": "884"
+},
+{
+"id": "c31cedb6-7b23-4283-9c1e-5d67f2417b80",
+"t": "856"
+},
+{
+"id": "cfae16ae-f3c9-41db-bcbb-1088e9264ec0",
+"t": "1,168"
+},
+{
+"id": "85dfbda1-ce12-453f-a432-a55dc1e4228b",
+"t": "view"
+},
+{
+"id": "54cc16df-50d8-4c83-8c68-d603b0e15b4c",
+"t": "754"
+},
+{
+"id": "2e3857d7-e386-4c82-a35e-931f4259f6e4",
+"t": "741"
+},
+{
+"id": "04bc82b9-72ae-450e-89f4-be1a66b02d83",
+"t": "1,241"
+},
+{
+"id": "65460f94-7729-433f-b28c-e9c6e051dca9",
+"t": "hazel-jit compile"
+},
+{
+"id": "7bdfb45e-c4d1-4b2c-9359-70a1d6a1755b",
+"t": "327"
+},
+{
+"id": "c6e26071-9ab9-43b7-b570-d49ed794fcb7",
+"t": "289"
+},
+{
+"id": "9fad176d-0fb5-47a2-91a6-faff235dcf08",
+"t": "113"
+},
+{
+"id": "1338b5db-902b-497c-84a0-921aaeab2807",
+"t": "hazel-jit run"
+},
+{
+"id": "aa9f1868-c3a4-43db-b9ed-5aa13445d1f5",
+"t": "120"
+},
+{
+"id": "d142fbe0-c809-431d-a50d-446b42e8ca6f",
+"t": "98"
+},
+{
+"id": "01824ff5-e655-43c5-a695-6a5e7e5ab63f",
+"t": "81"
+},
+{
+"id": "5f8ef620-e2dd-469f-89cc-638ec3fe468f",
+"t": "livelit"
+},
+{
+"id": "4123c1a5-512e-4e50-9b12-79e7d1a9b9fc",
+"t": "21"
+},
+{
+"id": "90388f0d-f533-4dbd-911e-51de323ce20d",
+"t": "231"
+},
+{
+"id": "03d34a3f-945a-41de-914c-512631073258",
+"t": "112"
+},
+{
+"id": "b873e706-fdda-43b5-a151-10977d190488",
+"t": "persistence"
+},
+{
+"id": "b314f143-4d97-43af-a004-6a1cdb879d35",
+"t": "302"
+},
+{
+"id": "87e4b969-2de2-4972-bbc1-0302270ff3fc",
+"t": "285"
+},
+{
+"id": "043d7cae-b86e-4232-b901-8233851acdef",
+"t": "548"
+},
+{
+"id": "f77ee9fd-8480-42e1-b015-75f2963b04a4",
+"t": "other"
+},
+{
+"id": "5e58b068-62d9-4324-9b11-45ec48d071bd",
+"t": "498"
+},
+{
+"id": "da61b25d-865b-433b-9b18-a6cc1a1284fa",
+"t": "1,784"
+},
+{
+"id": "a9225e41-c06f-4bb9-b758-4147dfa10bce",
+"t": "2,236"
+},
+{
+"id": "f277060b-826f-4db3-9429-7d58cfd55d4a",
+"t": "drawn at (s)"
+},
+{
+"id": "70fd3007-f260-4a54-9db6-503260ee852d",
+"t": "10.0"
+},
+{
+"id": "e28dbbc4-c13b-46c1-993a-db3b17de6c5f",
+"t": "19.3"
+},
+{
+"id": "3284042b-604b-40b6-8cce-2f78a9acef9a",
+"t": "17.9"
 },
 {
 "id": "2b1743e2-5702-4c1c-9f34-ec936340be5f",
@@ -420,7 +668,7 @@
 "t": "Pinball loaded twice, to show the noise."
 },
 {
-"id": "f3e4c554-8193-4824-aeb8-cbef633ce3c6",
+"id": "fd7c64f6-d2a4-4020-94f2-9240f7375797",
 "t": "phase (innermost)"
 },
 {
@@ -436,7 +684,7 @@
 "t": "Gnome Dig"
 },
 {
-"id": "2b2c6561-e870-415f-9968-8170d602905e",
+"id": "c686b48b-57b4-4d35-9029-65a31c6f679f",
 "t": "statics"
 },
 {
@@ -452,7 +700,7 @@
 "t": "989"
 },
 {
-"id": "f207bd6d-3d00-47ca-b36f-ac7a204d3566",
+"id": "c5d683fb-7fbc-403c-a9ad-4382ebf8a58f",
 "t": "parse"
 },
 {
@@ -468,7 +716,7 @@
 "t": "1,474"
 },
 {
-"id": "85dfbda1-ce12-453f-a432-a55dc1e4228b",
+"id": "12ea0f45-2134-460c-a723-98e76daaa3a3",
 "t": "view"
 },
 {
@@ -484,7 +732,7 @@
 "t": "1,693"
 },
 {
-"id": "fd0a3445-31b8-47e7-a604-04623fa95014",
+"id": "53d5413b-a505-4f03-a984-c766bfd62a37",
 "t": "gc"
 },
 {
@@ -500,7 +748,7 @@
 "t": "676"
 },
 {
-"id": "67ef624b-1d0d-45b3-9af4-241a0f207b86",
+"id": "5568a60a-1d3b-45f1-a51d-5c41a811c818",
 "t": "evaluation"
 },
 {
@@ -516,7 +764,7 @@
 "t": "143"
 },
 {
-"id": "b873e706-fdda-43b5-a151-10977d190488",
+"id": "d4d4a75d-e78d-47e8-8bcd-0b81ebcc2198",
 "t": "persistence"
 },
 {
@@ -532,7 +780,7 @@
 "t": "622"
 },
 {
-"id": "65460f94-7729-433f-b28c-e9c6e051dca9",
+"id": "51fe0791-089f-4330-adf9-156b97c0ba7e",
 "t": "hazel-jit compile"
 },
 {
@@ -540,7 +788,7 @@
 "t": "290"
 },
 {
-"id": "c6e26071-9ab9-43b7-b570-d49ed794fcb7",
+"id": "09a16649-4733-492f-9f8c-ee270ef9e528",
 "t": "289"
 },
 {
@@ -548,11 +796,11 @@
 "t": "137"
 },
 {
-"id": "1338b5db-902b-497c-84a0-921aaeab2807",
+"id": "e28dfc6c-c73e-4495-b22d-1e8863615fd1",
 "t": "hazel-jit run"
 },
 {
-"id": "d142fbe0-c809-431d-a50d-446b42e8ca6f",
+"id": "89a22e1d-d1b3-439a-91e4-3e7bc06e3334",
 "t": "98"
 },
 {
@@ -560,11 +808,11 @@
 "t": "115"
 },
 {
-"id": "89a22e1d-d1b3-439a-91e4-3e7bc06e3334",
+"id": "1159b4bc-b2a8-4dc5-ae37-a144e36503c9",
 "t": "98"
 },
 {
-"id": "5f8ef620-e2dd-469f-89cc-638ec3fe468f",
+"id": "e16ca40f-3bb2-46b1-9c90-bb7a92d8c3c9",
 "t": "livelit"
 },
 {
@@ -596,7 +844,7 @@
 "t": "711"
 },
 {
-"id": "f77ee9fd-8480-42e1-b015-75f2963b04a4",
+"id": "233576fb-8256-4259-90bd-27cd437d748f",
 "t": "other"
 },
 {
@@ -616,12 +864,12 @@
 "t": "The largest gains would come from the foreign slides’ extra 10 s and from not repeating the same type check at every load."
 },
 {
-"id": "7d1375a7-d4c1-4b8a-a518-c85d55c03eb3",
-"t": "Find and remove the foreign cost (section 4)."
+"id": "d4a234b3-b902-473e-903c-ec97c8f22dba",
+"t": "Remove the foreign cost (section 4): find the foreign-only step that evaluates by substitution, and have it use the compiled definition, or evaluate once and keep the result."
 },
 {
-"id": "9f7c4521-e2de-4020-8180-7c6d2da1758c",
-"t": "If it is hazel-jit compiling the livelit at load, compile it once at build time, as Gnome world’s parts already are, or keep the compiled code by the definition’s hash."
+"id": "3e22253e-caf1-45bb-8c8c-6efdee3d06a0",
+"t": "About 9 s on pinball, 8 s on Gnome Dig."
 },
 {
 "id": "19ee0f1f-fce6-4b46-9706-556d5379b599",
@@ -680,8 +928,8 @@
 "t": "Nothing here ran on the laptop."
 },
 {
-"id": "7ce5dabd-4e47-4eef-b11b-fee64bcdc6c5",
-"t": "The foreign cost: which phase (section 4)."
+"id": "3d449ddd-fda0-4d74-9d2a-04520128798c",
+"t": "The foreign cost: which step asks for the substitution (section 4)."
 },
 {
 "id": "914022d7-b3e8-4729-84c1-56bd1f717fd8",

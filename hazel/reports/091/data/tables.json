@@ -26,6 +26,12 @@
     "as B2, profiled plain and foreign games side by side, each sample split by phase",
     "96c5bd300f",
     "48880586743"
+   ],
+   [
+    "B4",
+    "as B2, profiled by V8's own sampling log (--prof), 1 ms ticks",
+    "cb1006f0c5",
+    "48886574729"
    ]
   ]
  },
@@ -88,6 +94,84 @@
    [
     "parser (FastParse.re)",
     "674"
+   ]
+  ]
+ },
+ {
+  "section": "4. The foreign cost#copy link",
+  "section_id": "foreign",
+  "columns": [
+   "phase (innermost)",
+   "Pinball",
+   "Pinball, Foreign Model",
+   "Gnome Dig, Foreign Model"
+  ],
+  "rows": [
+   [
+    "evaluation",
+    "411",
+    "5,388",
+    "3,783"
+   ],
+   [
+    "gc",
+    "788",
+    "3,273",
+    "2,689"
+   ],
+   [
+    "statics",
+    "1,967",
+    "1,805",
+    "904"
+   ],
+   [
+    "parse",
+    "884",
+    "856",
+    "1,168"
+   ],
+   [
+    "view",
+    "754",
+    "741",
+    "1,241"
+   ],
+   [
+    "hazel-jit compile",
+    "327",
+    "289",
+    "113"
+   ],
+   [
+    "hazel-jit run",
+    "120",
+    "98",
+    "81"
+   ],
+   [
+    "livelit",
+    "21",
+    "231",
+    "112"
+   ],
+   [
+    "persistence",
+    "302",
+    "285",
+    "548"
+   ],
+   [
+    "other",
+    "498",
+    "1,784",
+    "2,236"
+   ],
+   [
+    "drawn at (s)",
+    "10.0",
+    "19.3",
+    "17.9"
    ]
   ]
  },
