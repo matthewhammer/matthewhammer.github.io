@@ -91,7 +91,6 @@ body = f'''<body><main>
 <li><b>The worker idles</b> about 90% of the load; the main thread does the work (section 2).</li>
 <li><b>Foreign costs 2.3×:</b> pinball draws in 6.7 s with its model in the text and in 16.5 s with it foreign (figure 1).</li>
 <li><b>Type checking</b> is the largest single phase of plain pinball’s load, about 1.9 s (table 3).</li>
-<li><b>Foreign slides stay busy</b> after they draw; plain ones go quiet (section 4).</li>
 <li><b>Seven ideas,</b> two of them about 3 s each (section 5).</li>
 </ul>
 <h2 id="outline">Outline</h2>
@@ -132,7 +131,7 @@ body = f'''<body><main>
 </ul>
 
 <h2 id="foreign">4. The foreign cost</h2>
-<p><b>Foreign pinball takes about 10 s more than plain pinball to draw, and keeps the main thread busy after it draws; which phase takes the time is being measured.</b></p>
+<p><b>Foreign pinball takes about 10 s more than plain pinball to draw; which phase takes the time is being measured.</b></p>
 {foreign}
 {phases}
 
@@ -163,7 +162,7 @@ body = f'''<body><main>
 <li><b>The foreign cost:</b> which phase (section 4).</li>
 <li><b>The laptop’s 40 s:</b> how much is the machine, and how much a busy or hidden pane.</li>
 <li><b>Warm loads:</b> every load here is cold; what does a second load in the same browser cost?</li>
-<li><b>After the draw:</b> what keeps a foreign slide’s main thread busy (section 4).</li>
+<li><b>The stuck profiler:</b> why DevTools could not stop profiling a foreign slide.</li>
 </ol>
 </main></body>'''
 

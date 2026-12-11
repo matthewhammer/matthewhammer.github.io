@@ -36,10 +36,6 @@
 "t": "Type checking is the largest single phase of plain pinball’s load, about 1.9 s (table 3)."
 },
 {
-"id": "7cb55002-a2a7-49b9-885b-8312695e6c18",
-"t": "Foreign slides stay busy after they draw; plain ones go quiet (section 4)."
-},
-{
 "id": "562ec0ab-932a-4b2e-91ab-c96d518ab698",
 "t": "Seven ideas, two of them about 3 s each (section 5)."
 },
@@ -384,8 +380,8 @@
 "t": "Other decks’ slides are parsed at every load: the console shows the backpack and parser docs’ slides being parsed while a livelit slide loads."
 },
 {
-"id": "800b6cb1-a9c9-4f74-90cb-76f8f54a7d31",
-"t": "Foreign pinball takes about 10 s more than plain pinball to draw, and keeps the main thread busy after it draws; which phase takes the time is being measured."
+"id": "5b78279a-233a-4995-a1b4-115d4da6cdfa",
+"t": "Foreign pinball takes about 10 s more than plain pinball to draw; which phase takes the time is being measured."
 },
 {
 "id": "c806a1d4-7d6c-4b2d-a59d-b46f845b3078",
@@ -396,28 +392,20 @@
 "t": "About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign."
 },
 {
-"id": "6629c58e-3edc-47e9-a7f7-3a527e831c21",
-"t": "A second finding: a foreign game slide keeps its main thread busy after it draws, and the plain ones do not."
+"id": "9ede2401-c95e-4d93-81d1-6a6c44587cad",
+"t": "The DevTools profiler could not be stopped on the foreign slides (it waits for the page’s main thread), so their split by phase comes from V8’s own sampling log, written from V8’s own thread: being measured now."
 },
 {
-"id": "b6bf7ed9-e10a-4a8a-af68-b690995892fe",
-"t": "The DevTools profiler stops only when the page gives it the main thread."
+"id": "25848964-166e-4b58-97ee-54c7b6a77e5d",
+"t": "Corrected: an earlier revision said a foreign slide keeps its main thread busy after it draws and a plain one does not."
 },
 {
-"id": "001223ca-aaf0-47ff-bff9-0f6a33444080",
-"t": "For every plain slide it stopped at once; for every foreign slide it waited five minutes and gave up, even with the game’s frames stopped from outside."
+"id": "0130f221-38ce-445c-91e7-336fe9229e54",
+"t": "Both run their game after the draw: in the browser pane, foreign pinball at 60.7 fps with each frame busy 7.5 ms (median), plain pinball at 52 fps with each frame busy 10.2 ms."
 },
 {
-"id": "73eca5e4-97a0-4e8a-b7ee-0c091d305ae4",
-"t": "Something on the foreign slides runs without a break."
-},
-{
-"id": "7dfc3b49-649a-4f22-b013-2b81edeef75d",
-"t": "It would also make the page feel slow to respond after it loads."
-},
-{
-"id": "ecc6f52f-0f91-4b69-8132-ec298f190d6f",
-"t": "Measuring now with V8’s own sampling log, which V8 writes from its own thread, so a busy page cannot block it: the foreign slides by phase, until the draw and for 15 s after."
+"id": "3afff613-cd13-4bd2-a4b5-d951d71cb32f",
+"t": "The stuck profiler is a separate question."
 },
 {
 "id": "2b1743e2-5702-4c1c-9f34-ec936340be5f",
@@ -704,7 +692,7 @@
 "t": "Warm loads: every load here is cold; what does a second load in the same browser cost?"
 },
 {
-"id": "692c17b7-fc40-4852-bf08-27d9b902a79a",
-"t": "After the draw: what keeps a foreign slide’s main thread busy (section 4)."
+"id": "43fb1d11-b905-4d90-9c63-6e6c586d4224",
+"t": "The stuck profiler: why DevTools could not stop profiling a foreign slide."
 }
 ]
