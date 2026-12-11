@@ -3,7 +3,8 @@
  "blurb": "Why our game slides load slowly: almost all of it is Hazel's own work on the page's main thread (parse, type check, evaluate, livelits, garbage collection) while the worker waits. A foreign model costs 2.3 times: pinball draws in 6.7 s plain and 16.5 s foreign. Seven ideas.",
  "builds": {
   "B1": "e336598df3",
-  "B2": "3d3d2a9510"
+  "B2": "3d3d2a9510",
+  "B3": "96c5bd300f"
  },
  "files": [
   "gen091.py",

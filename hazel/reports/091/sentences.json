@@ -32,8 +32,12 @@
 "t": "Foreign costs 2.3×: pinball draws in 6.7 s with its model in the text and in 16.5 s with it foreign (figure 1)."
 },
 {
-"id": "21836ef6-dd67-41b6-9bed-9fdb5c0911cd",
-"t": "Type checking is the largest single part, about 2.1 s of pinball’s load (table 2)."
+"id": "f1e7e9d8-06b2-4f1f-9fbb-09e2eadf3ff9",
+"t": "Type checking is the largest single phase of plain pinball’s load, about 1.9 s (table 3)."
+},
+{
+"id": "7cb55002-a2a7-49b9-885b-8312695e6c18",
+"t": "Foreign slides stay busy after they draw; plain ones go quiet (section 4)."
 },
 {
 "id": "562ec0ab-932a-4b2e-91ab-c96d518ab698",
@@ -216,6 +220,22 @@
 "t": "48876326302"
 },
 {
+"id": "14434a49-4d18-46e4-a143-729076a071ce",
+"t": "B3"
+},
+{
+"id": "5634e794-df49-4f6b-821a-e998d81ef520",
+"t": "as B2, profiled plain and foreign games side by side, each sample split by phase"
+},
+{
+"id": "8bb5f3a0-2c19-415d-9376-e5626588241f",
+"t": "96c5bd300f"
+},
+{
+"id": "d788ffe7-3890-4a94-beef-32dc031c51c5",
+"t": "48880586743"
+},
+{
 "id": "09671ab0-7792-4939-8278-dfabc2d78614",
 "t": "Type checking is the largest part, about 2.1 s of plain pinball’s load; then setting up the livelits, evaluating on the main thread, parsing, and garbage collection."
 },
@@ -364,20 +384,244 @@
 "t": "Other decks’ slides are parsed at every load: the console shows the backpack and parser docs’ slides being parsed while a livelit slide loads."
 },
 {
-"id": "58e76b70-cfeb-425f-a033-41ada1513e07",
-"t": "Foreign pinball takes 9.8 s more than plain pinball to draw, on the same build; which phase takes it is being measured."
+"id": "800b6cb1-a9c9-4f74-90cb-76f8f54a7d31",
+"t": "Foreign pinball takes about 10 s more than plain pinball to draw, and keeps the main thread busy after it draws; which phase takes the time is being measured."
 },
 {
-"id": "c643ca82-ebb2-4022-9261-cf1db4daf89e",
-"t": "Being measured now."
+"id": "c806a1d4-7d6c-4b2d-a59d-b46f845b3078",
+"t": "Measured twice on build B3, the gap holds: plain pinball drew in 8.4 and 7.9 s, foreign pinball in 17.8 and 17.6 s; plain Gnome Dig in 7.4 s, foreign Gnome Dig in 15.8 s."
 },
 {
-"id": "d49ac0cf-9406-4cff-9cc7-d2fa866e1ecb",
-"t": "The foreign slides’ profiles were lost in the first runs: once the game draws, its frames keep the main thread so busy that the profiler cannot stop."
+"id": "060776f1-ef83-4d63-b6d7-386d52b2004d",
+"t": "About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign."
 },
 {
-"id": "06af4de0-3881-403b-963a-d0a5eae062c1",
-"t": "The next run stops the game’s frames the moment it draws, profiles plain and foreign side by side twice each, and splits every sample by the innermost phase on its stack (parse, type check, evaluation, livelit, hazel-jit compile, hazel-jit run, persistence, view, GC)."
+"id": "6629c58e-3edc-47e9-a7f7-3a527e831c21",
+"t": "A second finding: a foreign game slide keeps its main thread busy after it draws, and the plain ones do not."
+},
+{
+"id": "b6bf7ed9-e10a-4a8a-af68-b690995892fe",
+"t": "The DevTools profiler stops only when the page gives it the main thread."
+},
+{
+"id": "001223ca-aaf0-47ff-bff9-0f6a33444080",
+"t": "For every plain slide it stopped at once; for every foreign slide it waited five minutes and gave up, even with the game’s frames stopped from outside."
+},
+{
+"id": "73eca5e4-97a0-4e8a-b7ee-0c091d305ae4",
+"t": "Something on the foreign slides runs without a break."
+},
+{
+"id": "7dfc3b49-649a-4f22-b013-2b81edeef75d",
+"t": "It would also make the page feel slow to respond after it loads."
+},
+{
+"id": "ecc6f52f-0f91-4b69-8132-ec298f190d6f",
+"t": "Measuring now with V8’s own sampling log, which V8 writes from its own thread, so a busy page cannot block it: the foreign slides by phase, until the draw and for 15 s after."
+},
+{
+"id": "2b1743e2-5702-4c1c-9f34-ec936340be5f",
+"t": "Table 3."
+},
+{
+"id": "6fbf1a6f-a9a9-4be1-a388-ec7be83157c4",
+"t": "The plain game slides on build B3: milliseconds of the main thread in each phase until the slide draws, each sample given to the innermost phase on its stack."
+},
+{
+"id": "d6e0a818-516f-4a94-a791-14b549dde33d",
+"t": "Pinball loaded twice, to show the noise."
+},
+{
+"id": "f3e4c554-8193-4824-aeb8-cbef633ce3c6",
+"t": "phase (innermost)"
+},
+{
+"id": "b2a6dbbb-2f59-4f3a-a80d-26b392083230",
+"t": "Pinball, 1st"
+},
+{
+"id": "cd18ca96-408d-4c9f-9124-6e1ccf3fc821",
+"t": "Pinball, 2nd"
+},
+{
+"id": "9c59bfee-4061-4c1a-b966-5a4b486229c6",
+"t": "Gnome Dig"
+},
+{
+"id": "2b2c6561-e870-415f-9968-8170d602905e",
+"t": "statics"
+},
+{
+"id": "dfb22590-ce5e-423e-b186-3d20556f3968",
+"t": "1,919"
+},
+{
+"id": "5b31a16a-d51a-43d0-8429-675c105802e9",
+"t": "1,910"
+},
+{
+"id": "cff815a0-28ba-467e-a2ff-609be2b0b3e2",
+"t": "989"
+},
+{
+"id": "f207bd6d-3d00-47ca-b36f-ac7a204d3566",
+"t": "parse"
+},
+{
+"id": "47996586-c4ab-4c41-bcb1-b9676da2a3d2",
+"t": "1,120"
+},
+{
+"id": "7ba0eb64-b71a-488c-a51d-1c980c5ba3f0",
+"t": "1,125"
+},
+{
+"id": "70040a6f-d157-4ece-adf8-f42c4e92d413",
+"t": "1,474"
+},
+{
+"id": "85dfbda1-ce12-453f-a432-a55dc1e4228b",
+"t": "view"
+},
+{
+"id": "a4bfdaf8-d0d3-46fd-a15a-ab92f4036330",
+"t": "1,026"
+},
+{
+"id": "1ead5939-0599-4888-83b7-0315dd14c008",
+"t": "1,018"
+},
+{
+"id": "625003ec-0555-49e4-9ca2-ed027568ddbc",
+"t": "1,693"
+},
+{
+"id": "fd0a3445-31b8-47e7-a604-04623fa95014",
+"t": "gc"
+},
+{
+"id": "3272e44a-af01-4090-a623-4c2e8f522e35",
+"t": "1,229"
+},
+{
+"id": "97f9438b-2d99-43b7-8e78-8226c1e6108b",
+"t": "1,088"
+},
+{
+"id": "3da03653-aaee-409c-a4aa-d19f69b2ca17",
+"t": "676"
+},
+{
+"id": "67ef624b-1d0d-45b3-9af4-241a0f207b86",
+"t": "evaluation"
+},
+{
+"id": "4b4bceb4-3621-49f4-8030-a4a36dbdc4ee",
+"t": "715"
+},
+{
+"id": "d4c2fedc-e518-4130-8d53-97b2c5225d74",
+"t": "689"
+},
+{
+"id": "b8e92b73-694d-4d32-80d0-16041305905e",
+"t": "143"
+},
+{
+"id": "b873e706-fdda-43b5-a151-10977d190488",
+"t": "persistence"
+},
+{
+"id": "733737a4-90e6-42aa-9ef9-6cb52f9e41d4",
+"t": "379"
+},
+{
+"id": "5ac1131d-cc05-45a3-8428-374a6e640e3f",
+"t": "328"
+},
+{
+"id": "250cecd6-5daa-4ba9-b40b-ca96b3d009ff",
+"t": "622"
+},
+{
+"id": "65460f94-7729-433f-b28c-e9c6e051dca9",
+"t": "hazel-jit compile"
+},
+{
+"id": "57729e13-8f43-424d-be05-ed3528256884",
+"t": "290"
+},
+{
+"id": "c6e26071-9ab9-43b7-b570-d49ed794fcb7",
+"t": "289"
+},
+{
+"id": "42c56900-4e7c-4a28-b255-f91fbe22718d",
+"t": "137"
+},
+{
+"id": "1338b5db-902b-497c-84a0-921aaeab2807",
+"t": "hazel-jit run"
+},
+{
+"id": "d142fbe0-c809-431d-a50d-446b42e8ca6f",
+"t": "98"
+},
+{
+"id": "0aea1187-adb0-4a58-b929-9aa73312e337",
+"t": "115"
+},
+{
+"id": "89a22e1d-d1b3-439a-91e4-3e7bc06e3334",
+"t": "98"
+},
+{
+"id": "5f8ef620-e2dd-469f-89cc-638ec3fe468f",
+"t": "livelit"
+},
+{
+"id": "de003869-06bd-47fc-988f-9dece14de0c4",
+"t": "44"
+},
+{
+"id": "9bd26dc4-8445-471c-bd8b-e99f589f3201",
+"t": "52"
+},
+{
+"id": "77041fc8-4bd7-4f04-967d-7b30058ff6a5",
+"t": "27"
+},
+{
+"id": "4c6e0035-d216-4833-a70b-d670771f3c8c",
+"t": "idle"
+},
+{
+"id": "e1479c46-71dd-46f4-81bd-211b9b03e961",
+"t": "494"
+},
+{
+"id": "5af848f2-1d39-4f1a-9818-6fa6b5e94de7",
+"t": "723"
+},
+{
+"id": "03c5a6e8-bc15-4864-bc7b-61f76da167fc",
+"t": "711"
+},
+{
+"id": "f77ee9fd-8480-42e1-b015-75f2963b04a4",
+"t": "other"
+},
+{
+"id": "58788e5d-2ec7-4d55-a6c6-3bb84cea8087",
+"t": "1,247"
+},
+{
+"id": "8bc04d5f-4ee7-42c7-94da-55315178868f",
+"t": "811"
+},
+{
+"id": "f8c40049-8796-41b7-82f8-588046de56f2",
+"t": "1,161"
 },
 {
 "id": "2926dcc4-ee2d-415d-bc6d-fa2b5c48e2a6",
@@ -460,7 +704,7 @@
 "t": "Warm loads: every load here is cold; what does a second load in the same browser cost?"
 },
 {
-"id": "44470826-c76d-4810-b010-4ffc573d439f",
-"t": "Gnome Dig: its plain slide has not been profiled yet; its foreign slide drew in 15 s on build B1."
+"id": "692c17b7-fc40-4852-bf08-27d9b902a79a",
+"t": "After the draw: what keeps a foreign slide’s main thread busy (section 4)."
 }
 ]

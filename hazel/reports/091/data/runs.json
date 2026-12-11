@@ -1,27 +1,182 @@
 {
  "builds": {
-  "B1": {"what": "release build, as deployed (no function names)", "commit": "e336598df3", "run": 48871300380},
-  "B2": {"what": "release build with --pretty --debuginfo (names and source lines; about 40% slower)", "commit": "3d3d2a9510", "run": 48876326302}
+  "B1": {
+   "what": "release build, as deployed (no function names)",
+   "commit": "e336598df3",
+   "run": 48871300380
+  },
+  "B2": {
+   "what": "release build with --pretty --debuginfo (names and source lines; about 40% slower)",
+   "commit": "3d3d2a9510",
+   "run": 48876326302
+  },
+  "B3": {
+   "what": "as B2, profiled plain and foreign games side by side, each sample split by phase",
+   "commit": "96c5bd300f",
+   "run": 48880586743
+  }
  },
- "B1": {"drawn": [
-  ["start page", "page", 1.04, 2.90],
-  ["Pinball", "plain", 0.76, 6.70],
-  ["Pinball, Foreign Model", "foreign", 0.72, 16.53],
-  ["Gnome Dig, Foreign Model", "foreign", 0.73, 14.96]
- ]},
- "B2": {"pinball_inclusive": [
-  ["type checking (Statics.re)", 2104],
-  ["  of which types (Typ.re)", 2103],
-  ["  of which constructor maps (ConstructorMap.re)", 1831],
-  ["code editor with statics (CodeWithStatics.re)", 1989],
-  ["editable code view (CodeEditable.re)", 1785],
-  ["garbage collector", 1319],
-  ["PerfMetrics.re", 1250],
-  ["livelit projector (LivelitProj.re)", 1243],
-  ["cached and definition statics (CachedStatics.re, DefStatics.re)", 1140],
-  ["projector views (ProjectorView.re)", 1026],
-  ["slide text to zipper (PersistentZipper.re)", 800],
-  ["evaluator, on the main thread (Evaluator.re)", 796],
-  ["parser (FastParse.re)", 674]
- ]}
+ "B1": {
+  "drawn": [
+   [
+    "start page",
+    "page",
+    1.04,
+    2.9
+   ],
+   [
+    "Pinball",
+    "plain",
+    0.76,
+    6.7
+   ],
+   [
+    "Pinball, Foreign Model",
+    "foreign",
+    0.72,
+    16.53
+   ],
+   [
+    "Gnome Dig, Foreign Model",
+    "foreign",
+    0.73,
+    14.96
+   ]
+  ]
+ },
+ "B2": {
+  "pinball_inclusive": [
+   [
+    "type checking (Statics.re)",
+    2104
+   ],
+   [
+    "  of which types (Typ.re)",
+    2103
+   ],
+   [
+    "  of which constructor maps (ConstructorMap.re)",
+    1831
+   ],
+   [
+    "code editor with statics (CodeWithStatics.re)",
+    1989
+   ],
+   [
+    "editable code view (CodeEditable.re)",
+    1785
+   ],
+   [
+    "garbage collector",
+    1319
+   ],
+   [
+    "PerfMetrics.re",
+    1250
+   ],
+   [
+    "livelit projector (LivelitProj.re)",
+    1243
+   ],
+   [
+    "cached and definition statics (CachedStatics.re, DefStatics.re)",
+    1140
+   ],
+   [
+    "projector views (ProjectorView.re)",
+    1026
+   ],
+   [
+    "slide text to zipper (PersistentZipper.re)",
+    800
+   ],
+   [
+    "evaluator, on the main thread (Evaluator.re)",
+    796
+   ],
+   [
+    "parser (FastParse.re)",
+    674
+   ]
+  ]
+ },
+ "B3": {
+  "slides": [
+   "Pinball, 1st",
+   "Pinball, 2nd",
+   "Gnome Dig"
+  ],
+  "order": [
+   "statics",
+   "parse",
+   "view",
+   "gc",
+   "evaluation",
+   "persistence",
+   "hazel-jit compile",
+   "hazel-jit run",
+   "livelit",
+   "idle",
+   "other"
+  ],
+  "phases": {
+   "Pinball, 1st": {
+    "statics": 1919,
+    "other": 1247,
+    "gc": 1229,
+    "parse": 1120,
+    "view": 1026,
+    "evaluation": 715,
+    "idle": 494,
+    "persistence": 379,
+    "hazel-jit compile": 290,
+    "hazel-jit run": 98,
+    "livelit": 44
+   },
+   "Pinball, 2nd": {
+    "statics": 1910,
+    "parse": 1125,
+    "gc": 1088,
+    "view": 1018,
+    "other": 811,
+    "idle": 723,
+    "evaluation": 689,
+    "persistence": 328,
+    "hazel-jit compile": 289,
+    "hazel-jit run": 115,
+    "livelit": 52
+   },
+   "Gnome Dig": {
+    "view": 1693,
+    "parse": 1474,
+    "other": 1161,
+    "statics": 989,
+    "idle": 711,
+    "gc": 676,
+    "persistence": 622,
+    "evaluation": 143,
+    "hazel-jit compile": 137,
+    "hazel-jit run": 98,
+    "livelit": 27
+   }
+  },
+  "drawn": {
+   "Pinball": [
+    8.37,
+    7.86
+   ],
+   "Pinball, Foreign Model": [
+    17.78,
+    17.65
+   ],
+   "Gnome Dig": [
+    7.45
+   ],
+   "Gnome Dig, Foreign Model": [
+    15.81
+   ]
+  },
+  "label": "The plain game slides on build B3: milliseconds of the main thread in each phase until the slide draws, each sample given to the innermost phase on its stack. Pinball loaded twice, to show the noise.",
+  "text": "<p>Measured twice on build B3, the gap holds: plain pinball drew in 8.4 and 7.9 s, foreign pinball in 17.8 and 17.6 s; plain Gnome Dig in 7.4 s, foreign Gnome Dig in 15.8 s. About 10 s for pinball and 8 s for Gnome Dig come from keeping the model foreign.</p>\n<p><b>A second finding: a foreign game slide keeps its main thread busy after it draws, and the plain ones do not.</b> The DevTools profiler stops only when the page gives it the main thread. For every plain slide it stopped at once; for every foreign slide it waited five minutes and gave up, even with the game’s frames stopped from outside. Something on the foreign slides runs without a break. It would also make the page feel slow to respond after it loads.</p>\n<p>Measuring now with V8’s own sampling log, which V8 writes from its own thread, so a busy page cannot block it: the foreign slides by phase, until the draw and for 15 s after.</p>"
+ }
 }

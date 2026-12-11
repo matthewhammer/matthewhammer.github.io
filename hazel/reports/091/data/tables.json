@@ -20,6 +20,12 @@
     "release build with --pretty --debuginfo (names and source lines; about 40% slower)",
     "3d3d2a9510",
     "48876326302"
+   ],
+   [
+    "B3",
+    "as B2, profiled plain and foreign games side by side, each sample split by phase",
+    "96c5bd300f",
+    "48880586743"
    ]
   ]
  },
@@ -82,6 +88,84 @@
    [
     "parser (FastParse.re)",
     "674"
+   ]
+  ]
+ },
+ {
+  "section": "4. The foreign cost#copy link",
+  "section_id": "foreign",
+  "columns": [
+   "phase (innermost)",
+   "Pinball, 1st",
+   "Pinball, 2nd",
+   "Gnome Dig"
+  ],
+  "rows": [
+   [
+    "statics",
+    "1,919",
+    "1,910",
+    "989"
+   ],
+   [
+    "parse",
+    "1,120",
+    "1,125",
+    "1,474"
+   ],
+   [
+    "view",
+    "1,026",
+    "1,018",
+    "1,693"
+   ],
+   [
+    "gc",
+    "1,229",
+    "1,088",
+    "676"
+   ],
+   [
+    "evaluation",
+    "715",
+    "689",
+    "143"
+   ],
+   [
+    "persistence",
+    "379",
+    "328",
+    "622"
+   ],
+   [
+    "hazel-jit compile",
+    "290",
+    "289",
+    "137"
+   ],
+   [
+    "hazel-jit run",
+    "98",
+    "115",
+    "98"
+   ],
+   [
+    "livelit",
+    "44",
+    "52",
+    "27"
+   ],
+   [
+    "idle",
+    "494",
+    "723",
+    "711"
+   ],
+   [
+    "other",
+    "1,247",
+    "811",
+    "1,161"
    ]
   ]
  }
