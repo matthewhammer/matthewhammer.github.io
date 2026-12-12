@@ -56,6 +56,10 @@ def cell(k, d, rows_=None):
     c["ptsort"] = st.median(pt) / 1e3 if pt else None
     c["cross_tree"] = ((c["build"] - c["ptsort"]) / (c["ptsort"] - c["repair"]) if c["ptsort"] > c["repair"] else None) if c["ptsort"] else None
     c["cross"] = (c["build"] - c["plain"]) / (c["plain"] - c["repair"]) if c["plain"] > c["repair"] else None
+    # (^ticket(1034)) the lazy plain sort to the same demanded prefix, from scratch, where measured
+    pl = [r["plazy"] for r in rs if "plazy" in r]
+    c["plazy"] = st.median(pl) / 1e3 if pl else None
+    c["cross_lazy"] = ((c["build"] - c["plazy"]) / (c["plazy"] - c["repair"]) if c["plazy"] > c["repair"] else None) if c["plazy"] else None
     return c
 DS = sorted({dkey(r) for r in rows if dkey(r) is not None}, key=dsort)
 # ---- (Matthew, 2026-12-12: "let's go to 100k instead of 50k"; "let's extend each report (92 and 93) rather than overwrite them";
@@ -93,6 +97,32 @@ def tab_ktune(num):
                  "Tuning K at 100,000 elements, compiled: each level at the first chunk and the whole output, 3 rounds of 30 removals each. "
                  "The two chosen, by report 88’s criteria with the whole output demanded: the fastest repair, and the soonest crossover.", num)
 
+# ---- (^ticket(1034), Astra's 2 x 2) separate runs with the lazy plain sort, in data/lazy/n<N>: strict or demand-driven, from
+# scratch or incremental, the algorithm, chunks and representation held fixed
+LAZY = {}
+for _d in sorted(glob.glob(os.path.join(HERE, "data", "lazy", "n*"))):
+    _rs = _rows(sorted(glob.glob(os.path.join(_d, "report92-k*.jsonl"))))
+    if _rs and any("plazy" in r for r in _rs):
+        _n = _rs[0]["n"]; _ks = sorted({r["K"] for r in _rs})
+        LAZY[_n] = {"KS": _ks, "C": {(k, d): cell(k, d, _rs) for k in _ks for d in ("one", "frac:0.1", "all")},
+                    "run": json.load(open(os.path.join(_d, "runs.json")))["run"] if os.path.exists(os.path.join(_d, "runs.json")) else ""}
+def tab_2x2(num):
+    body = []
+    for n, g in sorted(LAZY.items()):
+        for k in g["KS"]:
+            a = g["C"].get((k, "all"))
+            for d in ("one", "frac:0.1", "all"):
+                c = g["C"].get((k, d))
+                if not c or not c.get("plazy") or not a or not a.get("plazy"): continue
+                body.append([f"{n:,}" if d == "one" else "", f"{k}" if d == "one" else "", f"<b>{dlabel(d)}</b>", f"{c['elems']:,.0f}",
+                             ms(c["ptsort"]), ms(a["plazy"]), ms(c["plazy"]), ms(a["repair"]), ms(c["repair"]),
+                             f"{a['plazy'] / c['plazy']:.1f}×", f"{c['plazy'] / c['repair']:.1f}×", f"{a['repair'] / c['repair']:.1f}×", f"<b>{cr(c['cross_lazy'])}</b>"])
+    return table(["elements", "K", "demand", "elements held", "tree plain sort (values only)", "A: lazy plain sort, whole output", "B: lazy plain sort, this demand", "C: repair, whole output", "D: repair, this demand",
+                  "laziness from scratch (A ÷ B)", "reuse at this demand (B ÷ D)", "laziness in repairs (C ÷ D)", "crossover, the DCG against B (edits)"], body,
+                 "Astra’s 2 × 2, Fumola, compiled, the algorithm, chunks and representation held fixed. From scratch: A, the lazy plain sort (the DCG’s algorithm with closures for each merge’s rest, no thunks, no cells) forced to the whole output, the strict corner in the same representation; "
+                 "B, the same stopped at the demanded prefix. Incremental: C, a repair with the whole output demanded; D, a repair at this demand. The tree plain sort, eager over values alone, is beside them for scale. "
+                 "The crossover counts the edits until the DCG’s first run plus its repairs at this demand cost less than B each time. Separate runs from sections 2.3 and 2.8: "
+                 + ", ".join(f"{n:,} elements, Adapton/fumola run {g['run']}" for n, g in sorted(LAZY.items())) + ".", num)
 C = {(k, d): cell(k, d) for k in KS for d in DS}
 WHY = {8: "the fastest repair", 12: "the soonest crossover"}
 R88 = {8: "86 ms per repair, crossover after 3.10 edits", 12: "298 ms per repair, crossover after 2.57 edits"}
@@ -519,6 +549,15 @@ def _numbers():
         for (k, d), c in kc.items():
             if c: n[f"t{k}_{d}_rep"] = msx(c["repair"]); n[f"t{k}_{d}_cross"] = cr(c["cross"]); n[f"t{k}_{d}_over"] = f2(c["over"])
         n["h_ka"], n["h_kb"] = (str(KS100[0]), str(KS100[-1])) if KS100 else ("8", "12")
+    for n_, g in LAZY.items():   # (^ticket(1034)) the 2 x 2, section 2.9
+        for k in g["KS"]:
+            a = g["C"].get((k, "all"))
+            for d, dn in (("one", "one"), ("frac:0.1", "f1"), ("all", "all")):
+                c = g["C"].get((k, d))
+                if not c or not a or not c.get("plazy"): continue
+                t = f"z{n_ // 1000}k_{k}_{dn}"
+                n[t + "_ab"] = f1(a["plazy"] / c["plazy"]); n[t + "_bd"] = f1(c["plazy"] / c["repair"]); n[t + "_cd"] = f1(a["repair"] / c["repair"])
+                n[t + "_x"] = cr(c["cross_lazy"]); n[t + "_xa"] = cr(c["cross"]); n[t + "_b"] = msx(c["plazy"]); n[t + "_plain"] = msx(c["plain"]); n[t + "_ol"] = f"{c['build'] / c['plazy']:.2f}"
     for k, c in MC.items():
         t = f"min{k}"
         n[t + "_first"] = msx(c["build"]); n[t + "_rep"] = msx(c["repair"]); n[t + "_tree"] = f2(c["build"] / c["ptmin"]) if c.get("ptmin") else "—"
@@ -554,7 +593,7 @@ body = f'''<body><main>
 <li>1. <a href="#intro">Introduction</a></li>
 <li>2. <a href="#experiments">Experiments</a>
 <ol style="list-style: none"><li>2.1 <a href="#setup">Setup</a></li><li>2.2 <a href="#demand">Caching demand with various depth</a></li><li>2.3 <a href="#k{KS[0] if KS else 8}">K = {KS[0] if KS else 8}: the fastest repair</a></li>
-<li>2.4 <a href="#k{KS[-1] if KS else 12}">K = {KS[-1] if KS else 12}: the soonest crossover</a></li><li>2.5 <a href="#least">The minimum element by reduceUp, against the sort at #one</a></li><li>2.6 <a href="#memory">Memory over a series of kept edits</a></li><li>2.7 <a href="#perfmode">What Fumola’s performance mode changed</a></li><li>2.8 <a href="#n100000">At 100,000 elements, K tuned again</a></li><li>2.9 <a href="#summary">Summary: patterns and confounding factors</a></li></ol></li>
+<li>2.4 <a href="#k{KS[-1] if KS else 12}">K = {KS[-1] if KS else 12}: the soonest crossover</a></li><li>2.5 <a href="#least">The minimum element by reduceUp, against the sort at #one</a></li><li>2.6 <a href="#memory">Memory over a series of kept edits</a></li><li>2.7 <a href="#perfmode">What Fumola’s performance mode changed</a></li><li>2.8 <a href="#n100000">At 100,000 elements, K tuned again</a></li><li>2.9 <a href="#corners">Laziness and reuse, apart: the 2 × 2</a></li><li>2.10 <a href="#summary">Summary: patterns and confounding factors</a></li></ol></li>
 <li>3. <a href="#discussion">Discussion: open questions</a></li>
 <li>4. <a href="#conclusion">Conclusion and next steps</a></li>
 <li>Appendix A. <a href="#appendix-a">Measuring it again, on any machine</a></li>
@@ -607,7 +646,11 @@ body = f'''<body><main>
 {tab_min100(9) if MROWS100 else ""}
 {tab_mem100(10) if MEM100 else ""}
 {T("n100k4")}
-<h3 id="summary">2.9 Summary: patterns and confounding factors</h3>
+<h3 id="corners">2.9 Laziness and reuse, apart: the 2 × 2</h3>
+{T("corners")}
+{tab_2x2(11) if LAZY else ""}
+{T("corners2")}
+<h3 id="summary">2.10 Summary: patterns and confounding factors</h3>
 {T("summary")}
 {fig_repair(8)}
 <h2 id="discussion">3. Discussion: open questions</h2>
