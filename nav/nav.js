@@ -103,6 +103,11 @@
   #cnav a:hover { background: color-mix(in srgb, CanvasText 8%, transparent); }
   #cnav li.cn-site > .cn-row > a { font-weight: 700; }
   #cnav a[aria-current="page"] { background: color-mix(in srgb, #2563eb 16%, Canvas); font-weight: 600; }
+  #cnav .cn-thumb { display: block; margin: 4px 6px 3px 1.4em; }
+  #cnav .cn-thumb img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 6px; border: 1px solid color-mix(in srgb, CanvasText 14%, transparent); }
+  #cnav .cn-th-dark { display: none !important; }
+  :root[data-theme="dark"] #cnav .cn-th-light { display: none !important; } :root[data-theme="dark"] #cnav .cn-th-dark { display: block !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #cnav .cn-th-light { display: none !important; } :root:not([data-theme="light"]) #cnav .cn-th-dark { display: block !important; } }
   #cnav a.cn-linked::after { content: " •"; color: #2563eb; }
   #cnav .cn-on { margin: 2px 0 6px 1.4em; padding-left: 0.5em; border-left: 2px solid #2563eb; }
   #cnav .cn-on a { color: GrayText; font-size: 0.92em; } #cnav .cn-on a:hover { color: CanvasText; }
@@ -202,9 +207,17 @@
       const show = on => { tw.textContent = on ? "▾" : "▸"; tw.setAttribute("aria-expanded", String(on)); tw.setAttribute("aria-label", on ? "close" : "open");
         if (on && !sub) { sub = list(n.kids); li.append(sub); } if (sub) sub.hidden = !on; };
       if (n.kids.length) { show(open.has(n)); tw.addEventListener("click", () => show(tw.getAttribute("aria-expanded") !== "true")); }
-      if (n === cur) { if (extra) { const t = el("ul"); t.append(el("li", {}, el("div", { class: "cn-row" }, [el("span", { class: "cn-tw cn-leaf" }, "▸"),
-          el("a", { href: location.href, "aria-current": "page" }, document.title || "this page")]))); li.append(t); }
-        const on = ownOutline || onPage(); if (on) li.querySelector(".cn-row").after(on); }   // (right under this page's entry, before its children)
+      if (n === cur) {
+        // (a page under an entry, as a report under its series: its own entry, its card's drawing above its title (Matthew,
+        // 2026-12-13), and its "on this page" under that title, not between the series and the title, where it had been)
+        let row = li.querySelector(".cn-row");
+        if (extra) { const t = el("ul"), tli = el("li", { class: "cn-page" });
+          const th = document.querySelector('meta[name="nav-thumb"]'), thd = document.querySelector('meta[name="nav-thumb-dark"]');
+          if (th) tli.append(el("a", { href: location.href, class: "cn-thumb", tabindex: "-1", "aria-hidden": "true" },
+            [el("img", { src: th.content, alt: "", class: thd ? "cn-th-light" : "" }), ...(thd ? [el("img", { src: thd.content, alt: "", class: "cn-th-dark" })] : [])]));
+          row = el("div", { class: "cn-row" }, [el("span", { class: "cn-tw cn-leaf" }, "▸"), el("a", { href: location.href, "aria-current": "page" }, document.title || "this page")]);
+          tli.append(row); t.append(tli); li.append(t); }
+        const on = ownOutline || onPage(); if (on) row.after(on); }   // (right under this page's entry, before its children)
       return li;
     };
     const nav = el("nav", { id: "cnav", "aria-label": "Matthew Hammer's pages" });

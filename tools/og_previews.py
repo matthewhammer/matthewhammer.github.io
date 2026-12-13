@@ -91,7 +91,7 @@ def blurb(index, n):
     m = re.search(r'<(?:p class="blurb"|div class="q")>(.*?)</(?:p|div)>', index[i:i + 6000], re.S) if i >= 0 else None
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
 
-def tags(page, url, img, card=""):
+def tags(page, url, img, card="", thumbs=None):
     title = re.search(r'<title>(.*?)</title>', page, re.S)
     desc = re.search(r'<meta name="description" content="([^"]*)"', page)
     t = html.unescape(title.group(1).strip()) if title else ""
@@ -105,7 +105,10 @@ def tags(page, url, img, card=""):
             + f'<meta property="og:url" content="{a(url)}">\n<meta property="og:image" content="{a(img)}">\n'
             f'<meta property="og:image:width" content="{W}">\n<meta property="og:image:height" content="{H}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{a(img)}">\n'
-            "<!-- og: end -->\n")
+            # (Matthew, 2026-12-13: "It'd be cool of the nav bar on the LHS showed the thumbnail that corresponds to the open
+            # report, just above its title") the card's drawing, light and dark, for nav/nav.js to show
+            + ("".join(f'<meta name="{k}" content="{a(v)}">\n' for k, v in thumbs) if thumbs else "")
+            + "<!-- og: end -->\n")
 
 def collage(pictures, out):
     """Up to 9 report pictures, newest first, as a 3 x 3 grid at W x H on white (each 1200 x 630 picture is a ninth)."""
@@ -192,7 +195,13 @@ def run(series):
         if not ok:
             skipped.append(f"{n}: not drawn ({err})"); continue
         page = open(page_path).read()
-        block = tags(page, f"{base}{n}/", f"{base}{n}/og.png", blurb(index, n))
+        thumbs = None
+        if th[0] == "file":
+            thumbs = [("nav-thumb", base + th[1])]
+            dark = th[1].replace("thumb-light", "thumb-dark")
+            if dark != th[1] and os.path.exists(os.path.join(root, dark)):
+                thumbs.append(("nav-thumb-dark", base + dark))
+        block = tags(page, f"{base}{n}/", f"{base}{n}/og.png", blurb(index, n), thumbs)
         page = re.sub(r"<!-- og: begin.*?<!-- og: end -->\n", "", page, flags=re.S)
         page = re.sub(r"(</title>\n?)", lambda m: m.group(1) + ("" if m.group(1).endswith("\n") else "\n") + block, page, count=1)
         open(page_path, "w").write(page)
