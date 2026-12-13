@@ -1,0 +1,33 @@
+# matthewhammer.org: the repository's files served as they are, by a GitHub Actions deployment instead of Pages' legacy
+# Jekyll build (2026-12-13). The site uses nothing of Jekyll (no _config.yml, no front matter, no _ folders), the legacy
+# build took about 7 minutes, and legacy builds are limited to about ten an hour, which the dashboard's publishing every
+# ten minutes plus report publishing ran into. A custom workflow has no such limit. Deployments queue rather than cancel
+# each other, so every push's content goes up, in order.
+name: pages
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
