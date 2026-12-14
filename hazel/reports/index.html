@@ -67,7 +67,7 @@
       <div>
       <div class="num"><a href="098/"><code class="ref"><b>^report(</b>98<b>)</b></code></a> · 2026-12-13 · Hazel, incremental computation · <span class="wip">work in progress</span></div>
       <div class="title"><a href="098/">Adapton in Hazel’s Core? Hazel’s Incremental Evaluator, the Adapton Standard, and What Each Could Lend the Other (work in progress)</a></div>
-      <p class="blurb">Hazel's dev re-uses evaluation across program edits, keyed by the editor's ids, but not inside function calls, and type checks from scratch. Adapton re-uses across data changes, stops where a result is unchanged, and caches inside recursion. They compose: adapton-ml, OCaml like Hazel, could bring early cutoff to type checking.</p>
+      <p class="blurb">Hazel's type checker starts over at every edit. With adapton-ml, each definition a thunk, the context a hash trie of cells and the definitions a level tree, an edit re-analyzes at most 2 definitions: under 1 ms at 2,000 definitions, where dev takes 154 ms. Compared with related Hazel work.</p>
       </div>
     </li>
     <li>
