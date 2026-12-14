@@ -66,7 +66,7 @@
       ["Press", F + "/press/"], ["Alignment", F + "/alignment/"], ["Web play", F + "/web-play/"],
       ["Fumola-Hazel integration", F + "/hazel-integration/"], ["Hazel, with Fumola (a build)", F + "/hazel/experimental-lang-integration/"],
       ["mergeSort, drawn as a graph", H + "/replayground/mergeSort44.html"]]],
-    ["Adapton", A + "/", [["Adapton Lab's results", A + "/lab-results/"]]],
+    ["Adapton", A + "/"],
   ];
   // (for trying it out locally: a local server stands for its site)
   const LOCAL = { "localhost:8000": H + "/hazel/dashboard", "localhost:8136": H, "127.0.0.1:8136": H, "localhost:8137": H, "localhost:8765": A, "localhost:8766": F, "localhost:8767": F, "localhost:8768": F, "localhost:8769": F };
