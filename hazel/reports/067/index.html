@@ -6,6 +6,19 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hazel as an npm Package, Then and Now</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hazel as an npm Package, Then and Now">
+<meta property="og:description" content="Report 063&#x27;s questions and charts, asked again four days later of hazeljs 0.0.14, the first version on npm with hazel-jit. On each game&#x27;s own run of states, the package&#x27;s jit now takes 0.32 of the time of each game&#x27;s compiled.js, where it took 0.91 on 11-24 and, on 11-23&#x27;s repeated operations,…">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/067/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/067/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/067/og.png">
+<meta name="nav-thumb" content="https://matthewhammer.org/hazel/reports/067/img/thumb-light.svg">
+<meta name="nav-thumb-dark" content="https://matthewhammer.org/hazel/reports/067/img/thumb-dark.svg">
+<!-- og: end -->
 <meta name="description" content="Report 063&#x27;s questions and charts, asked again four days later of hazeljs 0.0.14, the first version on npm with hazel-jit. On each game&#x27;s own run of states, the package&#x27;s jit now takes 0.32 of the time of each game&#x27;s compiled.js, where it took 0.91 on 11-24 and, on 11-23&#x27;s repeated operations, 7.50 times, and runs 4,148 times as fast as the interpreter. Gnome world&#x27;s whole speed run takes 6% longer with every piece Hazel&#x27;s than with every piece in JavaScript; World.step alone 5.3 times plain JavaScript&#x27;s time, 4.0 with the night&#x27;s trials. Building the rules is still seconds, nearly all Hazel&#x27;s type checker: two open statics PRs bring Gnome world&#x27;s warm build from about 3.2 s to 0.33 s, and its rules now ship compiled ahead of time. Then the decisions before dev, as the 11-27 meeting left them.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;

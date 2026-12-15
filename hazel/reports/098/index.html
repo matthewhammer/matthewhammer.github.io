@@ -6,6 +6,19 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incremental Type Checking for Hazel: Where an Edit’s Time Goes, and What Adapton Changes</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Incremental Type Checking for Hazel: Where an Edit’s Time Goes, and What Adapton Changes">
+<meta property="og:description" content="Hazel type checks the whole program after every edit. One list length made that quadratic; fixing it makes it about linear. With adapton-ml, a thunk per definition, a hash-trie context and a level tree over the definitions, an edit re-checks at most 2 definitions: about 1 ms at any size.">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/098/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/098/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/098/og.png">
+<meta name="nav-thumb" content="https://matthewhammer.org/hazel/reports/098/img/thumb-light.svg">
+<meta name="nav-thumb-dark" content="https://matthewhammer.org/hazel/reports/098/img/thumb-dark.svg">
+<!-- og: end -->
 <meta name="description" content="Hazel type checks the whole program after every edit. One list length made that quadratic; fixing it makes it about linear. With adapton-ml, a thunk per definition, a hash-trie context and a level tree over the definitions, an edit re-checks at most 2 definitions: about 1 ms at any size.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;

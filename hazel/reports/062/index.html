@@ -6,6 +6,19 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One Search Tree for Two Players</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Search Tree for Two Players">
+<meta property="og:description" content="A prototype of Matthew&#x27;s tree-streams for Hazel&#x27;s Checkers search: one tree of boards both players grow, answers kept as ranges and found by a partial order. When the two players&#x27; searches end on the same move, the one that comes second does about half the work; lining them up costs one player a…">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/062/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/062/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/062/og.png">
+<meta name="nav-thumb" content="https://matthewhammer.org/hazel/reports/062/img/thumb-light.svg">
+<meta name="nav-thumb-dark" content="https://matthewhammer.org/hazel/reports/062/img/thumb-dark.svg">
+<!-- og: end -->
 <meta name="description" content="A prototype of Matthew&#x27;s tree-streams for Hazel&#x27;s Checkers search: one tree of boards both players grow, answers kept as ranges and found by a partial order. When the two players&#x27; searches end on the same move, the one that comes second does about half the work; lining them up costs one player a move of look-ahead, and black 6 with white 5 runs 63% faster than Hazel now. Keeping the tree itself halves the moves worked out but saves no time in JavaScript, and deepening a step at a time saves nothing here.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;

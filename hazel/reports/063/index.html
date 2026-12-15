@@ -6,6 +6,19 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hazel as an npm Package: What to Decide Next</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hazel as an npm Package: What to Decide Next">
+<meta property="og:description" content="Where the hazeljs package stands at 0.0.11, for Matthew and Cyrus: one PR (#2857) that it is built from, how that branch differs from dev, and every game in hazeljs-examples timed four ways. The package&#x27;s jit runs the games 317× as fast as its interpreter (geometric mean over 45 operations),…">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/063/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/063/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/063/og.png">
+<meta name="nav-thumb" content="https://matthewhammer.org/hazel/reports/063/img/thumb-light.svg">
+<meta name="nav-thumb-dark" content="https://matthewhammer.org/hazel/reports/063/img/thumb-dark.svg">
+<!-- og: end -->
 <meta name="description" content="Where the hazeljs package stands at 0.0.11, for Matthew and Cyrus: one PR (#2857) that it is built from, how that branch differs from dev, and every game in hazeljs-examples timed four ways. The package&#x27;s jit runs the games 317× as fast as its interpreter (geometric mean over 45 operations), from 4.2× to 4,955×: on searches it is as fast as code compiled ahead of time, but on light calls with a large state most of its time goes to converting values in and out. Compiled ahead of time, the games run 2,392× as fast as interpreted, and the five written by hand in JavaScript about 16× faster again. A day later, with #2857&#x27;s converters by declared type, the jit ran them 9.0× as fast again on the benchmark&#x27;s repeated positions; on each game&#x27;s own run of states it takes 0.91 of the time of code compiled ahead of time, and 0.76 with the converters&#x27; memos kept as links on the objects rather than in WeakMaps (build 6); 2.2 times its own when every state is a fresh copy. Then the decisions before it merges into dev.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;

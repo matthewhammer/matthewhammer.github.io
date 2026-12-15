@@ -6,6 +6,19 @@
 <!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undo, in Time and Space</title>
+<!-- og: begin (tools/og_previews.py in matthewhammer.github.io: the link preview's text and picture) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Undo, in Time and Space">
+<meta property="og:description" content="What undo costs in Hazel&#x27;s editor. Space: an uncapped history of whole editor states kept 1,048 MB after 12 edits on #2597, 159 with Andrew Blinn&#x27;s compaction; how that was found. Time: every step linear in the program; an undo is a redo plus a rebuild of the modular editors&#x27; outline, a third of…">
+<meta property="og:url" content="https://matthewhammer.org/hazel/reports/038/">
+<meta property="og:image" content="https://matthewhammer.org/hazel/reports/038/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthewhammer.org/hazel/reports/038/og.png">
+<meta name="nav-thumb" content="https://matthewhammer.org/hazel/reports/038/img/thumb-light.svg">
+<meta name="nav-thumb-dark" content="https://matthewhammer.org/hazel/reports/038/img/thumb-dark.svg">
+<!-- og: end -->
 <meta name="description" content="What undo costs in Hazel's editor. Space: an uncapped history of whole editor states kept 1,048 MB after 12 edits on #2597, 159 with Andrew Blinn's compaction; how that was found. Time: every step linear in the program; an undo is a redo plus a rebuild of the modular editors' outline, a third of the undo. Where it stands and what is next.">
 <style>  :root {
     --bg: #fbfaf7; --paper: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #e3e0d8;
