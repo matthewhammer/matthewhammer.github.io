@@ -45,45 +45,50 @@ def _fig(num, svg, cap):
 
 # ---------------------------------------------------------------- Figure: adapton-rs's DCG for a small lazy merge sort
 def fig_dcg(num):
-    p = "f-dcg"; W, H = 900, 420
-    o = [f'<svg class="ill" viewBox="0 0 {W} {H}" role="img" aria-label="A demanded computation graph for a lazy merge sort of four chunks">', _markers(p)]
-    R = (420, 40); T1 = (300, 115); RS3 = (520, 115); RS9 = (720, 115)
-    MAB = (170, 195); MCD = (430, 195)
-    SA, SB, SC, SD = (90, 275), (230, 275), (370, 275), (510, 275)
-    CA, CB, CC, CD = [(x, 350) for x, _ in (SA, SB, SC, SD)]
-    # edges first, under the nodes
-    o.append(_edge(p, R[0] - 30, R[1] + 15, T1[0] + 20, T1[1] - 15))
-    o.append(_edge(p, R[0] + 30, R[1] + 15, RS3[0] - 20, RS3[1] - 15))
-    o.append(_edge(p, T1[0] + 50, T1[1], RS3[0] - 52, RS3[1], dash=True))
-    o.append(_edge(p, RS3[0] + 50, RS3[1], RS9[0] - 52, RS9[1], dash=True))
-    o.append(_edge(p, T1[0] - 30, T1[1] + 15, MAB[0] + 10, MAB[1] - 15))
-    o.append(_edge(p, T1[0] + 30, T1[1] + 15, MCD[0] - 20, MCD[1] - 15))
-    o.append(_edge(p, RS3[0] - 20, RS3[1] + 15, MCD[0] + 20, MCD[1] - 15))
-    for m, a, b in ((MAB, SA, SB), (MCD, SC, SD)):
-        o.append(_edge(p, m[0] - 25, m[1] + 15, a[0] + 5, a[1] - 15)); o.append(_edge(p, m[0] + 25, m[1] + 15, b[0] - 5, b[1] - 15))
-    for s, c in ((SA, CA), (SB, CB), (SC, CC), (SD, CD)):
-        o.append(_edge(p, s[0], s[1] + 15, c[0], c[1] - 15, w=1.1))
-    o.append(_node(*R, "out tree", "root", w=110))
-    o.append(_node(*T1, "merge: chunk 1", w=120))
-    o.append(_node(*RS3, "rest @s3", w=100))
-    o.append(_node(*RS9, "rest @s9", state="lazy", w=100, tag="made, not forced"))
-    o.append(_node(*MAB, "merge(a, b)", w=110)); o.append(_node(*MCD, "merge(c, d)", w=110))
-    for (x, y), n in zip((SA, SB, SC, SD), "abcd"):
-        o.append(_node(x, y, f"sort({n})", w=86))
-    for (x, y), n in zip((CA, CB, CC, CD), "abcd"):
-        o.append(_node(x, y, f"cell {n}", "cell", w=86))
-    # legend
-    lx, ly = 610, 200
-    o.append(f'<text class="lbl" x="{lx}" y="{ly}" font-weight="600">Edges, each recording what it saw</text>')
-    o.append(_edge(p, lx, ly + 22, lx + 44, ly + 22) + f'<text class="small" x="{lx + 54}" y="{ly + 26}">force: a thunk demanded another</text>')
-    o.append(_edge(p, lx, ly + 48, lx + 44, ly + 48, w=1.1) + f'<text class="small" x="{lx + 54}" y="{ly + 52}">get: a thunk read a cell</text>')
-    o.append(_edge(p, lx, ly + 74, lx + 44, ly + 74, dash=True) + f'<text class="small" x="{lx + 54}" y="{ly + 78}">put: a thunk made a node, named</text>')
-    o.append(f'<text class="small" x="{lx}" y="{ly + 110}">“rest @s3”: the rest of the top merge, named by</text>'
-             f'<text class="small" x="{lx}" y="{ly + 126}">the symbol of the element that starts chunk 2</text>')
-    o.append(f'<text class="small" x="40" y="{H - 18}">The demand (#all here) forced chunk 1 and then the rest @s3; #one would have stopped after chunk 1, leaving @s3 made but unforced too.</text>')
+    """(redrawn 2026-12-13 in Replayground's vocabulary, tools/dcg_style.py: Matthew, "the arrow color and arrow heads
+    already are assigned")"""
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import dcg_style as D
+    # (laid out as Replayground lays out mergeSort, fumola.org/#mergesort: the input list a column of cells on the left,
+    # the tree of sorts beside it, and the sorted output a run of merge thunks reaching right as far as it was demanded)
+    p = "f-dcg"; W, H = 900, 400
+    o = [f'<svg class="ill" viewBox="0 0 {W} {H}" role="img" aria-label="A demanded computation graph for a lazy, balanced chunk sort of four chunks, laid out as Replayground lays out merge sort">', D.defs(p)]
+    ys = (70, 150, 230, 310)
+    CELLS = [(60, y) for y in ys]; LEAF = [(190, y) for y in ys]
+    SAB, SCD = (300, 110), (300, 270); ALL = (410, 190)
+    OUT1, RS3, RS9, RS15 = (510, 190), (610, 190), (710, 190), (810, 190)
+    def e(a, b, kind, r0=13, r1=15, **kw):
+        (x1, y1), (x2, y2) = a, b
+        dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
+        return D.edge(p, x1 + dx / L * r0, y1 + dy / L * r0, x2 - dx / L * r1, y2 - dy / L * r1, kind, **kw)
+    # the tree of sorts: each sort put-forces the sorts of its run's halves; the leaves read their chunks
+    o.append(e(ALL, SAB, "putForce")); o.append(e(ALL, SCD, "putForce"))
+    o.append(e(SAB, LEAF[0], "putForce")); o.append(e(SAB, LEAF[1], "putForce"))
+    o.append(e(SCD, LEAF[2], "putForce")); o.append(e(SCD, LEAF[3], "putForce"))
+    for lf, c in zip(LEAF, CELLS):
+        o.append(e(lf, c, "get", r1=13))
+    # the output: the root's first chunk, then the rest of the merge, each rest put by the one before it
+    o.append(e(ALL, RS3, "put", curve=-26))
+    o.append(e(RS3, RS9, "put")); o.append(e(RS9, RS15, "put"))
+    OUTT = (610, 70)
+    o.append(e(OUTT, ALL, "force")); o.append(e(OUTT, RS3, "force")); o.append(e(OUTT, RS9, "force"))
+    for c, n in zip(CELLS, "abcd"):
+        o.append(D.cell(*c, f"chunk {n}"))
+    for lf, n in zip(LEAF, "abcd"):
+        o.append(D.thunk(*lf, f"chunkSort({n})"))
+    o.append(D.thunk(*SAB, "sort(a, b)")); o.append(D.thunk(*SCD, "sort(c, d)"))
+    o.append(D.thunk(*ALL, "sort(a..d): chunk 1"))
+    o.append(D.thunk(*RS3, "rest @s3")); o.append(D.thunk(*RS9, "rest @s9"))
+    o.append(D.thunk(*RS15, "rest @s15", state="lazy", tag="made, not forced"))
+    o.append(D.thunk(*OUTT, "out tree", r=12, side=True))
+    lx, ly = 470, 262
+    o.append(D.legend(p, lx, ly, kinds=("putForce", "force", "put", "get"), step=20))
+    o.append(f'<text class="small" x="40" y="{H - 12}">Input on the left, output on the right. The run of rests reaches only as far as the output was demanded: here, chunk 3.</text>')
     o.append("</svg>")
-    return _fig(num, "".join(o), "adapton-rs’s demanded computation graph for a lazy merge sort of four chunks (made up, not measured). Thunks are rounded and named; cells are square. "
-                "Each thunk records the edges it made, in order; each edge records the value it saw.")
+    return _fig(num, "".join(o), "The demanded computation graph of a lazy, balanced chunk sort of four chunks (made up, not measured), laid out as Replayground lays out merge sort "
+                "(<a href=\"https://fumola.org/#mergesort\">fumola.org</a>), in its colours and arrowheads: the input’s chunks a column of cells on the left; the tree of sorts beside them, each sort "
+                "put-forcing the sorts of its run’s halves (only the root is put by the program itself); and the sorted output a run of merge thunks reaching right, the root making chunk 1 and putting the rest, each rest putting the next.")
 
 # ---------------------------------------------------------------- the mini graph shared by the edit figures
 def _mini(p, ox, states, edges, tags=None, cellb="cell b′"):
@@ -100,7 +105,7 @@ def _mini(p, ox, states, edges, tags=None, cellb="cell b′"):
         st = edges.get((f, t), "ink")
         y0 = y1 + (33 if tags.get(f) else 15)
         o.append(_edge(p, x1 + (x2 - x1) * 0.22, y0, x2 - (x2 - x1) * 0.12, y2 - 16, st, w=1.1 if len(t) == 1 and st == "ink" else None))
-    lab = {"out": "out tree", "mab": "merge(a, b)", "mcd": "merge(c, d)", "sa": "sort(a)", "sb": "sort(b)", "sc": "sort(c)", "sd": "sort(d)",
+    lab = {"out": "out tree", "mab": "sort(a, b)", "mcd": "sort(c, d)", "sa": "sort(a)", "sb": "sort(b)", "sc": "sort(c)", "sd": "sort(d)",
            "a": "cell a", "b": cellb, "c": "cell c", "d": "cell d"}
     for k, (x, y) in P.items():
         kind = "root" if k == "out" else "cell" if len(k) == 1 else "thunk"
@@ -124,9 +129,9 @@ def fig_adapton_edit(num):
              '<text class="small" x="20" y="356">up to the demand: about one edge a level. Nothing re-runs yet.</text>'
              '<text class="small" x="20" y="372">The cost is paid now, whatever the next demand asks for.</text>')
     o.append('<text class="small" x="470" y="340">Each thunk walks its edges in order and goes down only the marked</text>'
-             '<text class="small" x="470" y="356">ones: sort(b) re-runs, then merge(a, b). If a re-run returns what its</text>'
+             '<text class="small" x="470" y="356">ones: sort(b) re-runs, then sort(a, b). If a re-run returns what its</text>'
              '<text class="small" x="470" y="372">forcer saw before, that edge is clean again and the walk stops there.</text>')
-    o.append('<text class="small" x="470" y="398">merge(c, d)’s edge was never marked: it is skipped, its subgraph unvisited.</text>')
+    o.append('<text class="small" x="470" y="398">sort(c, d)’s edge was never marked: it is skipped, its subgraph unvisited.</text>')
     o.append("</svg>")
     return _fig(num, "".join(o), "An edit in adapton-rs (made up, not measured): the push marks the paths above the changed cell; the pull repairs only the marked edges.")
 
@@ -149,7 +154,7 @@ def fig_salsa_edit(num):
              '<text class="small" x="20" y="390">the edit costs a counter.</text>')
     o.append('<text class="small" x="470" y="342">A memo verified before R4 checks its dependencies in order. Unchanged</text>'
              '<text class="small" x="470" y="358">ones are verified at R4 (green, ✓) without running; sort(b) read a</text>'
-             '<text class="small" x="470" y="374">changed cell and re-runs (↻), then merge(a, b). If a re-run’s value is</text>'
+             '<text class="small" x="470" y="374">changed cell and re-runs (↻), then sort(a, b). If a re-run’s value is</text>'
              '<text class="small" x="470" y="390">equal, it keeps its old changed-at revision (backdating) and its readers</text>'
              '<text class="small" x="470" y="406">stay green. Every memo the demand reaches is visited: seven here, not three.</text>')
     o.append("</svg>")
