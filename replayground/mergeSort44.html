@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="utf-8" />
-<!-- nav: begin --><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
     <title>DCG Viewer</title>
     <style>
         :root {
@@ -384,7 +385,7 @@
         }
 
         .pointerThunk {
-            color: #b5b7d7;
+            color: light-dark(#514681, #b5b7d7);
             cursor: pointer;
             border-color: var(--bg-panel);
             border-style: solid;
@@ -649,6 +650,36 @@
         #infoPanel {
             display: block;
         }
+    </style>
+    <style>
+        /* Keep the scene's dark field behind its white WebGL labels. */
+        html:root {
+            color-scheme: light dark;
+            --bg: light-dark(#faf9f5, #111318);
+            --bg-elev: light-dark(#fff, #171a20);
+            --bg-panel: light-dark(#edf0f5, #1b1f27);
+            --bg-outline-vert: light-dark(#c3d1db, #64727c);
+            --bg-outline-edge: light-dark(#faeaf5, #2a1e2d);
+            --bg-outline-edge-hover: light-dark(#ebd3ed, #422b48);
+            --bg-outline-internal-result: light-dark(#edf0fa, #1e1f2d);
+            --bg-outline-internal-result-hover: light-dark(#dde0fa, #2b2c48);
+            --border: light-dark(#bcc7d5, #2a2f3a);
+            --border-soft: light-dark(#d2dae4, #222733);
+            --text: light-dark(#243345, #c1cada);
+            --text-dim: light-dark(#445167, #97a2b3);
+            --text-faint: light-dark(#536077, #98a1b3);
+            --purple: light-dark(#6e35a0, #c6a0f6);
+            --blue: light-dark(#165f96, #8bd5ff);
+            --green: light-dark(#386228, #a6da95);
+            --brown: light-dark(#825010, #e6b775);
+            --hover: light-dark(#e4ebf6, #252b36);
+            --active: light-dark(#d4e0ef, #303848);
+        }
+        body { display:flex; flex-direction:column; }
+        #app { flex:1; min-height:0; }
+        #sidebar { background:var(--bg-panel); }
+        #sidebar .panel-header { color:var(--blue); background:var(--bg-elev); }
+        #sidebar #titlePanelHeader { color:var(--purple); background:var(--bg-outline-edge); }
     </style>
 </head>
 

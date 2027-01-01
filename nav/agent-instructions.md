@@ -42,6 +42,8 @@ All of it is in the page's `<head>`, written by `add_nav.py`:
 - **A narrow screen** (under 48rem): the bar is behind ☰, and opens over the page, full width; a link chosen in it closes it.
 - **Print:** the bar is left out.
 
+On matthewhammer.org and fumola.org, reading pages also expose a compact Theme selector while the outline is folded or behind the mobile menu. It shares the sidebar preference. Full-window apps keep their own layout.
+
 ## Adding or moving a page
 
 1. Put it in `OUTLINE`, under the page that leads to it, with its title as its page names itself.

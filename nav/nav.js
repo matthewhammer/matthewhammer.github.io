@@ -78,11 +78,19 @@
   // ---- the theme: set before the page paints ----
   const root = document.documentElement, store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
     set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} } };
-  const mode = () => ["light", "dark"].includes(store.get("theme")) ? store.get("theme") : "auto";
+  const savedMode = () => ["light", "dark"].includes(store.get("theme")) ? store.get("theme") : "auto";
+  let currentMode = savedMode();
+  const mode = () => currentMode;
   const applyTheme = () => { const m = mode(); m === "auto" ? root.removeAttribute("data-theme") : root.setAttribute("data-theme", m);
     root.style.colorScheme = m === "auto" ? "light dark" : m; };
   applyTheme();
-  addEventListener("storage", e => { if (e.key === "theme") { applyTheme(); themeButtons(); } });
+  function syncTheme() {
+    currentMode = savedMode();
+    applyTheme();
+    themeButtons();
+  }
+  addEventListener("storage", e => { if (e.key === "theme" || e.key === null) syncTheme(); });
+  addEventListener("pageshow", e => { if (e.persisted) syncTheme(); });
 
   const CSS = `
   :root { --cnav-w: clamp(240px, 19vw, 380px); }
@@ -91,6 +99,15 @@
     font: 400 clamp(13px, calc(var(--cnav-w) / 17), 22px)/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; z-index: 2147483000; scrollbar-width: thin; text-align: left; }
   #cnav * { box-sizing: border-box; }
   #cnav .cn-top { display: flex; align-items: center; gap: 4px; margin: 0 1.8em 0.7em 0; flex-wrap: wrap; }
+  #cnav .cn-top { position:sticky; top:0; background:Canvas; z-index:1; padding-block:4px; }
+  #cnav-appearance { display:none; }
+  @media screen {
+    html.cnav-off #cnav-appearance { display:block; }
+  }
+  @media screen and (max-width:47.99rem) {
+    html:not(.cnav-open) #cnav-appearance { display:block; }
+    html.cnav-open #cnav-appearance { visibility:hidden; }
+  }
   #cnav .cn-theme button { font: inherit; font-size: 0.92em; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
     background: Canvas; color: GrayText; cursor: pointer; }
   #cnav .cn-theme button[aria-pressed="true"] { color: CanvasText; border-color: CanvasText; font-weight: 600; }
@@ -223,10 +240,35 @@
       return li;
     };
     const nav = el("nav", { id: "cnav", "aria-label": "Matthew Hammer's pages" });
+    function choose(m) {
+      currentMode = m;
+      store.set("theme", m === "auto" ? null : m);
+      applyTheme();
+      themeButtons();
+    }
     const theme = el("div", { class: "cn-theme", role: "group", "aria-label": "Theme" }, [["auto", "◐ auto"], ["light", "☀ light"], ["dark", "☾ dark"]].map(([m, t]) =>
       { const b = el("button", { type: "button", "data-mode": m, title: { auto: "the system's choice", light: "light", dark: "dark" }[m] }, t);
-        b.addEventListener("click", () => { store.set("theme", m === "auto" ? null : m); applyTheme(); themeButtons(); }); return b; }));
-    themeButtons = () => theme.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
+        b.addEventListener("click", () => choose(m)); return b; }));
+    // Keep a choice in reach when the outline is folded. A shadow root
+    // isolates the control from pages that bind every select to an explorer.
+    let compact;
+    const reader = ["matthewhammer.org", "fumola.org"].includes(location.hostname.replace(/^www\./, ""));
+    if (reader && !document.querySelector('meta[name="nav"][content="hidden"],meta[name="theme-support"][content="own"]')) {
+      const host = el("div", {id:"cnav-appearance"});
+      const shadow = host.attachShadow({mode:"open"});
+      const style = el("style", {}, `label {display:flex; justify-content:flex-end; align-items:center; gap:8px;
+        padding:6px 4%; font:600 14px/1.4 system-ui,sans-serif}
+        select {font:inherit; color:CanvasText; background:Canvas; border:1px solid currentColor;
+          padding:6px 12px; border-radius:2em; cursor:pointer}`);
+      compact = el("select", {}, ["Light", "Dark", "Auto"].map(text => el("option", {value:text.toLowerCase()}, text)));
+      compact.addEventListener("change", () => choose(compact.value));
+      shadow.append(style, el("label", {}, ["Theme ", compact]));
+      (document.querySelector("body > .shell") || document.body).prepend(host);
+    }
+    themeButtons = () => {
+      theme.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
+      if (compact) compact.value = mode();
+    };
     themeButtons();
     nav.append(el("div", { class: "cn-top" }, theme), (() => { const ul = el("ul"); OUTLINE.forEach((_, i) => ul.append(item(nodes.filter(n => n.depth === 0)[i]))); return ul; })());
     const grip = el("div", { id: "cnav-grip", role: "separator", "aria-orientation": "vertical", title: "Drag to make it wider or narrower (double-click: as it was)" });
