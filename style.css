@@ -333,17 +333,9 @@ body.outline-open { overflow: hidden; }
 }
 
 /* ---- the fungi -------------------------------------------------
-   A border of strange fungi, bright on black, in the right-hand gutter of
-   wide windows (^ticket(686); tools/fungi.py draws it, after Cyrus Omar's
-   flora). Its width is --fungi-w, 14% of the window up to the drawing's
-   340px; the column's rem leaves exactly that much on the right (see html).
-   Where it is narrower than the drawing, the panel is a full-height slice of
-   the forest rather than a smaller one.
-   Never over text, and it takes no clicks. (The media query is in px, as a
-   media query's rem is the browser's 16px, not this page's.) The drawing is
-   a background set only inside the media query, so a narrower window, a
-   phone say, never downloads it; an <img loading="lazy"> did not load at
-   all in a fixed panel when tested. */
+   The glowing colony fits in the wide-screen gutter. Limit horizontal
+   cropping to the empty edges of the print, even on tall displays.
+   Keep the URL inside the media query so phones skip the download. */
 .fungi { display: none; }
 @media (min-width: 1440px) {
   .fungi {
@@ -352,9 +344,49 @@ body.outline-open { overflow: hidden; }
     top: 0;
     right: 0;
     width: var(--fungi-w);
-    height: 100vh;
-    background: #000 url(fungi/fungi-neon-1.svg) 50% 100% / cover no-repeat;
+    overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    height: 100vh;
+    background: #000;
   }
+  .fungi > div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(122%, 33.333vh);
+    height: auto;
+    aspect-ratio: 1 / 3;
+    background: url(fungi/portal.webp) center / 100% 100% no-repeat;
+  }
+}
+
+@media (min-width: 1440px) {
+  .fungi canvas, .fungi > div::before, .fungi > div::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fungi canvas { z-index: 1; }
+}
+
+/* Return through the front view between the two oblique angles.
+   Only load the extra prints when motion is enabled. */
+@media (min-width: 1440px) and (prefers-reduced-motion: no-preference) {
+  .fungi > div::before, .fungi > div::after {
+    content: "";
+    background: url(fungi/side.webp) center / 100% 100% no-repeat;
+    opacity: 0;
+    animation: fungi-view 24s ease-in-out infinite;
+  }
+  .fungi > div::after {
+    background-image: url(fungi/above.webp);
+    animation-delay: 12s;
+  }
+}
+@keyframes fungi-view {
+  0%, 12%, 50%, 100% { opacity: 0; }
+  21%, 41% { opacity: 1; }
 }
