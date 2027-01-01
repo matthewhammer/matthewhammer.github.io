@@ -13,7 +13,7 @@
   function light(x, y, radius, color, alpha) {
     const glow = ctx.createRadialGradient(x, y, 0, x, y, radius)
     glow.addColorStop(0, color)
-    glow.addColorStop(1, 'transparent')
+    glow.addColorStop(1, color + '00')
     ctx.globalAlpha = alpha
     ctx.fillStyle = glow
     ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius)
